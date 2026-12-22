@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <radialGradient id="st3" cx="55%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="60%" stop-color="#09111c"/>
+      <stop offset="100%" stop-color="#030508"/>
+    </radialGradient>
+    <linearGradient id="tiMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#st3)"/>
+  <!-- Ambient rim rings -->
+  <circle cx="600" cy="340" r="260" fill="none" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.25"/>
+  <circle cx="600" cy="340" r="295" fill="none" stroke="#38bdf8" stroke-width="0.6" stroke-dasharray="8 8" stroke-opacity="0.2"/>
+
+  <!-- Robotic Wrist Actuator -->
+  <g transform="translate(600, 340)">
+    <rect x="-250" y="-68" width="180" height="136" rx="22" fill="url(#tiMetal)" stroke="#e2e8f0" stroke-opacity="0.35"/>
+    <rect x="70" y="-54" width="190" height="108" rx="18" fill="url(#tiMetal)" stroke="#e2e8f0" stroke-opacity="0.35"/>
+    <!-- Central harmonic joint -->
+    <circle r="132" fill="#0f172a" stroke="#64748b" stroke-width="6"/>
+    <circle r="110" fill="url(#tiMetal)"/>
+    <circle r="96" fill="none" stroke="#22d3ee" stroke-width="6"/>
+    <circle r="76" fill="#090d14" stroke="#94a3b8" stroke-width="2"/>
+    <circle r="48" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+    <circle r="22" fill="#22d3ee" fill-opacity="0.8"/>
+    <!-- Fasteners -->
+    <g fill="#f8fafc">
+      <circle cx="0" cy="-120" r="5"/><circle cx="120" cy="0" r="5"/>
+      <circle cx="0" cy="120" r="5"/><circle cx="-120" cy="0" r="5"/>
+    </g>
+  </g>
+
+  <text x="52" y="666" font-family="Consolas, monospace" font-size="12" fill="#94a3b8" letter-spacing="2">SOLIDWORKS VISUALIZE • TITANIUM GRADE 5 • 4K RAY-TRACED</text>
+  <text x="1148" y="666" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#22d3ee">03 / ROBOTIC WRIST</text>
+</svg>
+

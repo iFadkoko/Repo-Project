@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #0d1117;
+    --bg-surface: #14171d;
+    --bg-inset: #161b22;
+    --border-hairline: #21262d;
+    --border-strong: #30363d;
+    --text-primary: #f0f2f5;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --accent: #2f81f7;
+    --font-sans: var(--font-manrope), 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Restrained Engineering Viewport Grids */
+.cad-grid-bg {
+  background-color: #0d1117;
+  background-image:
+    linear-gradient(to right, rgba(139, 148, 158, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 148, 158, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(139, 148, 158, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 148, 158, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+.cad-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(139, 148, 158, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 148, 158, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blueprint-grid {
+  background-color: #0d1117;
+  background-image:
+    linear-gradient(to right, rgba(47, 129, 247, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 129, 247, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.sw-viewport-bg {
+  background: linear-gradient(180deg, #eef3f8 0%, #dbe4ee 58%, #cfd9e6 100%);
+}
+
+.visio-dot-bg {
+  background-color: #f8f9fa;
+  background-image: radial-gradient(rgba(31, 35, 40, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Restrained Hairline Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+.scrollbar-light::-webkit-scrollbar-track {
+  background: #f6f8fa;
+}
+
+.scrollbar-light::-webkit-scrollbar-thumb {
+  background: #d0d7de;
+}
+
+.scrollbar-light::-webkit-scrollbar-thumb:hover {
+  background: #8c959f;
+}
+
+/* Print friendliness for documentation & blueprints */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1f2328 !important;
+  }
+
+  nav,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+}

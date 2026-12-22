@@ -1,0 +1,46 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getProjectBySlug, getProjectsByCategory } from '@/lib/data';
+import { OfficeWorkspace } from '@/components/office/OfficeWorkspace';
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const docs = await getProjectsByCategory('admin-docs');
+  return docs.map((doc) => ({ slug: doc.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project || project.category !== 'admin-docs') {
+    return { title: 'Dokumen Tidak Ditemukan | My Repo' };
+  }
+  const appLabel = project.officeMeta?.appType?.toUpperCase() ?? 'OFFICE';
+  return {
+    title: `${project.title} (${appLabel}) | My Repo`,
+    description: project.summary,
+  };
+}
+
+export default async function AdminDocDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [project, allDocs] = await Promise.all([
+    getProjectBySlug(slug),
+    getProjectsByCategory('admin-docs'),
+  ]);
+
+  if (!project || project.category !== 'admin-docs') {
+    notFound();
+  }
+
+  return <OfficeWorkspace projects={allDocs} initialSlug={project.slug} />;
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Raka Pratama",
+  "role": "Mechanical CAD Engineer & Full-Stack Builder",
+  "tagline": "Presisi Teknik CAD. Aplikasi Web Modern. Dokumentasi Terstruktur.",
+  "bio": "Berpengalaman merancang assembly mekanikal di SolidWorks & AutoCAD, membangun aplikasi web berbasis Next.js & TypeScript, menyusun dokumentasi standar ISO dengan ekosistem Microsoft Office, serta menghasilkan visualisasi produk 3D fotorealistik.",
+  "location": "Bandung, Indonesia",
+  "email": "raka.pratama@myrepo.dev",
+  "github": "https://github.com/my-repo",
+  "dribbble": "https://dribbble.com/my-repo",
+  "linkedin": "https://linkedin.com/in/my-repo",
+  "website": "https://my-repo.netlify.app",
+  "availability": "Terbuka untuk Freelance, Kolaborasi Riset & Proyek Teknik",
+  "skills": [
+    {
+      "group": "CAD & Mechanical Engineering",
+      "items": [
+        "SolidWorks 2025",
+        "AutoCAD Mechanical",
+        "GD&T ISO 2768",
+        "BOM & Weldment",
+        "Sheet Metal",
+        "3-Axis CNC DFM"
+      ]
+    },
+    {
+      "group": "Web & Software Development",
+      "items": [
+        "Next.js 15 App Router",
+        "TypeScript",
+        "React 19",
+        "Tailwind CSS",
+        "SQLite / Supabase",
+        "Netlify CI/CD"
+      ]
+    },
+    {
+      "group": "Engineering Documentation",
+      "items": [
+        "Microsoft Word SOP",
+        "Excel Formula & Costing",
+        "PowerPoint Design Review",
+        "Visio Flowchart",
+        "ISO-9001 Control"
+      ]
+    },
+    {
+      "group": "3D Visualization",
+      "items": [
+        "Blender Cycles",
+        "KeyShot",
+        "SolidWorks Visualize",
+        "HDRI Studio Lighting",
+        "PBR Materials"
+      ]
+    }
+  ]
+}

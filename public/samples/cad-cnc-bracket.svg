@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <linearGradient id="swBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#dbe4ee"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#swBg)"/>
+  <rect x="24" y="24" width="1152" height="672" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+  <rect x="32" y="32" width="1136" height="656" fill="none" stroke="#64748b" stroke-width="0.9"/>
+
+  <!-- Zone markers -->
+  <text x="54" y="64" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#0f172a">CNC SPINDLE BRACKET — ISO-9001 PRODUCTION DRAWING</text>
+  <text x="54" y="84" font-family="Consolas, monospace" font-size="11" fill="#475569">MATERIAL: AL 6061-T6 | FINISH: BEAD BLAST + CLEAR ANODIZE | ALL FILLETS R12 UOS</text>
+
+  <!-- Front View -->
+  <g transform="translate(150, 160)">
+    <text x="170" y="-22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">FRONT VIEW</text>
+    <!-- Bracket body -->
+    <path d="M 30 280 H 310 V 210 H 255 V 115 A 85 85 0 0 0 85 115 V 210 H 30 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+    <!-- Main spindle bore -->
+    <circle cx="170" cy="115" r="52" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+    <circle cx="170" cy="115" r="44" fill="none" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="6 3"/>
+    <!-- Slit clamp -->
+    <rect x="166" y="28" width="8" height="38" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+    <!-- Centerlines -->
+    <line x1="170" y1="12" x2="170" y2="295" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="16 4 2 4"/>
+    <line x1="65" y1="115" x2="275" y2="115" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="16 4 2 4"/>
+    <!-- Mounting holes -->
+    <circle cx="62" cy="245" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+    <circle cx="278" cy="245" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+
+    <!-- Dimension Ø62 H7 -->
+    <line x1="130" y1="88" x2="275" y2="20" stroke="#1d4ed8" stroke-width="1.1"/>
+    <text x="280" y="24" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#1d4ed8">Ø62 H7 (+0.030/0)</text>
+
+    <!-- Width dim -->
+    <line x1="30" y1="316" x2="310" y2="316" stroke="#1d4ed8" stroke-width="1.2" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+    <rect x="132" y="304" width="76" height="22" fill="#ffffff"/>
+    <text x="170" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1d4ed8">180.0</text>
+  </g>
+
+  <!-- Right Side View -->
+  <g transform="translate(600, 160)">
+    <text x="80" y="-22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">RIGHT SIDE VIEW</text>
+    <rect x="20" y="30" width="120" height="250" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="20" y="210" width="120" height="70" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <!-- Bore hidden lines -->
+    <line x1="20" y1="63" x2="140" y2="63" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="8 4"/>
+    <line x1="20" y1="167" x2="140" y2="167" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="8 4"/>
+    <line x1="6" y1="115" x2="154" y2="115" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="14 4 2 4"/>
+
+    <!-- Height dim -->
+    <line x1="172" y1="30" x2="172" y2="280" stroke="#1d4ed8" stroke-width="1.2" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+    <rect x="152" y="144" width="42" height="22" fill="#ffffff"/>
+    <text x="173" y="159" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1d4ed8">145</text>
+
+    <!-- Thickness -->
+    <line x1="20" y1="316" x2="140" y2="316" stroke="#1d4ed8" stroke-width="1.2" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+    <rect x="52" y="304" width="56" height="22" fill="#ffffff"/>
+    <text x="80" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#1d4ed8">60.0</text>
+  </g>
+
+  <!-- GD&T Feature Control Frame -->
+  <g transform="translate(860, 175)">
+    <text x="0" y="-12" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#0f172a">GD&amp;T CALLOUTS</text>
+    <g transform="translate(0, 6)">
+      <rect width="260" height="36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="42" y1="0" x2="42" y2="36" stroke="#0f172a" stroke-width="1.4"/>
+      <line x1="150" y1="0" x2="150" y2="36" stroke="#0f172a" stroke-width="1.4"/>
+      <line x1="205" y1="0" x2="205" y2="36" stroke="#0f172a" stroke-width="1.4"/>
+      <text x="21" y="24" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#0f172a">⊥</text>
+      <text x="96" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">Ø 0.02 Ⓜ</text>
+      <text x="177" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0f172a">A</text>
+      <text x="232" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0f172a">B</text>
+    </g>
+    <g transform="translate(0, 56)">
+      <rect width="260" height="36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="42" y1="0" x2="42" y2="36" stroke="#0f172a" stroke-width="1.4"/>
+      <line x1="150" y1="0" x2="150" y2="36" stroke="#0f172a" stroke-width="1.4"/>
+      <text x="21" y="24" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#0f172a">▱</text>
+      <text x="96" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#1e3a8a">0.015</text>
+      <text x="205" y="23" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">DATUM A</text>
+    </g>
+
+    <!-- Stylized 3D shaded preview -->
+    <g transform="translate(20, 128)">
+      <polygon points="10,120 120,120 175,80 65,80" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+      <polygon points="10,120 120,120 120,152 10,152" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+      <polygon points="120,120 175,80 175,112 120,152" fill="#64748b" stroke="#334155" stroke-width="1.6"/>
+      <rect x="42" y="34" width="60" height="86" rx="18" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.8"/>
+      <circle cx="72" cy="70" r="19" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/>
+      <text x="92" y="182" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">ISO SHADED PREVIEW</text>
+    </g>
+  </g>
+
+  <!-- Title Block -->
+  <g transform="translate(740, 560)">
+    <rect width="415" height="114" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/>
+    <line x1="0" y1="38" x2="415" y2="38" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="76" x2="415" y2="76" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="250" y1="38" x2="250" y2="114" stroke="#1e3a8a" stroke-width="1.2"/>
+    <text x="14" y="25" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#0f172a">SPB-62-ISO9001</text>
+    <text x="400" y="25" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#1e3a8a">REV A</text>
+    <text x="14" y="61" font-family="Consolas, monospace" font-size="11" fill="#334155">PROCESS: 3-AXIS CNC MILL</text>
+    <text x="262" y="61" font-family="Consolas, monospace" font-size="11" fill="#334155">MASS: 1.42 kg</text>
+    <text x="14" y="99" font-family="Consolas, monospace" font-size="11" fill="#1d4ed8">SOLIDWORKS SHEET METAL/CAM</text>
+    <text x="262" y="99" font-family="Consolas, monospace" font-size="11" fill="#059669">QA PASSED</text>
+  </g>
+
+  <!-- Notes -->
+  <g transform="translate(54, 586)" font-family="Consolas, monospace" font-size="11" fill="#334155">
+    <text x="0" y="0" font-weight="bold" fill="#0f172a">NOTES:</text>
+    <text x="0" y="20">1. REMOVE ALL BURRS AND SHARP EDGES (0.5×45° CHAMFER).</text>
+    <text x="0" y="38">2. DO NOT SCALE DRAWING. VERIFY CRITICAL BORE Ø62H7 WITH CMM.</text>
+    <text x="0" y="56">3. ANODIZE AFTER TAPPING ALL M8×1.25 MOUNTING HOLES.</text>
+  </g>
+</svg>
+

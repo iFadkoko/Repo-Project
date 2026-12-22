@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <rect width="1200" height="720" fill="#f3f2f1"/>
+  <!-- PowerPoint Header -->
+  <rect x="0" y="0" width="1200" height="58" fill="#C43E1C"/>
+  <text x="36" y="36" font-family="Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">P   Microsoft PowerPoint — Design Review Gearbox &amp; CI/CD Pipeline</text>
+
+  <!-- Left Slide Thumbnails -->
+  <rect x="0" y="58" width="220" height="662" fill="#ffffff" stroke="#e1dfdd"/>
+  <g transform="translate(20, 84)">
+    <text x="-4" y="14" font-family="Consolas, monospace" font-size="11" fill="#64748b">1</text>
+    <rect x="12" y="0" width="166" height="94" rx="4" fill="#1e293b" stroke="#C43E1C" stroke-width="2.5"/>
+    <rect x="24" y="24" width="100" height="8" rx="2" fill="#f8fafc"/>
+    <rect x="24" y="40" width="130" height="5" rx="2" fill="#C43E1C"/>
+
+    <text x="-4" y="134" font-family="Consolas, monospace" font-size="11" fill="#64748b">2</text>
+    <rect x="12" y="118" width="166" height="94" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="24" y="136" width="80" height="6" rx="2" fill="#C43E1C"/>
+    <rect x="24" y="154" width="120" height="4" rx="2" fill="#94a3b8"/>
+    <rect x="24" y="168" width="110" height="4" rx="2" fill="#94a3b8"/>
+
+    <text x="-4" y="252" font-family="Consolas, monospace" font-size="11" fill="#64748b">3</text>
+    <rect x="12" y="236" width="166" height="94" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="24" y="264" width="42" height="44" rx="3" fill="#fee2e2"/>
+    <rect x="74" y="264" width="42" height="44" rx="3" fill="#dbeafe"/>
+    <rect x="124" y="264" width="42" height="44" rx="3" fill="#d1fae5"/>
+
+    <text x="-4" y="370" font-family="Consolas, monospace" font-size="11" fill="#64748b">4</text>
+    <rect x="12" y="354" width="166" height="94" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="24" y="384" width="142" height="10" rx="2" fill="#fed7aa"/>
+    <rect x="24" y="402" width="110" height="10" rx="2" fill="#cbd5e1"/>
+  </g>
+
+  <!-- Main Active Slide -->
+  <g transform="translate(274, 118)">
+    <rect width="872" height="490" rx="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect width="872" height="12" rx="4" fill="#C43E1C"/>
+    <text x="58" y="92" font-family="Consolas, monospace" font-size="13" fill="#fb923c" letter-spacing="2">TECHNICAL DESIGN REVIEW • Q1 2026</text>
+    <text x="58" y="152" font-family="Segoe UI, sans-serif" font-size="40" font-weight="bold" fill="#f8fafc">Planetary Gearbox 4.5:1</text>
+    <text x="58" y="202" font-family="Segoe UI, sans-serif" font-size="24" fill="#94a3b8">&amp; Automated Portfolio CI/CD Pipeline</text>
+
+    <!-- Metrics Row -->
+    <g transform="translate(58, 266)">
+      <rect width="232" height="132" rx="10" fill="#1e293b" stroke="#334155"/>
+      <text x="24" y="38" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">EFFICIENCY</text>
+      <text x="24" y="90" font-family="Segoe UI, sans-serif" font-size="40" font-weight="bold" fill="#10b981">96.4%</text>
+      <text x="24" y="116" font-family="Consolas, monospace" font-size="11" fill="#64748b">+1.8% vs Rev B</text>
+
+      <rect x="260" width="232" height="132" rx="10" fill="#1e293b" stroke="#334155"/>
+      <text x="284" y="38" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">MAX TORQUE</text>
+      <text x="284" y="90" font-family="Segoe UI, sans-serif" font-size="40" font-weight="bold" fill="#fb923c">480 Nm</text>
+      <text x="284" y="116" font-family="Consolas, monospace" font-size="11" fill="#64748b">Safety Factor 2.4x</text>
+
+      <rect x="520" width="236" height="132" rx="10" fill="#1e293b" stroke="#334155"/>
+      <text x="544" y="38" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">BUILD TIME</text>
+      <text x="544" y="90" font-family="Segoe UI, sans-serif" font-size="40" font-weight="bold" fill="#38bdf8">28 sec</text>
+      <text x="544" y="116" font-family="Consolas, monospace" font-size="11" fill="#64748b">Netlify Static Export</text>
+    </g>
+
+    <text x="58" y="454" font-family="Consolas, monospace" font-size="12" fill="#64748b">Slide 1 of 6  |  Presenter: Raka Pratama  |  Speaker Notes Attached</text>
+  </g>
+</svg>
+

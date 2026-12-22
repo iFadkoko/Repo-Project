@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Next.js & static build output
+.next/
+out/
+.admin-backup/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Local SQLite database (auto-seeded from tracked data/*.json)
+data/*.sqlite*
+
+# Keep JSON data & uploaded assets tracked
+!data/
+!data/*.json
+!public/uploads/
+!public/uploads/.gitkeep
+

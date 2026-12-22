@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <rect width="1200" height="720" fill="#0d1117"/>
+  <rect x="30" y="30" width="1140" height="660" rx="14" fill="#131922" stroke="#263241" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="30" y="30" width="1140" height="62" rx="14" fill="#161e2b"/>
+  <text x="64" y="68" font-family="Segoe UI, sans-serif" font-size="20" font-weight="bold" fill="#f8fafc">Smart Workshop BOM Tracker</text>
+  <rect x="930" y="46" width="210" height="30" rx="15" fill="#10b981" fill-opacity="0.16" stroke="#10b981"/>
+  <text x="1035" y="66" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#10b981">REST API • MySQL 8.0</text>
+
+  <!-- KPI Cards -->
+  <g transform="translate(64, 122)">
+    <rect width="250" height="110" rx="10" fill="#192230" stroke="#2d3b4f"/>
+    <text x="20" y="34" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">ACTIVE PARTS</text>
+    <text x="20" y="78" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold" fill="#f8fafc">1,284</text>
+    <text x="180" y="78" font-family="Consolas, monospace" font-size="12" fill="#10b981">+14%</text>
+
+    <rect x="275" width="250" height="110" rx="10" fill="#192230" stroke="#2d3b4f"/>
+    <text x="295" y="34" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">AVG LEAD TIME</text>
+    <text x="295" y="78" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold" fill="#38bdf8">6.2 d</text>
+
+    <rect x="550" width="250" height="110" rx="10" fill="#192230" stroke="#2d3b4f"/>
+    <text x="570" y="34" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">COST VARIANCE</text>
+    <text x="570" y="78" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold" fill="#10b981">-3.8%</text>
+
+    <rect x="825" width="247" height="110" rx="10" fill="#192230" stroke="#2d3b4f"/>
+    <text x="845" y="34" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">API P95 LATENCY</text>
+    <text x="845" y="78" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold" fill="#f59e0b">42 ms</text>
+  </g>
+
+  <!-- Table preview -->
+  <g transform="translate(64, 265)">
+    <rect width="670" height="380" rx="10" fill="#0f151d" stroke="#2d3b4f"/>
+    <rect width="670" height="44" rx="10" fill="#1c2738"/>
+    <text x="22" y="28" font-family="Consolas, monospace" font-size="12" fill="#cbd5e1">PART NO.       DESCRIPTION               MAT        QTY     UNIT COST</text>
+    <g font-family="Consolas, monospace" font-size="12">
+      <text x="22" y="84" fill="#38bdf8">PGB-001</text><text x="148" y="84" fill="#f8fafc">Sun Gear M2 Z=18</text><text x="368" y="84" fill="#94a3b8">SCM440</text><text x="466" y="84" fill="#e2e8f0">1</text><text x="546" y="84" fill="#10b981">Rp 420.000</text>
+      <line x1="16" y1="104" x2="654" y2="104" stroke="#1e293b"/>
+      <text x="22" y="136" fill="#38bdf8">PGB-002</text><text x="148" y="136" fill="#f8fafc">Planet Gear M2 Z=24</text><text x="368" y="136" fill="#94a3b8">SCM440</text><text x="466" y="136" fill="#e2e8f0">3</text><text x="546" y="136" fill="#10b981">Rp 380.000</text>
+      <line x1="16" y1="156" x2="654" y2="156" stroke="#1e293b"/>
+      <text x="22" y="188" fill="#38bdf8">PGB-003</text><text x="148" y="188" fill="#f8fafc">Housing Flange Ø220</text><text x="368" y="188" fill="#94a3b8">AL 6061</text><text x="466" y="188" fill="#e2e8f0">1</text><text x="546" y="188" fill="#10b981">Rp 1.250.000</text>
+      <line x1="16" y1="208" x2="654" y2="208" stroke="#1e293b"/>
+      <text x="22" y="240" fill="#38bdf8">HMB-104</text><text x="148" y="240" fill="#f8fafc">Manifold Block 6-Port</text><text x="368" y="240" fill="#94a3b8">7075-T6</text><text x="466" y="240" fill="#e2e8f0">2</text><text x="546" y="240" fill="#10b981">Rp 2.890.000</text>
+      <line x1="16" y1="260" x2="654" y2="260" stroke="#1e293b"/>
+      <text x="22" y="292" fill="#38bdf8">SPB-209</text><text x="148" y="292" fill="#f8fafc">Spindle Bracket Ø62H7</text><text x="368" y="292" fill="#94a3b8">AL 6061</text><text x="466" y="292" fill="#e2e8f0">4</text><text x="546" y="292" fill="#10b981">Rp 640.000</text>
+      <line x1="16" y1="312" x2="654" y2="312" stroke="#1e293b"/>
+      <text x="22" y="344" fill="#38bdf8">CVF-310</text><text x="148" y="344" fill="#f8fafc">SHS 50×50 Weldment</text><text x="368" y="344" fill="#94a3b8">SS400</text><text x="466" y="344" fill="#e2e8f0">1</text><text x="546" y="344" fill="#10b981">Rp 4.750.000</text>
+    </g>
+  </g>
+
+  <!-- Right Chart Panel -->
+  <g transform="translate(760, 265)">
+    <rect width="376" height="380" rx="10" fill="#0f151d" stroke="#2d3b4f"/>
+    <text x="24" y="36" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">MONTHLY MATERIAL SPEND</text>
+    <g transform="translate(36, 300)">
+      <rect x="0" y="-95" width="38" height="95" rx="4" fill="#38bdf8"/>
+      <rect x="54" y="-140" width="38" height="140" rx="4" fill="#38bdf8"/>
+      <rect x="108" y="-118" width="38" height="118" rx="4" fill="#10b981"/>
+      <rect x="162" y="-190" width="38" height="190" rx="4" fill="#10b981"/>
+      <rect x="216" y="-165" width="38" height="165" rx="4" fill="#38bdf8"/>
+      <rect x="270" y="-215" width="38" height="215" rx="4" fill="#f59e0b"/>
+      <g font-family="Consolas, monospace" font-size="11" fill="#64748b" text-anchor="middle">
+        <text x="19" y="24">JAN</text><text x="73" y="24">FEB</text><text x="127" y="24">MAR</text>
+        <text x="181" y="24">APR</text><text x="235" y="24">MEI</text><text x="289" y="24">JUN</text>
+      </g>
+    </g>
+  </g>
+</svg>
+

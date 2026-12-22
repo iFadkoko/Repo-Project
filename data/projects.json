@@ -1,0 +1,2126 @@
+[
+  {
+    "id": "cad-wrc-001",
+    "slug": "wrc-steering-wheel",
+    "title": "WRC Steering Wheel",
+    "subtitle": "Rally Competition Wheel Assembly — 44 SolidCraft Bodies",
+    "category": "cad",
+    "summary": "Model 3D SolidCraft setir reli WRC diameter 320 mm terdiri dari 44 komponen presisi termasuk rim ergonomis, plat spoke, layar LCD telemetri, rotary encoder, dan paddle shifter.",
+    "description": "Assembly penuh setir balap WRC yang dimodelkan di SolidCraft 3D dan dioptimalkan untuk web STL viewer (1.40 MB, 29.456 segitiga). Mencakup rim berdiameter luar 320 mm dengan center marker atas, plat spoke utama, modul LCD display, tombol taktil, serta 3 rotary encoder knob.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-10",
+    "tags": [
+      "SolidCraft",
+      "STL 3D",
+      "Motorsport",
+      "Assembly",
+      "CNC"
+    ],
+    "thumbnail": "/samples/cad-planetary-gearbox.svg",
+    "images": [
+      "/samples/cad-planetary-gearbox.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "3D CAD Modeling (SolidCraft)"
+      }
+    ],
+    "downloadUrl": "/models/wrc-steering-wheel.stl",
+    "order": 1,
+    "cadMeta": {
+      "software": "SolidCraft 3D",
+      "drawingNumber": "SC-WRC-320-001",
+      "scale": "1:2",
+      "material": "Carbon Fiber / AL 6061-T6",
+      "tolerance": "ISO 2768-m (±0.10 mm)",
+      "revision": "A",
+      "projection": "Third Angle",
+      "softwareTheme": "solidworks",
+      "blueprintSvg": "/samples/cad-planetary-gearbox.svg",
+      "stlUrl": "/models/wrc-steering-wheel.stl",
+      "modelSize": "1.40 MB",
+      "triangleCount": 29456,
+      "bodyCount": 44,
+      "dimensions": [
+        {
+          "label": "Outer Rim Diameter",
+          "value": "320.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Rim Grip Thickness",
+          "value": "32.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Spokes Plate Span",
+          "value": "255.6",
+          "unit": "mm"
+        },
+        {
+          "label": "Solid Bodies",
+          "value": "44",
+          "unit": "parts"
+        },
+        {
+          "label": "Mesh Triangles",
+          "value": "29,456",
+          "unit": "tris"
+        },
+        {
+          "label": "STL File Size",
+          "value": "1.40",
+          "unit": "MB"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "WRC-RIM-320",
+          "description": "Ergonomic Rally Wheel Rim Ø320",
+          "material": "Alcantara / AL Core",
+          "qty": 1,
+          "weight": "0.95 kg"
+        },
+        {
+          "itemNo": "2",
+          "partNumber": "WRC-SPK-001",
+          "description": "CNC Machined Spokes Plate",
+          "material": "AL 6061-T6",
+          "qty": 1,
+          "weight": "0.30 kg"
+        },
+        {
+          "itemNo": "3",
+          "partNumber": "WRC-LCD-058",
+          "description": "Telemetry LCD Display Module 58×30",
+          "material": "ABS / Glass",
+          "qty": 1,
+          "weight": "0.04 kg"
+        },
+        {
+          "itemNo": "4",
+          "partNumber": "WRC-ENC-003",
+          "description": "Knurled Rotary Encoder Knobs",
+          "material": "Anodized AL",
+          "qty": 3,
+          "weight": "0.06 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "wrc_steering_wheel.sc",
+          "type": "assembly",
+          "detail": "44 solid bodies · 29,456 tris"
+        },
+        {
+          "name": "Rim",
+          "type": "revolve",
+          "detail": "Ø320 mm outer sweep profile"
+        },
+        {
+          "name": "CenterMarker",
+          "type": "extrude",
+          "detail": "12-o'clock alignment band"
+        },
+        {
+          "name": "SpokesPlate",
+          "type": "extrude",
+          "detail": "255.6 mm structural hub plate"
+        },
+        {
+          "name": "LCD_Display",
+          "type": "part",
+          "detail": "58 × 30 mm dash bezel"
+        },
+        {
+          "name": "Encoder_Knobs (L / C / R)",
+          "type": "part",
+          "detail": "3× tactile rotary selectors"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "rev": "A",
+          "date": "2026-03-10",
+          "description": "Web-optimized compact STL export (chord 0.35 mm)",
+          "by": "RP"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cad-gitar-002",
+    "slug": "electric-guitar-body",
+    "title": "Electric Guitar Body",
+    "subtitle": "Full Multi-Body Instrument Assembly — 123 SolidCraft Bodies",
+    "category": "cad",
+    "summary": "Model 3D SolidCraft gitar elektrik multi-komponen terdiri dari 123 bodi padat meliputi kontur bodi, neck, fretboard, pickup, bridge, knob kontrol, dan baut pickguard.",
+    "description": "Pemodelan CAD parametrik penuh instrumen gitar elektrik di SolidCraft 3D yang dioptimalkan ke format binary STL (2.64 MB, 55.440 segitiga) untuk inspeksi orbit real-time di browser dengan presisi detail permukaan melengkung.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-08",
+    "tags": [
+      "SolidCraft",
+      "STL 3D",
+      "Product Design",
+      "Multi-Body",
+      "Surfacing"
+    ],
+    "thumbnail": "/samples/cad-cnc-bracket.svg",
+    "images": [
+      "/samples/cad-cnc-bracket.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Industrial & CAD Modeler"
+      }
+    ],
+    "downloadUrl": "/models/gitar.stl",
+    "order": 2,
+    "cadMeta": {
+      "software": "SolidCraft 3D",
+      "drawingNumber": "SC-GTR-123-002",
+      "scale": "1:5",
+      "material": "Alder / Maple / Chrome Hardware",
+      "tolerance": "ISO 2768-m (±0.15 mm)",
+      "revision": "A",
+      "projection": "Third Angle",
+      "softwareTheme": "solidworks",
+      "blueprintSvg": "/samples/cad-cnc-bracket.svg",
+      "stlUrl": "/models/gitar.stl",
+      "modelSize": "2.64 MB",
+      "triangleCount": 55440,
+      "bodyCount": 123,
+      "dimensions": [
+        {
+          "label": "Total Surface Area",
+          "value": "5,640",
+          "unit": "cm²"
+        },
+        {
+          "label": "Solid Volume",
+          "value": "5,179",
+          "unit": "cm³"
+        },
+        {
+          "label": "Solid Bodies",
+          "value": "123",
+          "unit": "parts"
+        },
+        {
+          "label": "Mesh Triangles",
+          "value": "55,440",
+          "unit": "tris"
+        },
+        {
+          "label": "STL File Size",
+          "value": "2.64",
+          "unit": "MB"
+        },
+        {
+          "label": "Chord Tolerance",
+          "value": "0.35",
+          "unit": "mm"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "GTR-BDY-001",
+          "description": "Contoured Solid Guitar Body",
+          "material": "Alder Hardwood",
+          "qty": 1,
+          "weight": "2.15 kg"
+        },
+        {
+          "itemNo": "2",
+          "partNumber": "GTR-NCK-002",
+          "description": "Bolt-On Neck & Fretboard Assembly",
+          "material": "Maple / Rosewood",
+          "qty": 1,
+          "weight": "0.82 kg"
+        },
+        {
+          "itemNo": "3",
+          "partNumber": "GTR-PKP-003",
+          "description": "Pickup & Bridge Hardware Set",
+          "material": "Nickel / Steel",
+          "qty": 1,
+          "weight": "0.64 kg"
+        },
+        {
+          "itemNo": "4",
+          "partNumber": "GTR-SCR-M3",
+          "description": "Pickguard Mounting Screws",
+          "material": "Stainless Steel",
+          "qty": 10,
+          "weight": "0.02 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "gitar.sc",
+          "type": "assembly",
+          "detail": "123 solid bodies · 55,440 tris"
+        },
+        {
+          "name": "Body_Contour",
+          "type": "extrude",
+          "detail": "Double-cutaway ergonomic silhouette"
+        },
+        {
+          "name": "Neck_And_Frets",
+          "type": "part",
+          "detail": "22-fret scaled neck profile"
+        },
+        {
+          "name": "Pickguard_And_Screws",
+          "type": "part",
+          "detail": "Multi-fastener faceplate assembly"
+        },
+        {
+          "name": "Bridge_And_Pickups",
+          "type": "part",
+          "detail": "Saddles, coils & control knobs"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "rev": "A",
+          "date": "2026-03-08",
+          "description": "Web-optimized compact STL export (chord 0.35 mm)",
+          "by": "RP"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cad-002",
+    "slug": "hydraulic-manifold-block",
+    "title": "Hydraulic Manifold Block 6-Port",
+    "subtitle": "350 Bar High-Pressure Billet Manifold",
+    "category": "cad",
+    "summary": "Blok manifold hidrolik 6-port tekanan kerja 350 bar berbahan billet 7075-T651 dengan jalur bor internal (gundrill) dan cavity SAE-10.",
+    "description": "Gambar kerja detail AutoCAD 2D/3D yang menampilkan jalur fluida tersembunyi (hidden channels), ketebalan dinding aman minimum 8 mm, spesifikasi ulir BSPP G3/4 & SAE J1926, serta lapisan hard anodize Type III 50 mikron.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-01-29",
+    "tags": [
+      "AutoCAD",
+      "Hydraulics",
+      "7075-T6",
+      "350 Bar",
+      "Gundrill"
+    ],
+    "thumbnail": "/samples/cad-hydraulic-manifold.svg",
+    "images": [
+      "/samples/cad-hydraulic-manifold.svg",
+      "/samples/gallery-manifold-render.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "CAD & Fluid Routing Engineer"
+      }
+    ],
+    "downloadUrl": "/samples/cad-hydraulic-manifold.svg",
+    "order": 2,
+    "cadMeta": {
+      "software": "AutoCAD Mechanical 2025",
+      "drawingNumber": "HMB-6P-350-R2",
+      "scale": "1:1",
+      "material": "AL 7075-T651 Billet",
+      "tolerance": "ISO 2768-fH (Ra 0.8 seal faces)",
+      "revision": "B",
+      "projection": "Third Angle",
+      "softwareTheme": "autocad",
+      "blueprintSvg": "/samples/cad-hydraulic-manifold.svg",
+      "dimensions": [
+        {
+          "label": "Overall Length",
+          "value": "280.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Overall Width",
+          "value": "165.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Block Height",
+          "value": "110.0",
+          "unit": "mm"
+        },
+        {
+          "label": "P-Gallery Bore",
+          "value": "Ø16.5",
+          "unit": "mm"
+        },
+        {
+          "label": "T-Gallery Bore",
+          "value": "Ø19.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Max Working Pressure",
+          "value": "350",
+          "unit": "bar"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "HMB-6P-BLK",
+          "description": "Machined 6-Port Manifold Block",
+          "material": "7075-T651",
+          "qty": 1,
+          "weight": "14.2 kg"
+        },
+        {
+          "itemNo": "2",
+          "partNumber": "SAE-PLG-10",
+          "description": "Hex Socket Cavity Plug SAE-10",
+          "material": "Carbon Steel",
+          "qty": 6,
+          "weight": "0.08 kg"
+        },
+        {
+          "itemNo": "3",
+          "partNumber": "FTG-BSP-G34",
+          "description": "High-Pressure Fitting G3/4",
+          "material": "Brass / Steel",
+          "qty": 4,
+          "weight": "0.24 kg"
+        },
+        {
+          "itemNo": "4",
+          "partNumber": "OR-VITON-90",
+          "description": "Viton O-Ring 90 Shore A",
+          "material": "FKM",
+          "qty": 10,
+          "weight": "0.01 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "HMB-6P-350.dwg",
+          "type": "assembly",
+          "detail": "Master 2D/3D layout"
+        },
+        {
+          "name": "Layer: 0_VISIBLE_CONTOUR",
+          "type": "extrude",
+          "detail": "280×165×110 billet stock"
+        },
+        {
+          "name": "Layer: 1_HIDDEN_GALLERY_P",
+          "type": "extrude",
+          "detail": "Ø16.5 gundrill high-pressure"
+        },
+        {
+          "name": "Layer: 2_HIDDEN_GALLERY_T",
+          "type": "extrude",
+          "detail": "Ø19.0 return line"
+        },
+        {
+          "name": "Layer: 3_SAE_CAVITY",
+          "type": "revolve",
+          "detail": "P1, A1, B1 stepped ports"
+        },
+        {
+          "name": "Datum_SealFace_Top",
+          "type": "plane",
+          "detail": "Flatness 0.02 / Ra 0.8"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "rev": "A",
+          "date": "2025-12-10",
+          "description": "Initial 6-port routing schematic",
+          "by": "RP"
+        },
+        {
+          "rev": "B",
+          "date": "2026-01-29",
+          "description": "Increased wall clearance between P1 and T-gallery to 11.4 mm",
+          "by": "RP"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cad-gear-003",
+    "slug": "precision-spur-gear",
+    "title": "Precision Spur Gear",
+    "subtitle": "Single-Body Involute Mechanical Gear — Ø104 mm",
+    "category": "cad",
+    "summary": "Roda gigi lurus (spur gear) presisi berdiameter luar 104 mm dan tebal 42 mm yang dimodelkan sebagai satu bodi solid manifold di SolidCraft 3D.",
+    "description": "Komponen transmisi mekanikal spur gear dengan profil gigi involute, hub aksial, dan lubang poros presisi. Diekspor dengan optimasi flat-faces compact menghasilkan file STL ultra-ringan 0.17 MB (3.484 segitiga) yang dimuat instan di WebGL.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-05",
+    "tags": [
+      "SolidCraft",
+      "STL 3D",
+      "Spur Gear",
+      "Mechanical",
+      "ISO-2768"
+    ],
+    "thumbnail": "/samples/cad-hydraulic-manifold.svg",
+    "images": [
+      "/samples/cad-hydraulic-manifold.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Mechanical CAD Designer"
+      }
+    ],
+    "downloadUrl": "/models/gear.stl",
+    "order": 3,
+    "cadMeta": {
+      "software": "SolidCraft 3D",
+      "drawingNumber": "SC-SPG-104-003",
+      "scale": "1:1",
+      "material": "SCM440 Alloy Steel",
+      "tolerance": "ISO 2768-fH (±0.02 mm bore)",
+      "revision": "A",
+      "projection": "Third Angle",
+      "softwareTheme": "solidworks",
+      "blueprintSvg": "/samples/cad-hydraulic-manifold.svg",
+      "stlUrl": "/models/gear.stl",
+      "modelSize": "0.17 MB",
+      "triangleCount": 3484,
+      "bodyCount": 1,
+      "dimensions": [
+        {
+          "label": "Outer Diameter",
+          "value": "104.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Axial Width",
+          "value": "42.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Solid Volume",
+          "value": "181.8",
+          "unit": "cm³"
+        },
+        {
+          "label": "Solid Bodies",
+          "value": "1",
+          "unit": "part"
+        },
+        {
+          "label": "Mesh Triangles",
+          "value": "3,484",
+          "unit": "tris"
+        },
+        {
+          "label": "STL File Size",
+          "value": "0.17",
+          "unit": "MB"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "SPG-104-42",
+          "description": "Precision Involute Spur Gear Ø104×42",
+          "material": "SCM440 Hardened",
+          "qty": 1,
+          "weight": "1.42 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "gear.sc",
+          "type": "part",
+          "detail": "1 closed solid body · 3,484 tris"
+        },
+        {
+          "name": "SpurGear",
+          "type": "extrude",
+          "detail": "Ø104 mm involute profile × 42 mm"
+        },
+        {
+          "name": "Hub_And_Bore",
+          "type": "revolve",
+          "detail": "Concentric shaft bore & shoulder"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "rev": "A",
+          "date": "2026-03-05",
+          "description": "Web-optimized compact STL export (chord 0.35 mm)",
+          "by": "RP"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cad-003",
+    "slug": "cnc-spindle-bracket-iso9001",
+    "title": "CNC Spindle Bracket ISO-9001",
+    "subtitle": "Precision Clamping Mount with GD&T Callouts",
+    "category": "cad",
+    "summary": "Braket spindle CNC 3-axis dengan lubang presisi Ø62 H7, spesifikasi GD&T tegak lurus & kerataan, serta catatan proses inspeksi CMM.",
+    "description": "Dirancang khusus untuk router CNC desktop dan otomasi industri ringan. Menggunakan material aluminium 6061-T6 dengan slit-clamp terintegrasi, chamfer deburring 0.5×45°, serta finish bead blast dan clear anodize.",
+    "featured": false,
+    "status": "completed",
+    "date": "2026-01-08",
+    "tags": [
+      "SolidWorks",
+      "GD&T",
+      "ISO-9001",
+      "CNC Mill",
+      "AL 6061"
+    ],
+    "thumbnail": "/samples/cad-cnc-bracket.svg",
+    "images": [
+      "/samples/cad-cnc-bracket.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Design & DFM Engineer"
+      }
+    ],
+    "downloadUrl": "/samples/cad-cnc-bracket.svg",
+    "order": 3,
+    "cadMeta": {
+      "software": "SolidWorks 2025",
+      "drawingNumber": "SPB-62-ISO9001",
+      "scale": "1:1",
+      "material": "AL 6061-T6",
+      "tolerance": "Ø62 H7 (+0.030 / 0)",
+      "revision": "A",
+      "projection": "Third Angle",
+      "softwareTheme": "solidworks",
+      "blueprintSvg": "/samples/cad-cnc-bracket.svg",
+      "dimensions": [
+        {
+          "label": "Base Width",
+          "value": "180.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Overall Height",
+          "value": "145.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Thickness",
+          "value": "60.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Spindle Bore",
+          "value": "Ø62 H7",
+          "unit": "mm"
+        },
+        {
+          "label": "Perpendicularity",
+          "value": "0.02",
+          "unit": "mm"
+        },
+        {
+          "label": "Mass",
+          "value": "1.42",
+          "unit": "kg"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "SPB-62-BODY",
+          "description": "CNC Machined Spindle Clamp",
+          "material": "AL 6061-T6",
+          "qty": 1,
+          "weight": "1.42 kg"
+        },
+        {
+          "itemNo": "2",
+          "partNumber": "DIN912-M8x45",
+          "description": "Socket Head Cap Screw M8×45",
+          "material": "Class 12.9",
+          "qty": 2,
+          "weight": "0.04 kg"
+        },
+        {
+          "itemNo": "3",
+          "partNumber": "DIN912-M8x25",
+          "description": "Base Mounting Bolt M8×25",
+          "material": "Stainless A2",
+          "qty": 4,
+          "weight": "0.02 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "SPB-62-Clamp.SLDPRT",
+          "type": "part",
+          "detail": "Single billet machined part"
+        },
+        {
+          "name": "Extrude-BasePlate",
+          "type": "extrude",
+          "detail": "180×60×30 flange"
+        },
+        {
+          "name": "Boss-SpindleArch",
+          "type": "extrude",
+          "detail": "R85 concentric arch"
+        },
+        {
+          "name": "Cut-Bore62H7",
+          "type": "extrude",
+          "detail": "Reamed precision bore"
+        },
+        {
+          "name": "Cut-SlitClamp",
+          "type": "extrude",
+          "detail": "4 mm relief slot"
+        },
+        {
+          "name": "Fillet_All_R12",
+          "type": "fillet",
+          "detail": "CNC endmill corner radius"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cad-004",
+    "slug": "industrial-conveyor-frame",
+    "title": "Industrial Conveyor Frame 2400 mm",
+    "subtitle": "Structural Steel Weldment & Roller Elevation",
+    "category": "cad",
+    "summary": "Struktur rangka konveyor baja SS400 panjang 2400 mm dengan kapasitas beban 450 kg/m, profil SHS 50×50×3 dan C-Channel 100×50×5.",
+    "description": "Gambar fabrikasi las (weldment) lengkap dengan jarak antar roller, bracing diagonal truss, foot pad levelling, dan referensi motor penggerak SEW 1.5 kW untuk jalur logistik manufaktur.",
+    "featured": false,
+    "status": "in-progress",
+    "date": "2026-02-25",
+    "tags": [
+      "AutoCAD",
+      "Weldment",
+      "SS400",
+      "Conveyor",
+      "Structural"
+    ],
+    "thumbnail": "/samples/cad-conveyor-frame.svg",
+    "images": [
+      "/samples/cad-conveyor-frame.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Structural CAD Designer"
+      },
+      {
+        "name": "Bagus Santoso",
+        "role": "Fabrication Consultant"
+      }
+    ],
+    "downloadUrl": "/samples/cad-conveyor-frame.svg",
+    "order": 4,
+    "cadMeta": {
+      "software": "AutoCAD 2025",
+      "drawingNumber": "CVF-2400-WLD",
+      "scale": "1:10",
+      "material": "SS400 Structural Steel",
+      "tolerance": "ISO 13920-B (Welded Structures)",
+      "revision": "D",
+      "projection": "Third Angle",
+      "softwareTheme": "autocad",
+      "blueprintSvg": "/samples/cad-conveyor-frame.svg",
+      "dimensions": [
+        {
+          "label": "Overall Span",
+          "value": "2400.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Frame Height",
+          "value": "850.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Belt Width",
+          "value": "600.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Load Capacity",
+          "value": "450",
+          "unit": "kg/m"
+        },
+        {
+          "label": "Total Mass",
+          "value": "168",
+          "unit": "kg"
+        },
+        {
+          "label": "Drive Power",
+          "value": "1.5",
+          "unit": "kW"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "CVF-RAIL-2400",
+          "description": "C-Channel 100×50×5 Main Rail",
+          "material": "SS400",
+          "qty": 2,
+          "weight": "38.0 kg"
+        },
+        {
+          "itemNo": "2",
+          "partNumber": "CVF-LEG-SHS50",
+          "description": "Square Hollow 50×50×3 Leg",
+          "material": "SS400",
+          "qty": 6,
+          "weight": "6.4 kg"
+        },
+        {
+          "itemNo": "3",
+          "partNumber": "CVF-RLR-50",
+          "description": "Idler Steel Roller Ø50×600",
+          "material": "Galvanized",
+          "qty": 13,
+          "weight": "2.1 kg"
+        },
+        {
+          "itemNo": "4",
+          "partNumber": "SEW-R37-1.5KW",
+          "description": "Helical Gearmotor 380V/50Hz",
+          "material": "Assembly",
+          "qty": 1,
+          "weight": "24.5 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "CVF-2400-WLD.dwg",
+          "type": "assembly",
+          "detail": "Structural weldment master"
+        },
+        {
+          "name": "MainSideRails_C100",
+          "type": "extrude",
+          "detail": "2400 mm span pair"
+        },
+        {
+          "name": "SupportLegs_SHS50",
+          "type": "extrude",
+          "detail": "3 vertical bent stations"
+        },
+        {
+          "name": "CrossBracing_Truss",
+          "type": "mate",
+          "detail": "MIG AWS E70S-6 fillet weld"
+        },
+        {
+          "name": "RollerArray_Pitch70",
+          "type": "mate",
+          "detail": "13× idler + 2× drum"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cad-001",
+    "slug": "planetary-gearbox-assembly",
+    "title": "Planetary Gearbox Assembly 4.5:1",
+    "subtitle": "High-Torque Compact Epicyclic Reduction Unit",
+    "category": "cad",
+    "summary": "Assembly gearbox planetari rasio 4.5:1 dengan kapasitas torsi 480 Nm, lengkap dengan gambar kerja ISO, daftar BOM manufaktur, dan pohon fitur SolidWorks.",
+    "description": "Desain mekanikal lengkap unit reduksi planetari satu tingkat yang ditujukan untuk aktuator industri dan sistem conveyor tugas berat. Meliputi kalkulasi modul gigi M2, analisis interferensi ring-planet-sun, pemilihan bearing 6008-2RS, housing aluminium 6061-T6 CNC, serta dokumentasi toleransi perakitan.",
+    "featured": false,
+    "status": "completed",
+    "date": "2026-02-18",
+    "tags": [
+      "SolidWorks",
+      "Gearbox",
+      "BOM",
+      "ISO-2768",
+      "CNC"
+    ],
+    "thumbnail": "/samples/cad-planetary-gearbox.svg",
+    "images": [
+      "/samples/cad-planetary-gearbox.svg",
+      "/samples/gallery-gearbox-render.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Lead Mechanical Designer"
+      },
+      {
+        "name": "Dimas Wijaya",
+        "role": "Stress & FEA Verification"
+      }
+    ],
+    "downloadUrl": "/samples/cad-planetary-gearbox.svg",
+    "order": 4,
+    "cadMeta": {
+      "software": "SolidWorks 2025",
+      "drawingNumber": "PGB-450-ASSY-001",
+      "scale": "1:2",
+      "material": "SCM440 / AL 6061-T6",
+      "tolerance": "ISO 2768-m (±0.05 mm bore)",
+      "revision": "C",
+      "projection": "Third Angle",
+      "softwareTheme": "solidworks",
+      "blueprintSvg": "/samples/cad-planetary-gearbox.svg",
+      "dimensions": [
+        {
+          "label": "Outer Housing OD",
+          "value": "220.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Axial Length",
+          "value": "148.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Planet Pitch Circle (PCD)",
+          "value": "96.0",
+          "unit": "mm"
+        },
+        {
+          "label": "Reduction Ratio",
+          "value": "4.5 : 1",
+          "unit": "ratio"
+        },
+        {
+          "label": "Max Output Torque",
+          "value": "480",
+          "unit": "Nm"
+        },
+        {
+          "label": "Gear Module",
+          "value": "M2.0",
+          "unit": "ISO"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "PGB-450-001",
+          "description": "Sun Gear Z=18, M2",
+          "material": "SCM440 Hardened",
+          "qty": 1,
+          "weight": "0.68 kg"
+        },
+        {
+          "itemNo": "2",
+          "partNumber": "PGB-450-002",
+          "description": "Planet Gear Z=24, M2",
+          "material": "SCM440 Hardened",
+          "qty": 3,
+          "weight": "0.52 kg"
+        },
+        {
+          "itemNo": "3",
+          "partNumber": "PGB-450-003",
+          "description": "Internal Ring Gear Z=66",
+          "material": "S45C Nitrocarburized",
+          "qty": 1,
+          "weight": "2.45 kg"
+        },
+        {
+          "itemNo": "4",
+          "partNumber": "PGB-450-004",
+          "description": "Flanged Housing Ø220",
+          "material": "AL 6061-T6",
+          "qty": 1,
+          "weight": "3.10 kg"
+        },
+        {
+          "itemNo": "5",
+          "partNumber": "PGB-450-005",
+          "description": "Output Carrier Plate",
+          "material": "SS400 / S45C",
+          "qty": 1,
+          "weight": "1.65 kg"
+        },
+        {
+          "itemNo": "6",
+          "partNumber": "STD-BRG-6008",
+          "description": "Deep Groove Bearing 6008-2RS",
+          "material": "Chrome Steel",
+          "qty": 2,
+          "weight": "0.19 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "PGB-450-Assembly.SLDASM",
+          "type": "assembly",
+          "detail": "Top-level assembly (28 parts)"
+        },
+        {
+          "name": "Front Plane / Top Plane / Right Plane",
+          "type": "plane",
+          "detail": "Datum references"
+        },
+        {
+          "name": "Housing_Flange_220.SLDPRT",
+          "type": "part",
+          "detail": "AL 6061-T6 CNC turned"
+        },
+        {
+          "name": "Sketch1 — Flange Profile",
+          "type": "sketch",
+          "detail": "Fully defined Ø220 OD"
+        },
+        {
+          "name": "Boss-Revolve1",
+          "type": "revolve",
+          "detail": "360° axial revolution"
+        },
+        {
+          "name": "Cut-Extrude_BoltCircle",
+          "type": "extrude",
+          "detail": "8× M10 PCD Ø192"
+        },
+        {
+          "name": "Fillet_StressRelief",
+          "type": "fillet",
+          "detail": "R3.0 inner shoulder"
+        },
+        {
+          "name": "GearMate_Sun_Planets",
+          "type": "mate",
+          "detail": "Mechanical ratio 18:24"
+        },
+        {
+          "name": "Concentric_CarrierShaft",
+          "type": "mate",
+          "detail": "Aligned to Axis-A"
+        }
+      ],
+      "revisionHistory": [
+        {
+          "rev": "A",
+          "date": "2025-11-04",
+          "description": "Initial concept layout & gear ratio sizing",
+          "by": "RP"
+        },
+        {
+          "rev": "B",
+          "date": "2026-01-12",
+          "description": "Updated bearing seat tolerance to H7/k6",
+          "by": "RP"
+        },
+        {
+          "rev": "C",
+          "date": "2026-02-18",
+          "description": "Added R3 stress relief fillet & approved for CNC",
+          "by": "DW"
+        }
+      ]
+    }
+  },
+  {
+    "id": "web-001",
+    "slug": "my-repo-portfolio-engine",
+    "title": "My Repo Portfolio Engine",
+    "subtitle": "Multi-Workspace CMS & Zero-Leak Static Netlify Export",
+    "category": "webdev",
+    "summary": "Platform portofolio dual-mode berbasis Next.js 15 yang memisahkan UI lokal CMS (/admin + REST API) dari hasil static export ke Netlify CDN.",
+    "description": "Dibangun dengan adapter storage modular yang menggunakan SQLite lokal (node:sqlite) dengan auto-sync ke file JSON, serta opsi Supabase PostgreSQL. Skrip build-static.mjs secara otomatis membackup dan mengembalikan route /admin dan /api menggunakan blok finally serta signal handler agar tidak pernah ada kebocoran endpoint ke bundle publik.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-01",
+    "tags": [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "Netlify",
+      "Supabase"
+    ],
+    "thumbnail": "/samples/web-portfolio-engine.svg",
+    "images": [
+      "/samples/web-portfolio-engine.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "System Architect & Full-Stack Dev"
+      }
+    ],
+    "order": 5,
+    "webMeta": {
+      "stack": [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "node:sqlite",
+        "Supabase JS"
+      ],
+      "liveUrl": "https://my-repo.netlify.app",
+      "repoUrl": "https://github.com/my-repo/portfolio",
+      "architecture": "App Router Hybrid SSG + Adapter Pattern Storage (SQLite / JSON / Supabase) + Guarded Static Export Pipeline",
+      "previewColor": "#10b981",
+      "metrics": [
+        {
+          "label": "Lighthouse Score",
+          "value": "99/100"
+        },
+        {
+          "label": "Static Build Time",
+          "value": "28s"
+        },
+        {
+          "label": "Workspace Themes",
+          "value": "4 Modes"
+        },
+        {
+          "label": "API Leaks in out/",
+          "value": "0"
+        }
+      ],
+      "highlights": [
+        "Atomic JSON file writes with Windows rename fallback",
+        "Auto-backup & guaranteed restore for /admin and /api during static export",
+        "Swappable STORAGE_DRIVER env variable (sqlite | json | supabase)",
+        "Custom themed routes: CAD, WebDev IDE, Office Fluent, 3D Gallery"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/projects",
+          "description": "List all portfolio items with optional category filter"
+        },
+        {
+          "method": "POST",
+          "path": "/api/projects",
+          "description": "Create a new project entry via local Admin CMS"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/projects/:id",
+          "description": "Update metadata, BOM, slides, or credits"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/projects/:id",
+          "description": "Remove project safely from active storage driver"
+        }
+      ],
+      "codeSnippet": {
+        "filename": "src/lib/storage/index.ts",
+        "language": "typescript",
+        "code": "export function getStorageAdapter(): StorageAdapter {\n  if (isStaticExport()) return jsonAdapter;\n  const driver = (process.env.STORAGE_DRIVER || 'sqlite').toLowerCase();\n  if (driver === 'sqlite') return sqliteAdapter;\n  if (driver === 'supabase') return supabaseAdapter;\n  return jsonAdapter;\n}"
+      }
+    }
+  },
+  {
+    "id": "web-002",
+    "slug": "cad-vault-web-viewer",
+    "title": "CAD Vault Web Viewer",
+    "subtitle": "Browser-Based Assembly Tree & Section Inspector",
+    "category": "webdev",
+    "summary": "Antarmuka web inspeksi model CAD interaktif dengan model tree, measurement tool, section clipping plane, dan telemetry performa 60 FPS.",
+    "description": "Konsep aplikasi engineering SaaS untuk meninjau file assembly STEP/STL langsung dari browser tanpa perlu instalasi workstation CAD berat. Menyediakan panel layer, toggle wireframe/shaded, serta anotasi dimensi real-time untuk kolaborasi tim manufaktur.",
+    "featured": true,
+    "status": "concept",
+    "date": "2026-02-11",
+    "tags": [
+      "React",
+      "Three.js",
+      "WebGL",
+      "TypeScript",
+      "CAD SaaS"
+    ],
+    "thumbnail": "/samples/web-cad-vault.svg",
+    "images": [
+      "/samples/web-cad-vault.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Frontend & WebGL Concept"
+      },
+      {
+        "name": "Siti Rahma",
+        "role": "UI/UX Interaction Design"
+      }
+    ],
+    "order": 6,
+    "webMeta": {
+      "stack": [
+        "React 19",
+        "Three.js",
+        "WebGL 2.0",
+        "TypeScript",
+        "Zustand",
+        "Tailwind CSS"
+      ],
+      "repoUrl": "https://github.com/my-repo/cad-vault-viewer",
+      "architecture": "Client-side WebGL Scene Graph + Virtualized Assembly Tree + Worker-based Mesh Parser",
+      "previewColor": "#38bdf8",
+      "metrics": [
+        {
+          "label": "Target FPS",
+          "value": "60 FPS"
+        },
+        {
+          "label": "Max Triangles",
+          "value": "1.2M"
+        },
+        {
+          "label": "Bundle Overhead",
+          "value": "184 KB"
+        },
+        {
+          "label": "Supported Formats",
+          "value": "STEP/STL"
+        }
+      ],
+      "highlights": [
+        "Interactive section plane clipping with live cap shading",
+        "Point-to-point distance & angle measurement HUD",
+        "Hierarchical assembly isolation and visibility toggles"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/models",
+          "description": "Fetch indexed CAD assembly manifests"
+        },
+        {
+          "method": "POST",
+          "path": "/api/annotations",
+          "description": "Pin review comment to 3D world coordinates"
+        }
+      ],
+      "codeSnippet": {
+        "filename": "src/viewer/SectionPlane.ts",
+        "language": "typescript",
+        "code": "export function applySectionClip(plane: THREE.Plane, offset: number) {\n  plane.constant = offset;\n  renderer.localClippingEnabled = true;\n  meshMaterial.clippingPlanes = [plane];\n  meshMaterial.needsUpdate = true;\n}"
+      }
+    }
+  },
+  {
+    "id": "web-003",
+    "slug": "smart-workshop-bom-tracker",
+    "title": "Smart Workshop BOM Tracker",
+    "subtitle": "Production Costing & Lead-Time REST Platform",
+    "category": "webdev",
+    "summary": "Dashboard pelacakan Bill of Materials (BOM) bengkel CNC lengkap dengan estimasi biaya material, lead time vendor, dan REST API SQLite.",
+    "description": "Menghubungkan data BOM dari gambar kerja CAD langsung ke sistem estimasi biaya dan pengadaan material bengkel. Membantu engineer memantau deviasi anggaran bulanan, status stok komponen standar, dan performa API.",
+    "featured": false,
+    "status": "in-progress",
+    "date": "2026-01-19",
+    "tags": [
+      "TypeScript",
+      "SQLite",
+      "REST API",
+      "Dashboard",
+      "BOM"
+    ],
+    "thumbnail": "/samples/web-bom-tracker.svg",
+    "images": [
+      "/samples/web-bom-tracker.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Backend & API Developer"
+      }
+    ],
+    "order": 7,
+    "webMeta": {
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "SQLite (node:sqlite)",
+        "Next.js",
+        "Recharts"
+      ],
+      "repoUrl": "https://github.com/my-repo/workshop-bom-tracker",
+      "architecture": "Layered REST API + Embedded SQLite WAL + Material Cost Aggregation Queries",
+      "previewColor": "#f59e0b",
+      "metrics": [
+        {
+          "label": "Tracked Parts",
+          "value": "1,284"
+        },
+        {
+          "label": "Avg Lead Time",
+          "value": "6.2 days"
+        },
+        {
+          "label": "Cost Variance",
+          "value": "-3.8%"
+        },
+        {
+          "label": "API P95 Latency",
+          "value": "42 ms"
+        }
+      ],
+      "highlights": [
+        "Automated CSV/JSON BOM import from SolidWorks exports",
+        "Monthly material spend analytics per alloy grade",
+        "Vendor quotation comparison & price-history audit log"
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/bom/summary",
+          "description": "Return aggregated cost and lead-time KPIs"
+        },
+        {
+          "method": "POST",
+          "path": "/api/bom/import",
+          "description": "Validate and ingest SolidWorks BOM rows"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/parts/:code/price",
+          "description": "Update latest vendor unit cost"
+        }
+      ],
+      "codeSnippet": {
+        "filename": "src/api/bom-summary.ts",
+        "language": "typescript",
+        "code": "const [rows] = await pool.query(\n  `SELECT material, SUM(qty * unit_cost) AS total_idr\n   FROM bom_items WHERE status = 'active'\n   GROUP BY material ORDER BY total_idr DESC`\n);"
+      }
+    }
+  },
+  {
+    "id": "doc-001",
+    "slug": "sop-dokumentasi-revisi-cad",
+    "title": "SOP Dokumentasi Gambar Teknik & Revisi CAD",
+    "subtitle": "Standard Operating Procedure — ISO-9001:2015",
+    "category": "admin-docs",
+    "summary": "Dokumen Word standar operasional untuk penomoran gambar kerja, kontrol revisi (A → B → C), checklist GD&T, dan matriks persetujuan rilis produksi.",
+    "description": "Disusun mengikuti format Microsoft Word korporat agar seluruh engineer, drafter, dan operator CNC mengacu pada versi gambar teknik terbaru tanpa risiko kesalahan fabrikasi.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-02-04",
+    "tags": [
+      "Word",
+      "SOP",
+      "ISO-9001",
+      "CAD Control",
+      "QA"
+    ],
+    "thumbnail": "/samples/office-word-sop.svg",
+    "images": [
+      "/samples/office-word-sop.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Author & Engineering Lead"
+      }
+    ],
+    "order": 8,
+    "officeMeta": {
+      "appType": "word",
+      "docCode": "SOP-ENG-014",
+      "version": "3.0",
+      "author": "Raka Pratama",
+      "department": "Mechanical Engineering & QA",
+      "wordSections": [
+        {
+          "id": "sec-1",
+          "heading": "1. Tujuan & Ruang Lingkup",
+          "content": "SOP ini menetapkan standar baku pembuatan, penamaan file, peninjauan toleransi, dan kontrol revisi untuk seluruh gambar teknik 2D/3D (AutoCAD DWG, SolidWorks SLDDRW/SLDPRT, serta export PDF/SVG) sebelum dirilis ke workshop maupun repositori portofolio.",
+          "bullets": [
+            "Berlaku untuk seluruh proyek mekanikal, struktural weldment, dan jig/fixture CNC.",
+            "Menjamin keterlacakan histori perubahan desain sesuai klausul ISO-9001:2015 §7.5.",
+            "Mencegah penggunaan file revisi kedaluwarsa saat proses manufaktur."
+          ]
+        },
+        {
+          "id": "sec-2",
+          "heading": "2. Aturan Penomoran & Kontrol Revisi",
+          "content": "Setiap file wajib menggunakan format kode `[KODE]-[MODUL]-[NO]-R[REV]` (contoh: `PGB-450-ASSY-001-RC`). Perubahan minor anotasi tidak mengubah geometri, sedangkan perubahan dimensi kritis atau material wajib menaikkan huruf revisi.",
+          "callout": "PENTING: Dilarang menimpa (overwrite) file gambar yang sudah berstatus APPROVED. Simpan arsip revisi sebelumnya di folder /archive/ dengan akhiran _OBSOLETE."
+        },
+        {
+          "id": "sec-3",
+          "heading": "3. Matriks Persetujuan & SLA",
+          "content": "Proses rilis gambar melalui tiga tahap verifikasi terukur agar akurasi dimensi, datum, dan daftar BOM terjaga sebelum rilis ke produksi.",
+          "table": {
+            "headers": [
+              "Tahap",
+              "Penanggung Jawab",
+              "Output Wajib",
+              "SLA"
+            ],
+            "rows": [
+              [
+                "Drafting",
+                "CAD Designer",
+                "Model 3D + Drawing DWG/SLDDRW + PDF",
+                "2 Hari Kerja"
+              ],
+              [
+                "Technical Check",
+                "Lead Mechanical",
+                "Checklist GD&T, Material & Toleransi H7/k6",
+                "1 Hari Kerja"
+              ],
+              [
+                "Final Release",
+                "Document Control",
+                "Stempel APPROVED + Sinkronisasi Register Excel",
+                "4 Jam Kerja"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sec-4",
+          "heading": "4. Checklist Pra-Rilis Workshop",
+          "content": "Sebelum dikirim ke vendor CNC atau fabrikasi las, pastikan seluruh poin wajib berikut tercentang pada lembar title block.",
+          "bullets": [
+            "Simbol proyeksi (Third Angle) dan skala sesuai ukuran kertas cetak.",
+            "Semua lubang ulir dan bore kritis memiliki toleransi eksplisit dan surface finish Ra.",
+            "Berat total (mass) dan material grade tercantum di title block & BOM."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "doc-002",
+    "slug": "master-register-proyek-bom-2026",
+    "title": "Master Register Proyek, BOM & Cost Estimation 2026",
+    "subtitle": "Multi-Sheet Engineering Workbook with Live Formulas",
+    "category": "admin-docs",
+    "summary": "Workbook Microsoft Excel interaktif berisi 3 sheet utama: Document Registry, Project Tracker, dan Cost Summary lengkap dengan string rumus perhitungan.",
+    "description": "Digunakan sebagai pusat kendali jadwal deliverable, status revisi dokumen, dan rekapitulasi anggaran proyek lintas disiplin (CAD, WebDev, Dokumentasi ISO).",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-02-20",
+    "tags": [
+      "Excel",
+      "BOM",
+      "Costing",
+      "Register",
+      "Formula"
+    ],
+    "thumbnail": "/samples/office-excel-master.svg",
+    "images": [
+      "/samples/office-excel-master.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Document Controller"
+      }
+    ],
+    "order": 9,
+    "officeMeta": {
+      "appType": "excel",
+      "docCode": "XLS-REG-2026",
+      "version": "2.4",
+      "author": "Raka Pratama",
+      "department": "Project Management Office",
+      "excelSheets": [
+        {
+          "name": "Document Registry",
+          "columns": [
+            "Doc Code",
+            "Title",
+            "Category",
+            "Rev",
+            "Status",
+            "Owner"
+          ],
+          "rows": [
+            [
+              "PGB-450-ASSY-001",
+              "Planetary Gearbox Assembly 4.5:1",
+              "CAD",
+              "C",
+              "APPROVED",
+              "Raka Pratama"
+            ],
+            [
+              "HMB-6P-350-R2",
+              "Hydraulic Manifold Block 6-Port",
+              "CAD",
+              "B",
+              "APPROVED",
+              "Raka Pratama"
+            ],
+            [
+              "SPB-62-ISO9001",
+              "CNC Spindle Bracket Ø62H7",
+              "CAD",
+              "A",
+              "APPROVED",
+              "Raka Pratama"
+            ],
+            [
+              "CVF-2400-WLD",
+              "Industrial Conveyor Frame 2400 mm",
+              "CAD",
+              "D",
+              "IN REVIEW",
+              "Bagus Santoso"
+            ],
+            [
+              "SOP-ENG-014",
+              "SOP Dokumentasi & Revisi CAD",
+              "Office",
+              "3.0",
+              "APPROVED",
+              "Raka Pratama"
+            ],
+            [
+              "VSD-CICD-004",
+              "Workflow CAD ke Netlify Deploy",
+              "Office",
+              "1.2",
+              "APPROVED",
+              "Raka Pratama"
+            ]
+          ],
+          "formulas": {
+            "E8": "=COUNTA(A2:A7)",
+            "F8": "=COUNTIF(E2:E7,\"APPROVED\")"
+          },
+          "summaryNote": "5 dari 6 dokumen teknik telah berstatus APPROVED dan siap dipublikasikan."
+        },
+        {
+          "name": "Project Tracker",
+          "columns": [
+            "ID",
+            "Project",
+            "Progress %",
+            "Lead Time (d)",
+            "Milestone",
+            "Health"
+          ],
+          "rows": [
+            [
+              "CAD-01",
+              "Planetary Gearbox 4.5:1",
+              100,
+              14,
+              "Released to CNC",
+              "On Track"
+            ],
+            [
+              "CAD-02",
+              "Hydraulic Manifold 350 Bar",
+              100,
+              10,
+              "Pressure Verified",
+              "On Track"
+            ],
+            [
+              "CAD-04",
+              "Conveyor Frame 2400 mm",
+              75,
+              18,
+              "Weldment Review",
+              "Monitor"
+            ],
+            [
+              "WEB-01",
+              "My Repo Portfolio Engine",
+              100,
+              12,
+              "Netlify Static CI",
+              "On Track"
+            ],
+            [
+              "WEB-02",
+              "CAD Vault Web Viewer",
+              45,
+              25,
+              "WebGL Prototype",
+              "Concept"
+            ],
+            [
+              "DOC-02",
+              "Master Register 2026",
+              100,
+              4,
+              "Synced to JSON",
+              "On Track"
+            ]
+          ],
+          "formulas": {
+            "C8": "=AVERAGE(C2:C7)",
+            "D8": "=SUM(D2:D7)"
+          },
+          "summaryNote": "Rata-rata progres seluruh proyek aktif mencapai 86.7% dengan SLA terjaga."
+        },
+        {
+          "name": "Cost Summary",
+          "columns": [
+            "Cost Center",
+            "Material (IDR)",
+            "Machining/Dev (IDR)",
+            "Qty",
+            "Subtotal (IDR)",
+            "PPN 11% (IDR)"
+          ],
+          "rows": [
+            [
+              "Planetary Gearbox 4.5:1",
+              8200000,
+              10300000,
+              1,
+              18500000,
+              2035000
+            ],
+            [
+              "Hydraulic Manifold 6-Port",
+              6400000,
+              7800000,
+              1,
+              14200000,
+              1562000
+            ],
+            [
+              "CNC Spindle Bracket",
+              2600000,
+              5800000,
+              1,
+              8400000,
+              924000
+            ],
+            [
+              "Conveyor Frame 2400 mm",
+              19500000,
+              12500000,
+              1,
+              32000000,
+              3520000
+            ],
+            [
+              "My Repo Web Platform",
+              0,
+              12000000,
+              1,
+              12000000,
+              1320000
+            ]
+          ],
+          "formulas": {
+            "E7": "=SUM(E2:E6)",
+            "F7": "=E7*0.11",
+            "G7": "=E7+F7"
+          },
+          "summaryNote": "Grand Total (Inc. PPN 11%): Rp 94.461.000 — estimasi Q1 2026."
+        }
+      ]
+    }
+  },
+  {
+    "id": "doc-003",
+    "slug": "design-review-gearbox-cicd",
+    "title": "Design Review Gearbox & Pipeline Deploy",
+    "subtitle": "Executive Technical Briefing Deck — 6 Slides",
+    "category": "admin-docs",
+    "summary": "Deck presentasi PowerPoint interaktif 6 slide yang merangkum hasil review desain planetary gearbox, analisis BOM, serta arsitektur static CI/CD Netlify.",
+    "description": "Menyajikan ringkasan eksekutif, metrik efisiensi mekanikal, perbandingan iterasi revisi B vs C, serta otomasi publikasi portofolio dari workstation lokal ke edge CDN.",
+    "featured": false,
+    "status": "completed",
+    "date": "2026-02-22",
+    "tags": [
+      "PowerPoint",
+      "Design Review",
+      "Gearbox",
+      "CI/CD",
+      "KPI"
+    ],
+    "thumbnail": "/samples/office-ppt-review.svg",
+    "images": [
+      "/samples/office-ppt-review.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Presenter & Author"
+      }
+    ],
+    "order": 10,
+    "officeMeta": {
+      "appType": "powerpoint",
+      "docCode": "PPT-REV-2026-Q1",
+      "version": "1.5",
+      "author": "Raka Pratama",
+      "department": "Engineering Presentation",
+      "pptSlides": [
+        {
+          "id": "slide-1",
+          "title": "Planetary Gearbox 4.5:1 & CI/CD Pipeline",
+          "subtitle": "Technical Design Review • Q1 2026 • My Repo Engineering",
+          "layout": "title",
+          "accent": "#C43E1C",
+          "bullets": [
+            "Presenter: Raka Pratama",
+            "Scope: Validasi Assembly CAD & Publikasi Portofolio Otomatis"
+          ],
+          "notes": "Selamat datang di sesi Design Review Q1 2026. Hari ini kita bahas dua pencapaian utama: rilis final Planetary Gearbox Rev C dan pipeline publikasi static Netlify."
+        },
+        {
+          "id": "slide-2",
+          "title": "Target Performa & Kendala Utama",
+          "subtitle": "Perbandingan kebutuhan industri terhadap baseline Rev B",
+          "layout": "bullets",
+          "accent": "#C43E1C",
+          "bullets": [
+            "Torsi output kontinyu minimal 450 Nm pada 140 RPM.",
+            "Diameter luar housing wajib muat di ruang ≤ 225 mm.",
+            "Perlu dokumentasi revisi ISO yang mudah diaudit tanpa server berbayar.",
+            "Publikasi portofolio wajib bebas kebocoran route /admin dan /api."
+          ],
+          "notes": "Tekankan pada batasan ruang pemasangan Ø225 mm yang membuat konfigurasi planetari 3-planet menjadi opsi paling padat."
+        },
+        {
+          "id": "slide-3",
+          "title": "Metrik Hasil Validasi Rev C",
+          "subtitle": "Peningkatan signifikan setelah penambahan fillet R3 & optimasi H7/k6",
+          "layout": "metrics",
+          "accent": "#107C41",
+          "metrics": [
+            {
+              "label": "Mechanical Efficiency",
+              "value": "96.4%",
+              "delta": "+1.8% vs Rev B"
+            },
+            {
+              "label": "Max Output Torque",
+              "value": "480 Nm",
+              "delta": "SF 2.4x"
+            },
+            {
+              "label": "Assembly Mass",
+              "value": "9.1 kg",
+              "delta": "-0.6 kg AL housing"
+            },
+            {
+              "label": "Static Build Time",
+              "value": "28 sec",
+              "delta": "0 API leaks"
+            }
+          ],
+          "notes": "Efisiensi meningkat menjadi 96.4% setelah pemilihan bearing 6008-2RS dan optimasi kelonggaran flank gigi."
+        },
+        {
+          "id": "slide-4",
+          "title": "Arsitektur Dual-Mode: Lokal CMS ↔ Netlify",
+          "subtitle": "Satu basis kode, dua lingkungan operasi aman",
+          "layout": "split",
+          "accent": "#185ABD",
+          "bullets": [
+            "Mode Lokal: npm run dev mengaktifkan /admin, /api, dan upload media.",
+            "Adapter Storage: mendukung SQLite (default + auto-sync JSON), JSON, maupun Supabase.",
+            "Mode CI/CD: build-static.mjs membackup /admin & /api sementara.",
+            "Hasil out/: HTML/CSS/SVG statis murni siap dilayani Netlify Edge CDN."
+          ],
+          "notes": "Jelaskan mengapa backup-restore berbasis finally{} menjamin file lokal tidak pernah hilang meski build dibatalkan Ctrl+C."
+        },
+        {
+          "id": "slide-5",
+          "title": "Kesiapan Manufaktur & Estimasi Jadwal",
+          "subtitle": "Milestone Q2 2026 pasca-persetujuan dokumen",
+          "layout": "bullets",
+          "accent": "#d97706",
+          "bullets": [
+            "Minggu 1–2: Pengadaan billet AL 6061-T6 dan baja SCM440.",
+            "Minggu 3–4: CNC turning housing & hobbing profil gigi M2.",
+            "Minggu 5: Perlakuan panas (hardening), perakitan, dan uji beban 480 Nm.",
+            "Minggu 6: Dokumentasi foto hasil & update status ke Completed di /admin."
+          ],
+          "notes": "Konfirmasi kesiapan vendor CNC lokal di Bandung untuk toleransi bore H7."
+        },
+        {
+          "id": "slide-6",
+          "title": "Kesimpulan & Langkah Selanjutnya",
+          "subtitle": "Seluruh deliverable CAD dan infrastruktur web siap produksi",
+          "layout": "summary",
+          "accent": "#10b981",
+          "bullets": [
+            "PGB-450-ASSY-001 Rev C disetujui untuk produksi batch prototipe.",
+            "SOP-ENG-014 & Master Register Excel telah tersinkronisasi.",
+            "Pipeline git push → Netlify deploy berjalan otomatis dalam 28 detik."
+          ],
+          "notes": "Tutup presentasi dengan sesi tanya jawab mengenai jadwal machining dan kemungkinan migrasi database ke Supabase."
+        }
+      ]
+    }
+  },
+  {
+    "id": "doc-004",
+    "slug": "workflow-cad-ke-netlify-deploy",
+    "title": "Flowchart Workflow CAD ke Netlify Deploy",
+    "subtitle": "Interactive End-to-End Engineering & CI/CD Diagram",
+    "category": "admin-docs",
+    "summary": "Diagram alir Microsoft Visio interaktif yang memetakan perjalanan proyek dari brief awal, pemodelan CAD, QA GD&T, input CMS lokal, hingga rilis static CDN.",
+    "description": "Menampilkan 3 swimlane tanggung jawab (Engineering, CMS & Data Sync, CI/CD) lengkap dengan decision gate QA, durasi SLA per tahap, dan informasi pemilik proses.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-02-26",
+    "tags": [
+      "Visio",
+      "Flowchart",
+      "Workflow",
+      "CI/CD",
+      "Process"
+    ],
+    "thumbnail": "/samples/office-visio-workflow.svg",
+    "images": [
+      "/samples/office-visio-workflow.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Process Architect"
+      }
+    ],
+    "order": 11,
+    "officeMeta": {
+      "appType": "visio",
+      "docCode": "VSD-CICD-004",
+      "version": "1.2",
+      "author": "Raka Pratama",
+      "department": "Engineering Operations",
+      "visioNodes": [
+        {
+          "id": "n1",
+          "label": "Start: Design Brief",
+          "type": "start",
+          "x": 40,
+          "y": 140,
+          "owner": "Client / PM",
+          "duration": "0.5 d",
+          "description": "Penerimaan spesifikasi torsi, dimensi, material, dan target SLA.",
+          "color": "#3955A3"
+        },
+        {
+          "id": "n2",
+          "label": "3D CAD & Drawing",
+          "type": "process",
+          "x": 240,
+          "y": 140,
+          "owner": "CAD Engineer",
+          "duration": "3–5 d",
+          "description": "Pemodelan assembly di SolidWorks / AutoCAD beserta gambar kerja & BOM.",
+          "color": "#2563eb"
+        },
+        {
+          "id": "n3",
+          "label": "GD&T QA Pass?",
+          "type": "decision",
+          "x": 460,
+          "y": 140,
+          "owner": "Lead Engineer",
+          "duration": "1 d",
+          "description": "Verifikasi toleransi ISO 2768, interferensi part, dan kelengkapan title block.",
+          "color": "#d97706"
+        },
+        {
+          "id": "n4",
+          "label": "Export SVG & PDF",
+          "type": "document",
+          "x": 680,
+          "y": 140,
+          "owner": "Doc Control",
+          "duration": "0.5 d",
+          "description": "Ekspor blueprint tajam ke public/samples/ dan arsip PDF cetak.",
+          "color": "#0284c7"
+        },
+        {
+          "id": "n5",
+          "label": "Local /admin CMS",
+          "type": "process",
+          "x": 680,
+          "y": 300,
+          "owner": "Raka Pratama",
+          "duration": "15 m",
+          "description": "Input metadata proyek, BOM, credits, dan unggah thumbnail lewat /admin.",
+          "color": "#107C41"
+        },
+        {
+          "id": "n6",
+          "label": "data/*.json / DB",
+          "type": "database",
+          "x": 460,
+          "y": 300,
+          "owner": "Storage Layer",
+          "duration": "Real-time",
+          "description": "Penyimpanan lokal ke SQLite + auto-sync atomik ke data/projects.json (atau opsional Supabase).",
+          "color": "#059669"
+        },
+        {
+          "id": "n7",
+          "label": "git push & Guard",
+          "type": "process",
+          "x": 240,
+          "y": 300,
+          "owner": "build-static.mjs",
+          "duration": "28 s",
+          "description": "Netlify menjalankan build:static, menyembunyikan /admin & /api lalu memulihkannya.",
+          "color": "#b45309"
+        },
+        {
+          "id": "n8",
+          "label": "Live Netlify CDN",
+          "type": "output",
+          "x": 40,
+          "y": 300,
+          "owner": "Edge Network",
+          "duration": "Live",
+          "description": "Website portofolio statis aktif dengan performa tinggi dan 0 endpoint bocor.",
+          "color": "#10b981"
+        }
+      ],
+      "visioEdges": [
+        {
+          "id": "e1",
+          "from": "n1",
+          "to": "n2",
+          "label": "Spec OK"
+        },
+        {
+          "id": "e2",
+          "from": "n2",
+          "to": "n3",
+          "label": "Submit"
+        },
+        {
+          "id": "e3",
+          "from": "n3",
+          "to": "n2",
+          "label": "Revise"
+        },
+        {
+          "id": "e4",
+          "from": "n3",
+          "to": "n4",
+          "label": "Yes"
+        },
+        {
+          "id": "e5",
+          "from": "n4",
+          "to": "n5",
+          "label": "Assets"
+        },
+        {
+          "id": "e6",
+          "from": "n5",
+          "to": "n6",
+          "label": "Save"
+        },
+        {
+          "id": "e7",
+          "from": "n6",
+          "to": "n7",
+          "label": "Push"
+        },
+        {
+          "id": "e8",
+          "from": "n7",
+          "to": "n8",
+          "label": "Publish"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gal-001",
+    "slug": "render-planetary-gearbox-hero",
+    "title": "Planetary Gearbox — Studio Hero Render",
+    "subtitle": "Ray-Traced Anodized Steel & Amber Accent",
+    "category": "gallery",
+    "summary": "Visualisasi 3D produk Planetary Gearbox 4.5:1 menggunakan pencahayaan studio HDRI 3-point untuk menonjolkan tekstur mesin CNC dan gear mesh.",
+    "description": "Render beresolusi 4K UHD yang diimpor langsung dari model assembly SolidWorks ke Blender Cycles. Fokus utama pada kontras specular logam baja SCM440, chamfer baut M10, serta pantulan lantai gelap dramatis.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-02-19",
+    "tags": [
+      "Blender Cycles",
+      "4K",
+      "Mechanical",
+      "HDRI",
+      "Gearbox"
+    ],
+    "thumbnail": "/samples/gallery-gearbox-render.svg",
+    "images": [
+      "/samples/gallery-gearbox-render.svg",
+      "/samples/cad-planetary-gearbox.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "CAD Modeling & Look-Dev"
+      },
+      {
+        "name": "Nadia Kusuma",
+        "role": "Lighting & Post-Grading"
+      }
+    ],
+    "order": 12,
+    "galleryMeta": {
+      "renderEngine": "Blender Cycles 4.3",
+      "resolution": "3840 × 2160 (4K UHD)",
+      "polycount": "482,600 tris",
+      "lighting": "3-Point Studio HDRI + Warm Rim",
+      "creditRole": "3D CAD Artist & Look-Dev",
+      "camera": "85mm f/4.0 Telephoto",
+      "softwareUsed": [
+        "SolidWorks 2025",
+        "Blender Cycles",
+        "ACEScg"
+      ],
+      "aspectRatio": "16:9"
+    }
+  },
+  {
+    "id": "gal-002",
+    "slug": "render-hydraulic-manifold-studio",
+    "title": "Hydraulic Manifold — Machined Billet Shot",
+    "subtitle": "Anodized 7075-T6 Block & Brass Fittings",
+    "category": "gallery",
+    "summary": "Render katalog industri blok manifold hidrolik 6-port dengan shader aluminium anodized brushed dan fitting kuningan realistis.",
+    "description": "Dirancang untuk materi presentasi klien dan dokumentasi katalog produk hidrolik tekanan tinggi. Menampilkan detail bevel hasil milling 3-axis serta efek depth-of-field tipis.",
+    "featured": false,
+    "status": "completed",
+    "date": "2026-01-31",
+    "tags": [
+      "KeyShot",
+      "Industrial",
+      "Metal Shader",
+      "Manifold"
+    ],
+    "thumbnail": "/samples/gallery-manifold-render.svg",
+    "images": [
+      "/samples/gallery-manifold-render.svg",
+      "/samples/cad-hydraulic-manifold.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "3D Artist & CAD Designer"
+      }
+    ],
+    "order": 13,
+    "galleryMeta": {
+      "renderEngine": "KeyShot 2025",
+      "resolution": "3840 × 2160 (4K UHD)",
+      "polycount": "214,300 tris",
+      "lighting": "Softbox Overhead Array",
+      "creditRole": "CAD Modeling & KeyShot Rendering",
+      "camera": "50mm Isometric Tilt",
+      "softwareUsed": [
+        "AutoCAD 2025",
+        "KeyShot 2025"
+      ],
+      "aspectRatio": "16:9"
+    }
+  },
+  {
+    "id": "gal-003",
+    "slug": "render-robotic-wrist-actuator",
+    "title": "6-Axis Robotic Wrist Actuator",
+    "subtitle": "Titanium Grade 5 Harmonic Joint Visualization",
+    "category": "gallery",
+    "summary": "Eksplorasi visual aktuator pergelangan robot kolaboratif dengan finishing titanium matte dan cincin aksen cyan elektrik.",
+    "description": "Studi desain industri dan material PBR untuk komponen robotika presisi tinggi. Menggunakan ray-tracing SolidWorks Visualize untuk mempertahankan akurasi geometri fillet dan baut hex.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-02-09",
+    "tags": [
+      "SolidWorks Visualize",
+      "Robotics",
+      "Titanium",
+      "4K"
+    ],
+    "thumbnail": "/samples/gallery-robotic-wrist.svg",
+    "images": [
+      "/samples/gallery-robotic-wrist.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Mechanical & Visualization Artist"
+      }
+    ],
+    "order": 14,
+    "galleryMeta": {
+      "renderEngine": "SolidWorks Visualize 2025",
+      "resolution": "3840 × 2160 (4K UHD)",
+      "polycount": "612,900 tris",
+      "lighting": "Dark Rim Studio + Cyan Accent",
+      "creditRole": "Lead 3D Designer & Lighting",
+      "camera": "70mm f/2.8",
+      "softwareUsed": [
+        "SolidWorks 2025",
+        "SolidWorks Visualize"
+      ],
+      "aspectRatio": "16:9"
+    }
+  },
+  {
+    "id": "gal-004",
+    "slug": "render-modular-cnc-enclosure",
+    "title": "Modular CNC Enclosure — Industrial Concept",
+    "subtitle": "Powder-Coat RAL 7016 & Illuminated Chamber",
+    "category": "gallery",
+    "summary": "Konsep visual enclosure mesin CNC desktop/workshop dengan cat powder-coat abu gelap, strip safety amber, dan ruang kerja akrilik berpencahayaan LED.",
+    "description": "Menampilkan tata letak panel kontrol HMI terintegrasi, indikator tower light 3 warna, serta visibilitas area pemotongan spindle berkecepatan 18.000 RPM.",
+    "featured": false,
+    "status": "concept",
+    "date": "2026-01-14",
+    "tags": [
+      "Blender Cycles",
+      "Industrial Design",
+      "CNC",
+      "Concept"
+    ],
+    "thumbnail": "/samples/gallery-cnc-enclosure.svg",
+    "images": [
+      "/samples/gallery-cnc-enclosure.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Industrial Concept Designer"
+      },
+      {
+        "name": "Andi Firmansyah",
+        "role": "Enclosure Sheet-Metal Review"
+      }
+    ],
+    "order": 15,
+    "galleryMeta": {
+      "renderEngine": "Blender Cycles 4.3",
+      "resolution": "3200 × 1800",
+      "polycount": "345,000 tris",
+      "lighting": "Internal Chamber LED + Dark Studio",
+      "creditRole": "Concept Modeling & Shading",
+      "camera": "35mm Architectural",
+      "softwareUsed": [
+        "SolidWorks Sheet Metal",
+        "Blender Cycles"
+      ],
+      "aspectRatio": "16:9"
+    }
+  }
+]

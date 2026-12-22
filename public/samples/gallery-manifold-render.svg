@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <linearGradient id="st2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="55%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="aluTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="45%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#st2)"/>
+  <ellipse cx="600" cy="560" rx="380" ry="44" fill="#000000" fill-opacity="0.6"/>
+
+  <!-- Isometric Machined Aluminum Manifold -->
+  <g transform="translate(270, 170)">
+    <polygon points="80,140 420,140 580,40 240,40" fill="url(#aluTop)" stroke="#f8fafc" stroke-opacity="0.5"/>
+    <polygon points="80,140 420,140 420,340 80,340" fill="#1e293b" stroke="#64748b"/>
+    <polygon points="420,140 580,40 580,240 420,340" fill="#0f172a" stroke="#475569"/>
+    <!-- Highlight bevel line -->
+    <line x1="80" y1="140" x2="420" y2="140" stroke="#ffffff" stroke-width="2" stroke-opacity="0.7"/>
+    <line x1="420" y1="140" x2="420" y2="340" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.6"/>
+
+    <!-- Brass hydraulic ports on top -->
+    <ellipse cx="220" cy="95" rx="36" ry="20" fill="url(#brass)" stroke="#fef3c7"/>
+    <ellipse cx="220" cy="95" rx="18" ry="10" fill="#0b1120"/>
+    <ellipse cx="340" cy="95" rx="36" ry="20" fill="url(#brass)" stroke="#fef3c7"/>
+    <ellipse cx="340" cy="95" rx="18" ry="10" fill="#0b1120"/>
+    <ellipse cx="450" cy="95" rx="36" ry="20" fill="url(#brass)" stroke="#fef3c7"/>
+    <ellipse cx="450" cy="95" rx="18" ry="10" fill="#0b1120"/>
+
+    <!-- Front valve bores -->
+    <circle cx="170" cy="240" r="38" fill="#0b1120" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="170" cy="240" r="22" fill="#38bdf8" fill-opacity="0.3"/>
+    <circle cx="320" cy="240" r="38" fill="#0b1120" stroke="#94a3b8" stroke-width="4"/>
+    <circle cx="320" cy="240" r="22" fill="#f59e0b" fill-opacity="0.3"/>
+  </g>
+
+  <text x="52" y="666" font-family="Consolas, monospace" font-size="12" fill="#94a3b8" letter-spacing="2">KEYSHOT 2025 • ANODIZED 7075-T6 • 3840 × 2160</text>
+  <text x="1148" y="666" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#38bdf8">02 / HYDRAULIC MANIFOLD</text>
+</svg>
+

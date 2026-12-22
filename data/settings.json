@@ -1,0 +1,10 @@
+{
+  "siteName": "My Repo",
+  "siteSubtitle": "Engineering CAD • Web Dev • Office Docs • 3D Gallery",
+  "defaultCadTheme": "autocad",
+  "storageDriver": "sqlite",
+  "repoUrl": "https://github.com/my-repo/portfolio",
+  "netlifySiteUrl": "https://my-repo.netlify.app",
+  "footerNote": "Dibangun dengan Next.js 15, arsitektur SQLite + auto-sync JSON, dan static CI/CD deploy ke Netlify.",
+  "drawingStandard": "ISO"
+}

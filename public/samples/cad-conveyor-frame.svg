@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <pattern id="g2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.6"/>
+    </pattern>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#0e1116"/>
+  <rect width="1200" height="720" fill="url(#g2)"/>
+  <rect x="20" y="20" width="1160" height="680" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+
+  <text x="48" y="60" font-family="Consolas, monospace" font-size="15" fill="#e2e8f0">INDUSTRIAL CONVEYOR FRAME — STRUCTURAL WELDMENT 2400 MM</text>
+  <text x="48" y="80" font-family="Consolas, monospace" font-size="11" fill="#38bdf8">SHS 50×50×3.0 STEEL | SS400 | LOAD CAPACITY 450 KG/M | AUTOCAD WELDMENT</text>
+
+  <!-- Elevation Side View -->
+  <g transform="translate(80, 175)">
+    <text x="510" y="-26" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">SIDE ELEVATION — 2400 MM SPAN</text>
+
+    <!-- Conveyor rollers -->
+    <g fill="#1e293b" stroke="#22d3ee" stroke-width="1.6">
+      <circle cx="30" cy="40" r="28"/><circle cx="110" cy="40" r="14"/><circle cx="180" cy="40" r="14"/>
+      <circle cx="250" cy="40" r="14"/><circle cx="320" cy="40" r="14"/><circle cx="390" cy="40" r="14"/>
+      <circle cx="460" cy="40" r="14"/><circle cx="530" cy="40" r="14"/><circle cx="600" cy="40" r="14"/>
+      <circle cx="670" cy="40" r="14"/><circle cx="740" cy="40" r="14"/><circle cx="810" cy="40" r="14"/>
+      <circle cx="880" cy="40" r="14"/><circle cx="950" cy="40" r="14"/><circle cx="1010" cy="40" r="28"/>
+    </g>
+    <!-- Belt outline -->
+    <line x1="30" y1="12" x2="1010" y2="12" stroke="#f59e0b" stroke-width="2.4"/>
+    <line x1="30" y1="68" x2="1010" y2="68" stroke="#f59e0b" stroke-width="2" stroke-dasharray="10 4"/>
+
+    <!-- Side Rail Frame -->
+    <rect x="20" y="54" width="1000" height="36" fill="#132234" fill-opacity="0.85" stroke="#e2e8f0" stroke-width="2"/>
+
+    <!-- 3 Support Legs -->
+    <g stroke="#e2e8f0" stroke-width="2" fill="#0f172a">
+      <rect x="70" y="90" width="26" height="190"/>
+      <rect x="506" y="90" width="26" height="190"/>
+      <rect x="942" y="90" width="26" height="190"/>
+      <!-- Lower horizontal tie -->
+      <rect x="96" y="220" width="410" height="18"/>
+      <rect x="532" y="220" width="410" height="18"/>
+      <!-- Foot pads -->
+      <rect x="56" y="280" width="54" height="10" fill="#10b981"/>
+      <rect x="492" y="280" width="54" height="10" fill="#10b981"/>
+      <rect x="928" y="280" width="54" height="10" fill="#10b981"/>
+    </g>
+    <!-- Cross diagonal truss bracing -->
+    <line x1="96" y1="90" x2="506" y2="220" stroke="#38bdf8" stroke-width="1.3"/>
+    <line x1="506" y1="90" x2="96" y2="220" stroke="#38bdf8" stroke-width="1.3"/>
+    <line x1="532" y1="90" x2="942" y2="220" stroke="#38bdf8" stroke-width="1.3"/>
+    <line x1="942" y1="90" x2="532" y2="220" stroke="#38bdf8" stroke-width="1.3"/>
+
+    <!-- Overall dimension 2400 -->
+    <line x1="20" y1="326" x2="1020" y2="326" stroke="#38bdf8" stroke-width="1.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+    <rect x="466" y="314" width="108" height="24" fill="#0e1116"/>
+    <text x="520" y="330" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#38bdf8">2400.0 mm</text>
+
+    <!-- Height dimension 850 -->
+    <line x1="-22" y1="12" x2="-22" y2="290" stroke="#38bdf8" stroke-width="1.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+    <rect x="-46" y="140" width="48" height="22" fill="#0e1116"/>
+    <text x="-22" y="155" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#38bdf8">850</text>
+  </g>
+
+  <!-- Weldment Legend & Title Block -->
+  <g transform="translate(80, 560)" font-family="Consolas, monospace" font-size="11">
+    <rect width="620" height="106" fill="#131a24" stroke="#334155" stroke-width="1.2"/>
+    <text x="16" y="26" fill="#38bdf8">WELDMENT PROFILE SUMMARY</text>
+    <text x="16" y="50" fill="#cbd5e1">• MAIN RAIL: 2× C-CHANNEL 100×50×5 mm | SS400</text>
+    <text x="16" y="70" fill="#cbd5e1">• LEGS &amp; BRACING: SHS 50×50×3 mm | MIG WELD AWS E70S-6</text>
+    <text x="16" y="90" fill="#f59e0b">• MOTOR DRIVE: 1.5 kW SEW HELICAL GEARMOTOR (380V / 50Hz)</text>
+  </g>
+
+  <g transform="translate(740, 560)">
+    <rect width="415" height="106" fill="#131a24" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="415" y2="36" stroke="#38bdf8" stroke-width="1"/>
+    <text x="14" y="23" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#f8fafc">CVF-2400-WLD</text>
+    <text x="400" y="23" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#38bdf8">REV D</text>
+    <text x="14" y="60" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">SCALE 1:10 | TOTAL MASS: 168 kg</text>
+    <text x="14" y="84" font-family="Consolas, monospace" font-size="11" fill="#10b981">COATING: EPOXY PRIMER + RAL 7016</text>
+  </g>
+</svg>
+

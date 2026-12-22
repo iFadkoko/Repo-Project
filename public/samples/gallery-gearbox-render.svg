@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <radialGradient id="studio1" cx="42%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#05080f"/>
+    </radialGradient>
+    <linearGradient id="steelBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="35%" stop-color="#64748b"/>
+      <stop offset="70%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="warmRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#studio1)"/>
+  <!-- Floor reflection ellipse -->
+  <ellipse cx="600" cy="590" rx="340" ry="42" fill="#000000" fill-opacity="0.55"/>
+  <ellipse cx="600" cy="586" rx="220" ry="18" fill="#38bdf8" fill-opacity="0.12"/>
+
+  <!-- Stylized 3D Gearbox Hero -->
+  <g transform="translate(600, 350)">
+    <circle r="215" fill="url(#steelBody)" stroke="#f8fafc" stroke-opacity="0.35" stroke-width="2"/>
+    <circle r="186" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+    <circle r="168" fill="none" stroke="url(#warmRim)" stroke-width="4"/>
+    <!-- Machined bolts -->
+    <g fill="#cbd5e1" stroke="#334155" stroke-width="2">
+      <circle cx="0" cy="-199" r="9"/><circle cx="141" cy="-141" r="9"/>
+      <circle cx="199" cy="0" r="9"/><circle cx="141" cy="141" r="9"/>
+      <circle cx="0" cy="199" r="9"/><circle cx="-141" cy="141" r="9"/>
+      <circle cx="-199" cy="0" r="9"/><circle cx="-141" cy="-141" r="9"/>
+    </g>
+    <!-- Inner planetary rings -->
+    <circle r="136" fill="url(#steelBody)" fill-opacity="0.88"/>
+    <g fill="#1e293b" stroke="#e2e8f0" stroke-opacity="0.6" stroke-width="1.5">
+      <circle cx="0" cy="-84" r="46"/>
+      <circle cx="72.7" cy="42" r="46"/>
+      <circle cx="-72.7" cy="42" r="46"/>
+    </g>
+    <g fill="#cbd5e1">
+      <circle cx="0" cy="-84" r="18"/>
+      <circle cx="72.7" cy="42" r="18"/>
+      <circle cx="-72.7" cy="42" r="18"/>
+    </g>
+    <circle r="54" fill="#f59e0b" fill-opacity="0.88"/>
+    <circle r="44" fill="url(#steelBody)"/>
+    <circle r="20" fill="#090d14"/>
+  </g>
+
+  <!-- Subtle Render Watermark -->
+  <text x="52" y="666" font-family="Consolas, monospace" font-size="12" fill="#94a3b8" letter-spacing="2">BLENDER CYCLES • 4K UHD • HDRI STUDIO 3-POINT LIGHTING</text>
+  <text x="1148" y="666" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#f59e0b">01 / GEARBOX HERO</text>
+</svg>
+

@@ -1,0 +1,215 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { NextRequest, NextResponse } from 'next/server';
+
+export const dynamic = 'force-dynamic';
+
+const ALLOWED_CATEGORIES = ['cad', 'webdev', 'admin-docs', 'gallery', 'general'] as const;
+type UploadCategory = (typeof ALLOWED_CATEGORIES)[number];
+
+const STL_EXTENSION = '.stl';
+
+const ALLOWED_EXTENSIONS = new Set([
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.svg',
+  '.gif',
+  '.pdf',
+  '.stl',
+  '.step',
+  '.stp',
+  '.dwg',
+  '.dxf',
+  '.doc',
+  '.docx',
+  '.xls',
+  '.xlsx',
+  '.ppt',
+  '.pptx',
+  '.vsdx',
+]);
+
+const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB for standard media & docs
+const MAX_STL_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB for 3D .stl models
+
+const PUBLIC_ROOT = path.resolve(process.cwd(), 'public');
+const UPLOADS_ROOT = path.resolve(PUBLIC_ROOT, 'uploads');
+const SAMPLES_ROOT = path.resolve(PUBLIC_ROOT, 'samples');
+const MODELS_ROOT = path.resolve(PUBLIC_ROOT, 'models');
+
+function sanitizeCategory(raw: FormDataEntryValue | null): UploadCategory {
+  if (typeof raw !== 'string') return 'general';
+  const cleaned = raw.trim().toLowerCase();
+  if (ALLOWED_CATEGORIES.includes(cleaned as UploadCategory)) {
+    return cleaned as UploadCategory;
+  }
+  return 'general';
+}
+
+function sanitizeFilename(originalName: string): { base: string; ext: string } {
+  const baseOnly = path.basename(originalName);
+  const ext = path.extname(baseOnly).toLowerCase();
+  const rawBase = baseOnly.slice(0, baseOnly.length - ext.length);
+  const safeBase =
+    rawBase
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 64) || 'asset';
+  return { base: safeBase, ext };
+}
+
+interface MediaAsset {
+  url: string;
+  name: string;
+  folder: string;
+  size: number;
+  modifiedAt: string;
+  source: 'uploads' | 'samples' | 'models';
+}
+
+async function scanDirectory(
+  rootDir: string,
+  source: 'uploads' | 'samples' | 'models',
+  relativePrefix = ''
+): Promise<MediaAsset[]> {
+  const results: MediaAsset[] = [];
+  let entries;
+  try {
+    entries = await fs.readdir(rootDir, { withFileTypes: true });
+  } catch (err: unknown) {
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') return [];
+    throw err;
+  }
+
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const fullPath = path.resolve(rootDir, entry.name);
+    if (!fullPath.startsWith(PUBLIC_ROOT)) continue;
+
+    if (entry.isDirectory()) {
+      const subPrefix = relativePrefix ? `${relativePrefix}/${entry.name}` : entry.name;
+      const nested = await scanDirectory(fullPath, source, subPrefix);
+      results.push(...nested);
+    } else if (entry.isFile()) {
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!ALLOWED_EXTENSIONS.has(ext)) continue;
+      const stat = await fs.stat(fullPath);
+      const relUrl = relativePrefix
+        ? `/${source}/${relativePrefix}/${entry.name}`
+        : `/${source}/${entry.name}`;
+      results.push({
+        url: relUrl,
+        name: entry.name,
+        folder: relativePrefix ? `${source}/${relativePrefix}` : source,
+        size: stat.size,
+        modifiedAt: stat.mtime.toISOString(),
+        source,
+      });
+    }
+  }
+
+  return results;
+}
+
+export async function GET() {
+  try {
+    const [models, uploads, samples] = await Promise.all([
+      scanDirectory(MODELS_ROOT, 'models'),
+      scanDirectory(UPLOADS_ROOT, 'uploads'),
+      scanDirectory(SAMPLES_ROOT, 'samples'),
+    ]);
+
+    const assets = [...models, ...uploads, ...samples].sort((a, b) =>
+      b.modifiedAt.localeCompare(a.modifiedAt)
+    );
+
+    return NextResponse.json({
+      assets,
+      counts: {
+        total: assets.length,
+        models: models.length,
+        uploads: uploads.length,
+        samples: samples.length,
+      },
+    });
+  } catch (err) {
+    console.error('[GET /api/upload] Error:', err);
+    return NextResponse.json({ error: 'Gagal memindai daftar media.' }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const formData = await request.formData();
+    const file = formData.get('file');
+    const category = sanitizeCategory(formData.get('category'));
+
+    if (!file || !(file instanceof File)) {
+      return NextResponse.json(
+        { error: 'File tidak ditemukan. Kirim field "file" via multipart/form-data.' },
+        { status: 400 }
+      );
+    }
+
+    if (file.size === 0) {
+      return NextResponse.json({ error: 'File kosong tidak diizinkan.' }, { status: 400 });
+    }
+
+    const { base, ext } = sanitizeFilename(file.name);
+    if (!ALLOWED_EXTENSIONS.has(ext)) {
+      return NextResponse.json(
+        {
+          error: `Ekstensi file "${ext || '(tanpa ekstensi)'}" tidak diizinkan. Diizinkan: ${Array.from(ALLOWED_EXTENSIONS).join(', ')}`,
+        },
+        { status: 400 }
+      );
+    }
+
+    const isStl = ext === STL_EXTENSION;
+    const maxBytes = isStl ? MAX_STL_FILE_SIZE_BYTES : MAX_FILE_SIZE_BYTES;
+    if (file.size > maxBytes) {
+      const limitLabel = isStl ? '50 MB' : '10 MB';
+      return NextResponse.json(
+        { error: `Ukuran file melebihi batas maksimal ${limitLabel}.` },
+        { status: 400 }
+      );
+    }
+
+    const timestamp = Date.now();
+    const filename = `${timestamp}-${base}${ext}`;
+
+    const targetRoot = isStl ? MODELS_ROOT : UPLOADS_ROOT;
+    const targetDir = isStl ? MODELS_ROOT : path.resolve(UPLOADS_ROOT, category);
+    const targetPath = path.resolve(targetDir, filename);
+
+    // Path traversal guard
+    if (
+      !targetDir.startsWith(targetRoot) ||
+      !targetPath.startsWith(targetDir + path.sep)
+    ) {
+      return NextResponse.json({ error: 'Jalur tujuan tidak valid.' }, { status: 400 });
+    }
+
+    await fs.mkdir(targetDir, { recursive: true });
+    const bytes = Buffer.from(await file.arrayBuffer());
+    await fs.writeFile(targetPath, bytes);
+
+    const url = isStl ? `/models/${filename}` : `/uploads/${category}/${filename}`;
+    return NextResponse.json(
+      {
+        url,
+        filename,
+        size: file.size,
+        category: isStl ? 'models' : category,
+        isModel: isStl,
+      },
+      { status: 201 }
+    );
+  } catch (err) {
+    console.error('[POST /api/upload] Error:', err);
+    return NextResponse.json({ error: 'Gagal mengunggah file.' }, { status: 500 });
+  }
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <radialGradient id="viewportGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0b1118"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="#0b1118"/>
+  <!-- Top Toolbar -->
+  <rect x="0" y="0" width="1200" height="54" fill="#141a22" stroke="#26303d"/>
+  <circle cx="28" cy="27" r="6" fill="#38bdf8"/>
+  <text x="46" y="32" font-family="Segoe UI, sans-serif" font-size="15" font-weight="bold" fill="#f8fafc">CAD Vault Web Viewer</text>
+  <rect x="240" y="13" width="220" height="28" rx="6" fill="#0e131a" stroke="#334155"/>
+  <text x="256" y="31" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">assembly_gear_v4.step</text>
+  <text x="1160" y="32" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="#10b981">60 FPS • WebGL 2.0</text>
+
+  <!-- Left Layers Sidebar -->
+  <rect x="0" y="54" width="260" height="666" fill="#11161e" stroke="#26303d"/>
+  <text x="24" y="92" font-family="Consolas, monospace" font-size="12" fill="#64748b">MODEL TREE</text>
+  <g font-family="Consolas, monospace" font-size="12">
+    <rect x="16" y="110" width="228" height="34" rx="6" fill="#1e293b"/>
+    <text x="32" y="131" fill="#38bdf8">▾ planetary_hub.asm</text>
+    <text x="44" y="166" fill="#cbd5e1">• sun_gear_m2.prt</text>
+    <text x="44" y="196" fill="#cbd5e1">• planet_carrier.prt</text>
+    <text x="44" y="226" fill="#cbd5e1">• ring_housing.prt</text>
+    <text x="44" y="256" fill="#94a3b8">• bearing_6008_2rs</text>
+    <text x="44" y="286" fill="#94a3b8">• retaining_ring_din</text>
+  </g>
+  <line x1="20" y1="322" x2="240" y2="322" stroke="#26303d"/>
+  <text x="24" y="356" font-family="Consolas, monospace" font-size="12" fill="#64748b">DISPLAY MODE</text>
+  <rect x="24" y="374" width="98" height="30" rx="6" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8"/>
+  <text x="73" y="393" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#38bdf8">Wireframe</text>
+  <rect x="134" y="374" width="98" height="30" rx="6" fill="#1e293b"/>
+  <text x="183" y="393" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#94a3b8">Shaded</text>
+
+  <!-- Center 3D Viewport -->
+  <rect x="260" y="54" width="660" height="666" fill="url(#viewportGlow)"/>
+  <g transform="translate(590, 390)">
+    <!-- Isometric ground grid -->
+    <g stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1">
+      <line x1="-240" y1="120" x2="240" y2="120"/>
+      <line x1="-200" y1="70" x2="200" y2="70"/>
+      <line x1="-160" y1="170" x2="160" y2="170"/>
+      <line x1="-220" y1="160" x2="-40" y2="40"/>
+      <line x1="0" y1="180" x2="0" y2="40"/>
+      <line x1="220" y1="160" x2="40" y2="40"/>
+    </g>
+    <!-- 3D wireframe gear torus -->
+    <ellipse cx="0" cy="-20" rx="180" ry="90" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <ellipse cx="0" cy="20" rx="180" ry="90" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <ellipse cx="0" cy="-20" rx="115" ry="57" fill="#0f2942" fill-opacity="0.45" stroke="#e2e8f0" stroke-width="1.8"/>
+    <ellipse cx="0" cy="-20" rx="52" ry="26" fill="#0b1118" stroke="#10b981" stroke-width="2"/>
+    <line x1="-180" y1="-20" x2="-180" y2="20" stroke="#38bdf8" stroke-width="1.8"/>
+    <line x1="180" y1="-20" x2="180" y2="20" stroke="#38bdf8" stroke-width="1.8"/>
+    <line x1="-115" y1="-20" x2="-115" y2="18" stroke="#e2e8f0" stroke-width="1.2"/>
+    <line x1="115" y1="-20" x2="115" y2="18" stroke="#e2e8f0" stroke-width="1.2"/>
+    <!-- Floating HUD crosshair -->
+    <line x1="-16" y1="-20" x2="16" y2="-20" stroke="#f59e0b" stroke-width="1.2"/>
+    <line x1="0" y1="-36" x2="0" y2="-4" stroke="#f59e0b" stroke-width="1.2"/>
+  </g>
+  <text x="290" y="690" font-family="Consolas, monospace" font-size="11" fill="#64748b">X: 142.8  Y: -18.4  Z: 64.0  |  TRIANGLES: 128,440</text>
+
+  <!-- Right Inspector Panel -->
+  <rect x="920" y="54" width="280" height="666" fill="#11161e" stroke="#26303d"/>
+  <text x="944" y="92" font-family="Consolas, monospace" font-size="12" fill="#64748b">INSPECTOR</text>
+  <g transform="translate(944, 114)" font-family="Consolas, monospace">
+    <rect width="232" height="90" rx="8" fill="#161d28" stroke="#2d3748"/>
+    <text x="16" y="28" font-size="11" fill="#94a3b8">BOUNDING BOX</text>
+    <text x="16" y="54" font-size="14" fill="#f8fafc">220 × 220 × 148 mm</text>
+    <text x="16" y="76" font-size="11" fill="#10b981">Volume: 1,842 cm³</text>
+
+    <rect y="110" width="232" height="90" rx="8" fill="#161d28" stroke="#2d3748"/>
+    <text x="16" y="138" font-size="11" fill="#94a3b8">ACTIVE SECTION</text>
+    <text x="16" y="164" font-size="14" fill="#38bdf8">Plane YZ (Offset 0.0)</text>
+    <text x="16" y="186" font-size="11" fill="#cbd5e1">Clip Cap: Enabled</text>
+
+    <rect y="220" width="232" height="110" rx="8" fill="#161d28" stroke="#2d3748"/>
+    <text x="16" y="248" font-size="11" fill="#94a3b8">MEASUREMENT TOOL</text>
+    <text x="16" y="276" font-size="13" fill="#f59e0b">Δ Distance: 96.00 mm</text>
+    <text x="16" y="302" font-size="11" fill="#94a3b8">Angle: 120.00°</text>
+  </g>
+</svg>
+
