@@ -62,6 +62,7 @@ export interface CadMeta {
   featureTree: CadFeatureNode[];
   blueprintSvg: string;
   revisionHistory?: CadRevisionEntry[];
+  glbUrl?: string;
   stlUrl?: string;
   modelSize?: string;
   triangleCount?: number;

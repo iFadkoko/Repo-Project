@@ -432,6 +432,7 @@ export function ProjectFormModal({
 
       const cleanedCadMeta: ExtendedCadMeta = {
         ...cadMeta,
+        glbUrl: cadMeta.glbUrl?.trim() || undefined,
         stlUrl: cadMeta.stlUrl?.trim() || undefined,
         modelSize: cadMeta.modelSize?.trim() || undefined,
         triangleCount:
@@ -919,7 +920,18 @@ export function ProjectFormModal({
                   </div>
 
                   <div>
-                    <label className={labelClass}>STL File URL (cadMeta.stlUrl)</label>
+                    <label className={labelClass}>GLB Color URL (cadMeta.glbUrl — berwarna)</label>
+                    <input
+                      type="text"
+                      value={cadMeta.glbUrl || ''}
+                      onChange={(e) => setCadMeta({ ...cadMeta, glbUrl: e.target.value })}
+                      placeholder="/models/wrc-steering-wheel.glb"
+                      className={`${inputClass} font-mono`}
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>STL / GLB File URL (cadMeta.stlUrl)</label>
                     <div className="flex flex-wrap gap-2">
                       <input
                         type="text"
@@ -948,7 +960,7 @@ export function ProjectFormModal({
                       <input
                         ref={stlFileRef}
                         type="file"
-                        accept=".stl"
+                        accept=".stl,.glb,.gltf"
                         className="hidden"
                         onChange={(e) => void handleStlUpload(e.target.files?.[0])}
                       />

@@ -55,12 +55,12 @@ export function CadWorkspace({
   initialSlug,
   authorName = 'Raka Pratama',
 }: CadWorkspaceProps) {
-  // Prioritize real 3D STL models at the top of the rail while preserving order
+  // Prioritize real 3D GLB/STL models at the top of the rail while preserving order
   const orderedProjects = useMemo(() => {
     return [...projects].sort((a, b) => {
-      const aHasStl = a.cadMeta?.stlUrl ? 0 : 1;
-      const bHasStl = b.cadMeta?.stlUrl ? 0 : 1;
-      if (aHasStl !== bHasStl) return aHasStl - bHasStl;
+      const aHas3d = a.cadMeta?.glbUrl || a.cadMeta?.stlUrl ? 0 : 1;
+      const bHas3d = b.cadMeta?.glbUrl || b.cadMeta?.stlUrl ? 0 : 1;
+      if (aHas3d !== bHas3d) return aHas3d - bHas3d;
       return (a.order ?? 99) - (b.order ?? 99);
     });
   }, [projects]);
@@ -76,6 +76,7 @@ export function CadWorkspace({
   const [activeSlug, setActiveSlug] = useState<string>(
     initialProject?.slug ?? ''
   );
+  const [modelFormat, setModelFormat] = useState<'glb' | 'stl'>('glb');
   const [sheetOpen, setSheetOpen] = useState<boolean>(false);
   const [blueprintZoom, setBlueprintZoom] = useState<number>(100);
 
@@ -112,9 +113,15 @@ export function CadWorkspace({
     );
   }
 
+  const hasGlb = Boolean(cadMeta.glbUrl);
   const hasStl = Boolean(cadMeta.stlUrl);
-  const downloadHref = cadMeta.stlUrl || activeProject.downloadUrl;
-  const fileLabel = getFileBasename(cadMeta.stlUrl, cadMeta.drawingNumber);
+  const has3dModel = hasGlb || hasStl;
+  const activeFormat: 'glb' | 'stl' =
+    modelFormat === 'glb' && hasGlb ? 'glb' : hasStl ? 'stl' : 'glb';
+  const activeModelUrl =
+    activeFormat === 'glb' ? cadMeta.glbUrl : cadMeta.stlUrl;
+  const downloadHref = activeModelUrl || activeProject.downloadUrl;
+  const fileLabel = getFileBasename(activeModelUrl, cadMeta.drawingNumber);
   const toolLabel = getToolLabel(cadMeta.software);
   const meshLabel =
     typeof cadMeta.triangleCount === 'number'
@@ -144,11 +151,16 @@ export function CadWorkspace({
             {orderedProjects.map((project) => {
               const isActive = project.slug === activeProject.slug;
               const meta = project.cadMeta;
-              const subtitle = meta?.stlUrl
-                ? `${meta.modelSize ?? 'STL'} · ${meta.bodyCount ?? 1} ${
-                    meta.bodyCount === 1 ? 'body' : 'bodies'
-                  }`
-                : `2D Blueprint · REV ${meta?.revision ?? 'A'}`;
+              const subtitle =
+                meta?.glbUrl && meta?.stlUrl
+                  ? `GLB + STL · ${meta.bodyCount ?? 1} ${
+                      meta.bodyCount === 1 ? 'body' : 'bodies'
+                    }`
+                  : meta?.glbUrl || meta?.stlUrl
+                  ? `${meta.modelSize ?? (meta.glbUrl ? 'GLB' : 'STL')} · ${
+                      meta.bodyCount ?? 1
+                    } ${meta.bodyCount === 1 ? 'body' : 'bodies'}`
+                  : `2D Blueprint · REV ${meta?.revision ?? 'A'}`;
 
               return (
                 <button
@@ -223,6 +235,39 @@ export function CadWorkspace({
           </dl>
 
           <div className="mt-4 flex flex-col gap-2">
+            {hasGlb && hasStl && (
+              <div
+                className="grid grid-cols-2 gap-1 rounded-[6px] border border-[#21262D] bg-[#14171D] p-1"
+                role="group"
+                aria-label="Pilih format 3D"
+              >
+                <button
+                  type="button"
+                  onClick={() => setModelFormat('glb')}
+                  className={cn(
+                    'rounded-[4px] py-1 font-mono text-[11px] font-medium transition-colors',
+                    activeFormat === 'glb'
+                      ? 'bg-[#2F81F7]/20 text-[#F0F2F5]'
+                      : 'text-[#8B949E] hover:text-[#F0F2F5]'
+                  )}
+                >
+                  GLB Color
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setModelFormat('stl')}
+                  className={cn(
+                    'rounded-[4px] py-1 font-mono text-[11px] font-medium transition-colors',
+                    activeFormat === 'stl'
+                      ? 'bg-[#2F81F7]/20 text-[#F0F2F5]'
+                      : 'text-[#8B949E] hover:text-[#F0F2F5]'
+                  )}
+                >
+                  STL Mesh
+                </button>
+              </div>
+            )}
+
             {downloadHref && (
               <a
                 href={downloadHref}
@@ -230,7 +275,11 @@ export function CadWorkspace({
                 className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#2F81F7] px-3 py-2 text-[12px] font-medium text-white transition-colors hover:bg-[#388BFD]"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>{hasStl ? 'Download .STL' : 'Download Blueprint'}</span>
+                <span>
+                  {has3dModel
+                    ? `Download .${activeFormat.toUpperCase()}`
+                    : 'Download Blueprint'}
+                </span>
               </a>
             )}
 
@@ -250,13 +299,14 @@ export function CadWorkspace({
 
       {/* RIGHT IMMERSIVE VIEWPORT (>80% screen) */}
       <section className="relative h-[520px] flex-1 bg-[#111318] sm:h-[620px] lg:h-full">
-        {hasStl && cadMeta.stlUrl ? (
+        {has3dModel && activeModelUrl ? (
           <StlViewport
-            stlUrl={cadMeta.stlUrl}
+            stlUrl={activeModelUrl}
             title={activeProject.title}
             software={cadMeta.software}
             bodyCount={cadMeta.bodyCount}
             triangleCount={cadMeta.triangleCount}
+            formatLabel={activeFormat === 'glb' ? 'GLB' : 'STL'}
           />
         ) : (
           /* Clean 2D Blueprint SVG Fallback for CAD items without stlUrl */

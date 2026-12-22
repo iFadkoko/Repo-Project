@@ -38,8 +38,6 @@
       "revision": "A",
       "projection": "Third Angle",
       "softwareTheme": "solidworks",
-      "blueprintSvg": "/samples/cad-planetary-gearbox.svg",
-      "stlUrl": "/models/wrc-steering-wheel.stl",
       "modelSize": "1.40 MB",
       "triangleCount": 29456,
       "bodyCount": 44,
@@ -141,6 +139,7 @@
           "detail": "3× tactile rotary selectors"
         }
       ],
+      "blueprintSvg": "/samples/cad-planetary-gearbox.svg",
       "revisionHistory": [
         {
           "rev": "A",
@@ -148,7 +147,8 @@
           "description": "Web-optimized compact STL export (chord 0.35 mm)",
           "by": "RP"
         }
-      ]
+      ],
+      "glbUrl": "/models/wrc-steering-wheel.glb"
     }
   },
   {
@@ -169,7 +169,7 @@
       "Multi-Body",
       "Surfacing"
     ],
-    "thumbnail": "/samples/cad-cnc-bracket.svg",
+    "thumbnail": "/samples/cad-planetary-gearbox.svg",
     "images": [
       "/samples/cad-cnc-bracket.svg"
     ],
@@ -190,8 +190,6 @@
       "revision": "A",
       "projection": "Third Angle",
       "softwareTheme": "solidworks",
-      "blueprintSvg": "/samples/cad-cnc-bracket.svg",
-      "stlUrl": "/models/gitar.stl",
       "modelSize": "2.64 MB",
       "triangleCount": 55440,
       "bodyCount": 123,
@@ -288,6 +286,7 @@
           "detail": "Saddles, coils & control knobs"
         }
       ],
+      "blueprintSvg": "/samples/cad-cnc-bracket.svg",
       "revisionHistory": [
         {
           "rev": "A",
@@ -295,162 +294,8 @@
           "description": "Web-optimized compact STL export (chord 0.35 mm)",
           "by": "RP"
         }
-      ]
-    }
-  },
-  {
-    "id": "cad-002",
-    "slug": "hydraulic-manifold-block",
-    "title": "Hydraulic Manifold Block 6-Port",
-    "subtitle": "350 Bar High-Pressure Billet Manifold",
-    "category": "cad",
-    "summary": "Blok manifold hidrolik 6-port tekanan kerja 350 bar berbahan billet 7075-T651 dengan jalur bor internal (gundrill) dan cavity SAE-10.",
-    "description": "Gambar kerja detail AutoCAD 2D/3D yang menampilkan jalur fluida tersembunyi (hidden channels), ketebalan dinding aman minimum 8 mm, spesifikasi ulir BSPP G3/4 & SAE J1926, serta lapisan hard anodize Type III 50 mikron.",
-    "featured": true,
-    "status": "completed",
-    "date": "2026-01-29",
-    "tags": [
-      "AutoCAD",
-      "Hydraulics",
-      "7075-T6",
-      "350 Bar",
-      "Gundrill"
-    ],
-    "thumbnail": "/samples/cad-hydraulic-manifold.svg",
-    "images": [
-      "/samples/cad-hydraulic-manifold.svg",
-      "/samples/gallery-manifold-render.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "CAD & Fluid Routing Engineer"
-      }
-    ],
-    "downloadUrl": "/samples/cad-hydraulic-manifold.svg",
-    "order": 2,
-    "cadMeta": {
-      "software": "AutoCAD Mechanical 2025",
-      "drawingNumber": "HMB-6P-350-R2",
-      "scale": "1:1",
-      "material": "AL 7075-T651 Billet",
-      "tolerance": "ISO 2768-fH (Ra 0.8 seal faces)",
-      "revision": "B",
-      "projection": "Third Angle",
-      "softwareTheme": "autocad",
-      "blueprintSvg": "/samples/cad-hydraulic-manifold.svg",
-      "dimensions": [
-        {
-          "label": "Overall Length",
-          "value": "280.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Overall Width",
-          "value": "165.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Block Height",
-          "value": "110.0",
-          "unit": "mm"
-        },
-        {
-          "label": "P-Gallery Bore",
-          "value": "Ø16.5",
-          "unit": "mm"
-        },
-        {
-          "label": "T-Gallery Bore",
-          "value": "Ø19.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Max Working Pressure",
-          "value": "350",
-          "unit": "bar"
-        }
       ],
-      "bomRows": [
-        {
-          "itemNo": "1",
-          "partNumber": "HMB-6P-BLK",
-          "description": "Machined 6-Port Manifold Block",
-          "material": "7075-T651",
-          "qty": 1,
-          "weight": "14.2 kg"
-        },
-        {
-          "itemNo": "2",
-          "partNumber": "SAE-PLG-10",
-          "description": "Hex Socket Cavity Plug SAE-10",
-          "material": "Carbon Steel",
-          "qty": 6,
-          "weight": "0.08 kg"
-        },
-        {
-          "itemNo": "3",
-          "partNumber": "FTG-BSP-G34",
-          "description": "High-Pressure Fitting G3/4",
-          "material": "Brass / Steel",
-          "qty": 4,
-          "weight": "0.24 kg"
-        },
-        {
-          "itemNo": "4",
-          "partNumber": "OR-VITON-90",
-          "description": "Viton O-Ring 90 Shore A",
-          "material": "FKM",
-          "qty": 10,
-          "weight": "0.01 kg"
-        }
-      ],
-      "featureTree": [
-        {
-          "name": "HMB-6P-350.dwg",
-          "type": "assembly",
-          "detail": "Master 2D/3D layout"
-        },
-        {
-          "name": "Layer: 0_VISIBLE_CONTOUR",
-          "type": "extrude",
-          "detail": "280×165×110 billet stock"
-        },
-        {
-          "name": "Layer: 1_HIDDEN_GALLERY_P",
-          "type": "extrude",
-          "detail": "Ø16.5 gundrill high-pressure"
-        },
-        {
-          "name": "Layer: 2_HIDDEN_GALLERY_T",
-          "type": "extrude",
-          "detail": "Ø19.0 return line"
-        },
-        {
-          "name": "Layer: 3_SAE_CAVITY",
-          "type": "revolve",
-          "detail": "P1, A1, B1 stepped ports"
-        },
-        {
-          "name": "Datum_SealFace_Top",
-          "type": "plane",
-          "detail": "Flatness 0.02 / Ra 0.8"
-        }
-      ],
-      "revisionHistory": [
-        {
-          "rev": "A",
-          "date": "2025-12-10",
-          "description": "Initial 6-port routing schematic",
-          "by": "RP"
-        },
-        {
-          "rev": "B",
-          "date": "2026-01-29",
-          "description": "Increased wall clearance between P1 and T-gallery to 11.4 mm",
-          "by": "RP"
-        }
-      ]
+      "glbUrl": "/models/gitar.glb"
     }
   },
   {
@@ -492,8 +337,6 @@
       "revision": "A",
       "projection": "Third Angle",
       "softwareTheme": "solidworks",
-      "blueprintSvg": "/samples/cad-hydraulic-manifold.svg",
-      "stlUrl": "/models/gear.stl",
       "modelSize": "0.17 MB",
       "triangleCount": 3484,
       "bodyCount": 1,
@@ -556,6 +399,7 @@
           "detail": "Concentric shaft bore & shoulder"
         }
       ],
+      "blueprintSvg": "/samples/cad-hydraulic-manifold.svg",
       "revisionHistory": [
         {
           "rev": "A",
@@ -563,474 +407,8 @@
           "description": "Web-optimized compact STL export (chord 0.35 mm)",
           "by": "RP"
         }
-      ]
-    }
-  },
-  {
-    "id": "cad-003",
-    "slug": "cnc-spindle-bracket-iso9001",
-    "title": "CNC Spindle Bracket ISO-9001",
-    "subtitle": "Precision Clamping Mount with GD&T Callouts",
-    "category": "cad",
-    "summary": "Braket spindle CNC 3-axis dengan lubang presisi Ø62 H7, spesifikasi GD&T tegak lurus & kerataan, serta catatan proses inspeksi CMM.",
-    "description": "Dirancang khusus untuk router CNC desktop dan otomasi industri ringan. Menggunakan material aluminium 6061-T6 dengan slit-clamp terintegrasi, chamfer deburring 0.5×45°, serta finish bead blast dan clear anodize.",
-    "featured": false,
-    "status": "completed",
-    "date": "2026-01-08",
-    "tags": [
-      "SolidWorks",
-      "GD&T",
-      "ISO-9001",
-      "CNC Mill",
-      "AL 6061"
-    ],
-    "thumbnail": "/samples/cad-cnc-bracket.svg",
-    "images": [
-      "/samples/cad-cnc-bracket.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Design & DFM Engineer"
-      }
-    ],
-    "downloadUrl": "/samples/cad-cnc-bracket.svg",
-    "order": 3,
-    "cadMeta": {
-      "software": "SolidWorks 2025",
-      "drawingNumber": "SPB-62-ISO9001",
-      "scale": "1:1",
-      "material": "AL 6061-T6",
-      "tolerance": "Ø62 H7 (+0.030 / 0)",
-      "revision": "A",
-      "projection": "Third Angle",
-      "softwareTheme": "solidworks",
-      "blueprintSvg": "/samples/cad-cnc-bracket.svg",
-      "dimensions": [
-        {
-          "label": "Base Width",
-          "value": "180.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Overall Height",
-          "value": "145.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Thickness",
-          "value": "60.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Spindle Bore",
-          "value": "Ø62 H7",
-          "unit": "mm"
-        },
-        {
-          "label": "Perpendicularity",
-          "value": "0.02",
-          "unit": "mm"
-        },
-        {
-          "label": "Mass",
-          "value": "1.42",
-          "unit": "kg"
-        }
       ],
-      "bomRows": [
-        {
-          "itemNo": "1",
-          "partNumber": "SPB-62-BODY",
-          "description": "CNC Machined Spindle Clamp",
-          "material": "AL 6061-T6",
-          "qty": 1,
-          "weight": "1.42 kg"
-        },
-        {
-          "itemNo": "2",
-          "partNumber": "DIN912-M8x45",
-          "description": "Socket Head Cap Screw M8×45",
-          "material": "Class 12.9",
-          "qty": 2,
-          "weight": "0.04 kg"
-        },
-        {
-          "itemNo": "3",
-          "partNumber": "DIN912-M8x25",
-          "description": "Base Mounting Bolt M8×25",
-          "material": "Stainless A2",
-          "qty": 4,
-          "weight": "0.02 kg"
-        }
-      ],
-      "featureTree": [
-        {
-          "name": "SPB-62-Clamp.SLDPRT",
-          "type": "part",
-          "detail": "Single billet machined part"
-        },
-        {
-          "name": "Extrude-BasePlate",
-          "type": "extrude",
-          "detail": "180×60×30 flange"
-        },
-        {
-          "name": "Boss-SpindleArch",
-          "type": "extrude",
-          "detail": "R85 concentric arch"
-        },
-        {
-          "name": "Cut-Bore62H7",
-          "type": "extrude",
-          "detail": "Reamed precision bore"
-        },
-        {
-          "name": "Cut-SlitClamp",
-          "type": "extrude",
-          "detail": "4 mm relief slot"
-        },
-        {
-          "name": "Fillet_All_R12",
-          "type": "fillet",
-          "detail": "CNC endmill corner radius"
-        }
-      ]
-    }
-  },
-  {
-    "id": "cad-004",
-    "slug": "industrial-conveyor-frame",
-    "title": "Industrial Conveyor Frame 2400 mm",
-    "subtitle": "Structural Steel Weldment & Roller Elevation",
-    "category": "cad",
-    "summary": "Struktur rangka konveyor baja SS400 panjang 2400 mm dengan kapasitas beban 450 kg/m, profil SHS 50×50×3 dan C-Channel 100×50×5.",
-    "description": "Gambar fabrikasi las (weldment) lengkap dengan jarak antar roller, bracing diagonal truss, foot pad levelling, dan referensi motor penggerak SEW 1.5 kW untuk jalur logistik manufaktur.",
-    "featured": false,
-    "status": "in-progress",
-    "date": "2026-02-25",
-    "tags": [
-      "AutoCAD",
-      "Weldment",
-      "SS400",
-      "Conveyor",
-      "Structural"
-    ],
-    "thumbnail": "/samples/cad-conveyor-frame.svg",
-    "images": [
-      "/samples/cad-conveyor-frame.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Structural CAD Designer"
-      },
-      {
-        "name": "Bagus Santoso",
-        "role": "Fabrication Consultant"
-      }
-    ],
-    "downloadUrl": "/samples/cad-conveyor-frame.svg",
-    "order": 4,
-    "cadMeta": {
-      "software": "AutoCAD 2025",
-      "drawingNumber": "CVF-2400-WLD",
-      "scale": "1:10",
-      "material": "SS400 Structural Steel",
-      "tolerance": "ISO 13920-B (Welded Structures)",
-      "revision": "D",
-      "projection": "Third Angle",
-      "softwareTheme": "autocad",
-      "blueprintSvg": "/samples/cad-conveyor-frame.svg",
-      "dimensions": [
-        {
-          "label": "Overall Span",
-          "value": "2400.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Frame Height",
-          "value": "850.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Belt Width",
-          "value": "600.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Load Capacity",
-          "value": "450",
-          "unit": "kg/m"
-        },
-        {
-          "label": "Total Mass",
-          "value": "168",
-          "unit": "kg"
-        },
-        {
-          "label": "Drive Power",
-          "value": "1.5",
-          "unit": "kW"
-        }
-      ],
-      "bomRows": [
-        {
-          "itemNo": "1",
-          "partNumber": "CVF-RAIL-2400",
-          "description": "C-Channel 100×50×5 Main Rail",
-          "material": "SS400",
-          "qty": 2,
-          "weight": "38.0 kg"
-        },
-        {
-          "itemNo": "2",
-          "partNumber": "CVF-LEG-SHS50",
-          "description": "Square Hollow 50×50×3 Leg",
-          "material": "SS400",
-          "qty": 6,
-          "weight": "6.4 kg"
-        },
-        {
-          "itemNo": "3",
-          "partNumber": "CVF-RLR-50",
-          "description": "Idler Steel Roller Ø50×600",
-          "material": "Galvanized",
-          "qty": 13,
-          "weight": "2.1 kg"
-        },
-        {
-          "itemNo": "4",
-          "partNumber": "SEW-R37-1.5KW",
-          "description": "Helical Gearmotor 380V/50Hz",
-          "material": "Assembly",
-          "qty": 1,
-          "weight": "24.5 kg"
-        }
-      ],
-      "featureTree": [
-        {
-          "name": "CVF-2400-WLD.dwg",
-          "type": "assembly",
-          "detail": "Structural weldment master"
-        },
-        {
-          "name": "MainSideRails_C100",
-          "type": "extrude",
-          "detail": "2400 mm span pair"
-        },
-        {
-          "name": "SupportLegs_SHS50",
-          "type": "extrude",
-          "detail": "3 vertical bent stations"
-        },
-        {
-          "name": "CrossBracing_Truss",
-          "type": "mate",
-          "detail": "MIG AWS E70S-6 fillet weld"
-        },
-        {
-          "name": "RollerArray_Pitch70",
-          "type": "mate",
-          "detail": "13× idler + 2× drum"
-        }
-      ]
-    }
-  },
-  {
-    "id": "cad-001",
-    "slug": "planetary-gearbox-assembly",
-    "title": "Planetary Gearbox Assembly 4.5:1",
-    "subtitle": "High-Torque Compact Epicyclic Reduction Unit",
-    "category": "cad",
-    "summary": "Assembly gearbox planetari rasio 4.5:1 dengan kapasitas torsi 480 Nm, lengkap dengan gambar kerja ISO, daftar BOM manufaktur, dan pohon fitur SolidWorks.",
-    "description": "Desain mekanikal lengkap unit reduksi planetari satu tingkat yang ditujukan untuk aktuator industri dan sistem conveyor tugas berat. Meliputi kalkulasi modul gigi M2, analisis interferensi ring-planet-sun, pemilihan bearing 6008-2RS, housing aluminium 6061-T6 CNC, serta dokumentasi toleransi perakitan.",
-    "featured": false,
-    "status": "completed",
-    "date": "2026-02-18",
-    "tags": [
-      "SolidWorks",
-      "Gearbox",
-      "BOM",
-      "ISO-2768",
-      "CNC"
-    ],
-    "thumbnail": "/samples/cad-planetary-gearbox.svg",
-    "images": [
-      "/samples/cad-planetary-gearbox.svg",
-      "/samples/gallery-gearbox-render.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Lead Mechanical Designer"
-      },
-      {
-        "name": "Dimas Wijaya",
-        "role": "Stress & FEA Verification"
-      }
-    ],
-    "downloadUrl": "/samples/cad-planetary-gearbox.svg",
-    "order": 4,
-    "cadMeta": {
-      "software": "SolidWorks 2025",
-      "drawingNumber": "PGB-450-ASSY-001",
-      "scale": "1:2",
-      "material": "SCM440 / AL 6061-T6",
-      "tolerance": "ISO 2768-m (±0.05 mm bore)",
-      "revision": "C",
-      "projection": "Third Angle",
-      "softwareTheme": "solidworks",
-      "blueprintSvg": "/samples/cad-planetary-gearbox.svg",
-      "dimensions": [
-        {
-          "label": "Outer Housing OD",
-          "value": "220.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Axial Length",
-          "value": "148.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Planet Pitch Circle (PCD)",
-          "value": "96.0",
-          "unit": "mm"
-        },
-        {
-          "label": "Reduction Ratio",
-          "value": "4.5 : 1",
-          "unit": "ratio"
-        },
-        {
-          "label": "Max Output Torque",
-          "value": "480",
-          "unit": "Nm"
-        },
-        {
-          "label": "Gear Module",
-          "value": "M2.0",
-          "unit": "ISO"
-        }
-      ],
-      "bomRows": [
-        {
-          "itemNo": "1",
-          "partNumber": "PGB-450-001",
-          "description": "Sun Gear Z=18, M2",
-          "material": "SCM440 Hardened",
-          "qty": 1,
-          "weight": "0.68 kg"
-        },
-        {
-          "itemNo": "2",
-          "partNumber": "PGB-450-002",
-          "description": "Planet Gear Z=24, M2",
-          "material": "SCM440 Hardened",
-          "qty": 3,
-          "weight": "0.52 kg"
-        },
-        {
-          "itemNo": "3",
-          "partNumber": "PGB-450-003",
-          "description": "Internal Ring Gear Z=66",
-          "material": "S45C Nitrocarburized",
-          "qty": 1,
-          "weight": "2.45 kg"
-        },
-        {
-          "itemNo": "4",
-          "partNumber": "PGB-450-004",
-          "description": "Flanged Housing Ø220",
-          "material": "AL 6061-T6",
-          "qty": 1,
-          "weight": "3.10 kg"
-        },
-        {
-          "itemNo": "5",
-          "partNumber": "PGB-450-005",
-          "description": "Output Carrier Plate",
-          "material": "SS400 / S45C",
-          "qty": 1,
-          "weight": "1.65 kg"
-        },
-        {
-          "itemNo": "6",
-          "partNumber": "STD-BRG-6008",
-          "description": "Deep Groove Bearing 6008-2RS",
-          "material": "Chrome Steel",
-          "qty": 2,
-          "weight": "0.19 kg"
-        }
-      ],
-      "featureTree": [
-        {
-          "name": "PGB-450-Assembly.SLDASM",
-          "type": "assembly",
-          "detail": "Top-level assembly (28 parts)"
-        },
-        {
-          "name": "Front Plane / Top Plane / Right Plane",
-          "type": "plane",
-          "detail": "Datum references"
-        },
-        {
-          "name": "Housing_Flange_220.SLDPRT",
-          "type": "part",
-          "detail": "AL 6061-T6 CNC turned"
-        },
-        {
-          "name": "Sketch1 — Flange Profile",
-          "type": "sketch",
-          "detail": "Fully defined Ø220 OD"
-        },
-        {
-          "name": "Boss-Revolve1",
-          "type": "revolve",
-          "detail": "360° axial revolution"
-        },
-        {
-          "name": "Cut-Extrude_BoltCircle",
-          "type": "extrude",
-          "detail": "8× M10 PCD Ø192"
-        },
-        {
-          "name": "Fillet_StressRelief",
-          "type": "fillet",
-          "detail": "R3.0 inner shoulder"
-        },
-        {
-          "name": "GearMate_Sun_Planets",
-          "type": "mate",
-          "detail": "Mechanical ratio 18:24"
-        },
-        {
-          "name": "Concentric_CarrierShaft",
-          "type": "mate",
-          "detail": "Aligned to Axis-A"
-        }
-      ],
-      "revisionHistory": [
-        {
-          "rev": "A",
-          "date": "2025-11-04",
-          "description": "Initial concept layout & gear ratio sizing",
-          "by": "RP"
-        },
-        {
-          "rev": "B",
-          "date": "2026-01-12",
-          "description": "Updated bearing seat tolerance to H7/k6",
-          "by": "RP"
-        },
-        {
-          "rev": "C",
-          "date": "2026-02-18",
-          "description": "Added R3 stress relief fillet & approved for CNC",
-          "by": "DW"
-        }
-      ]
+      "glbUrl": "/models/gear.glb"
     }
   },
   {
@@ -1631,6 +1009,43 @@
     }
   },
   {
+    "id": "proj-b73d1dba",
+    "slug": "wrc-steering-wheel-2",
+    "title": "WRC Steering Wheel",
+    "subtitle": "WRC Steering Wheel yang di design oleh ai",
+    "category": "gallery",
+    "summary": "WRC Steering Wheel",
+    "description": "",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-12-22",
+    "tags": [
+      "SolidCraft"
+    ],
+    "thumbnail": "/uploads/gallery/1797961881069-render.png",
+    "images": [],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Lead Creator"
+      }
+    ],
+    "order": 10,
+    "galleryMeta": {
+      "renderEngine": "Blender Cycles",
+      "resolution": "3840 × 2160 (4K)",
+      "polycount": "240k tris",
+      "lighting": "3-Point Studio HDRI",
+      "creditRole": "3D Modeling, Shading & Lighting",
+      "camera": "85mm f/4.0",
+      "softwareUsed": [
+        "SolidWorks",
+        "Blender 4.2"
+      ],
+      "aspectRatio": "16:9"
+    }
+  },
+  {
     "id": "doc-003",
     "slug": "design-review-gearbox-cicd",
     "title": "Design Review Gearbox & Pipeline Deploy",
@@ -1941,186 +1356,6 @@
           "label": "Publish"
         }
       ]
-    }
-  },
-  {
-    "id": "gal-001",
-    "slug": "render-planetary-gearbox-hero",
-    "title": "Planetary Gearbox — Studio Hero Render",
-    "subtitle": "Ray-Traced Anodized Steel & Amber Accent",
-    "category": "gallery",
-    "summary": "Visualisasi 3D produk Planetary Gearbox 4.5:1 menggunakan pencahayaan studio HDRI 3-point untuk menonjolkan tekstur mesin CNC dan gear mesh.",
-    "description": "Render beresolusi 4K UHD yang diimpor langsung dari model assembly SolidWorks ke Blender Cycles. Fokus utama pada kontras specular logam baja SCM440, chamfer baut M10, serta pantulan lantai gelap dramatis.",
-    "featured": true,
-    "status": "completed",
-    "date": "2026-02-19",
-    "tags": [
-      "Blender Cycles",
-      "4K",
-      "Mechanical",
-      "HDRI",
-      "Gearbox"
-    ],
-    "thumbnail": "/samples/gallery-gearbox-render.svg",
-    "images": [
-      "/samples/gallery-gearbox-render.svg",
-      "/samples/cad-planetary-gearbox.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "CAD Modeling & Look-Dev"
-      },
-      {
-        "name": "Nadia Kusuma",
-        "role": "Lighting & Post-Grading"
-      }
-    ],
-    "order": 12,
-    "galleryMeta": {
-      "renderEngine": "Blender Cycles 4.3",
-      "resolution": "3840 × 2160 (4K UHD)",
-      "polycount": "482,600 tris",
-      "lighting": "3-Point Studio HDRI + Warm Rim",
-      "creditRole": "3D CAD Artist & Look-Dev",
-      "camera": "85mm f/4.0 Telephoto",
-      "softwareUsed": [
-        "SolidWorks 2025",
-        "Blender Cycles",
-        "ACEScg"
-      ],
-      "aspectRatio": "16:9"
-    }
-  },
-  {
-    "id": "gal-002",
-    "slug": "render-hydraulic-manifold-studio",
-    "title": "Hydraulic Manifold — Machined Billet Shot",
-    "subtitle": "Anodized 7075-T6 Block & Brass Fittings",
-    "category": "gallery",
-    "summary": "Render katalog industri blok manifold hidrolik 6-port dengan shader aluminium anodized brushed dan fitting kuningan realistis.",
-    "description": "Dirancang untuk materi presentasi klien dan dokumentasi katalog produk hidrolik tekanan tinggi. Menampilkan detail bevel hasil milling 3-axis serta efek depth-of-field tipis.",
-    "featured": false,
-    "status": "completed",
-    "date": "2026-01-31",
-    "tags": [
-      "KeyShot",
-      "Industrial",
-      "Metal Shader",
-      "Manifold"
-    ],
-    "thumbnail": "/samples/gallery-manifold-render.svg",
-    "images": [
-      "/samples/gallery-manifold-render.svg",
-      "/samples/cad-hydraulic-manifold.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "3D Artist & CAD Designer"
-      }
-    ],
-    "order": 13,
-    "galleryMeta": {
-      "renderEngine": "KeyShot 2025",
-      "resolution": "3840 × 2160 (4K UHD)",
-      "polycount": "214,300 tris",
-      "lighting": "Softbox Overhead Array",
-      "creditRole": "CAD Modeling & KeyShot Rendering",
-      "camera": "50mm Isometric Tilt",
-      "softwareUsed": [
-        "AutoCAD 2025",
-        "KeyShot 2025"
-      ],
-      "aspectRatio": "16:9"
-    }
-  },
-  {
-    "id": "gal-003",
-    "slug": "render-robotic-wrist-actuator",
-    "title": "6-Axis Robotic Wrist Actuator",
-    "subtitle": "Titanium Grade 5 Harmonic Joint Visualization",
-    "category": "gallery",
-    "summary": "Eksplorasi visual aktuator pergelangan robot kolaboratif dengan finishing titanium matte dan cincin aksen cyan elektrik.",
-    "description": "Studi desain industri dan material PBR untuk komponen robotika presisi tinggi. Menggunakan ray-tracing SolidWorks Visualize untuk mempertahankan akurasi geometri fillet dan baut hex.",
-    "featured": true,
-    "status": "completed",
-    "date": "2026-02-09",
-    "tags": [
-      "SolidWorks Visualize",
-      "Robotics",
-      "Titanium",
-      "4K"
-    ],
-    "thumbnail": "/samples/gallery-robotic-wrist.svg",
-    "images": [
-      "/samples/gallery-robotic-wrist.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Mechanical & Visualization Artist"
-      }
-    ],
-    "order": 14,
-    "galleryMeta": {
-      "renderEngine": "SolidWorks Visualize 2025",
-      "resolution": "3840 × 2160 (4K UHD)",
-      "polycount": "612,900 tris",
-      "lighting": "Dark Rim Studio + Cyan Accent",
-      "creditRole": "Lead 3D Designer & Lighting",
-      "camera": "70mm f/2.8",
-      "softwareUsed": [
-        "SolidWorks 2025",
-        "SolidWorks Visualize"
-      ],
-      "aspectRatio": "16:9"
-    }
-  },
-  {
-    "id": "gal-004",
-    "slug": "render-modular-cnc-enclosure",
-    "title": "Modular CNC Enclosure — Industrial Concept",
-    "subtitle": "Powder-Coat RAL 7016 & Illuminated Chamber",
-    "category": "gallery",
-    "summary": "Konsep visual enclosure mesin CNC desktop/workshop dengan cat powder-coat abu gelap, strip safety amber, dan ruang kerja akrilik berpencahayaan LED.",
-    "description": "Menampilkan tata letak panel kontrol HMI terintegrasi, indikator tower light 3 warna, serta visibilitas area pemotongan spindle berkecepatan 18.000 RPM.",
-    "featured": false,
-    "status": "concept",
-    "date": "2026-01-14",
-    "tags": [
-      "Blender Cycles",
-      "Industrial Design",
-      "CNC",
-      "Concept"
-    ],
-    "thumbnail": "/samples/gallery-cnc-enclosure.svg",
-    "images": [
-      "/samples/gallery-cnc-enclosure.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Industrial Concept Designer"
-      },
-      {
-        "name": "Andi Firmansyah",
-        "role": "Enclosure Sheet-Metal Review"
-      }
-    ],
-    "order": 15,
-    "galleryMeta": {
-      "renderEngine": "Blender Cycles 4.3",
-      "resolution": "3200 × 1800",
-      "polycount": "345,000 tris",
-      "lighting": "Internal Chamber LED + Dark Studio",
-      "creditRole": "Concept Modeling & Shading",
-      "camera": "35mm Architectural",
-      "softwareUsed": [
-        "SolidWorks Sheet Metal",
-        "Blender Cycles"
-      ],
-      "aspectRatio": "16:9"
     }
   }
 ]

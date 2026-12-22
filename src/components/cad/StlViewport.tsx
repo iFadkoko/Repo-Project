@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   Box,
@@ -22,10 +23,15 @@ export interface StlViewportProps {
   software?: string;
   bodyCount?: number;
   triangleCount?: number;
+  formatLabel?: 'GLB' | 'STL';
   className?: string;
 }
 
 type RenderMode = 'shaded' | 'wireframe';
+
+function isGlbPath(url: string): boolean {
+  return /\.(glb|gltf)(\?.*)?$/i.test(url);
+}
 
 export function StlViewport({
   stlUrl,
@@ -33,8 +39,11 @@ export function StlViewport({
   software = 'SolidCraft',
   bodyCount,
   triangleCount,
+  formatLabel,
   className,
 }: StlViewportProps) {
+  const isGlb = isGlbPath(stlUrl);
+  const activeFormat = formatLabel ?? (isGlb ? 'GLB' : 'STL');
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasHostRef = useRef<HTMLDivElement>(null);
 
@@ -47,7 +56,7 @@ export function StlViewport({
   const [retryKey, setRetryKey] = useState<number>(0);
 
   // Refs to live Three.js objects for interactive controls
-  const materialRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const materialsRef = useRef<THREE.Material[]>([]);
   const gridRef = useRef<THREE.GridHelper | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
@@ -92,11 +101,13 @@ export function StlViewport({
     };
   }, []);
 
-  // Sync renderMode with live material
+  // Sync renderMode with live materials (supports both single STL and multi-part GLB)
   useEffect(() => {
-    if (materialRef.current) {
-      materialRef.current.wireframe = renderMode === 'wireframe';
-      materialRef.current.needsUpdate = true;
+    for (const mat of materialsRef.current) {
+      if ('wireframe' in mat) {
+        (mat as THREE.MeshStandardMaterial).wireframe = renderMode === 'wireframe';
+        mat.needsUpdate = true;
+      }
     }
   }, [renderMode]);
 
@@ -168,111 +179,148 @@ export function StlViewport({
     controls.target.set(0, 0, 0);
     controlsRef.current = controls;
 
-    // 3-Point Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0xf0f4f8, 0x1b2028, 0.75);
+    // 3-Point Studio Lighting (bright balanced studio so PBR GLB colors pop cleanly)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x222730, 0.95);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
-    keyLight.position.set(1.2, 1.8, 1.5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+    keyLight.position.set(1.4, 2.0, 1.6);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.6);
-    fillLight.position.set(-1.6, 0.6, 1.0);
+    const fillLight = new THREE.DirectionalLight(0xe0e7ff, 0.75);
+    fillLight.position.set(-1.6, 0.8, 1.2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+    const rimLight = new THREE.DirectionalLight(0xbfdbfe, 0.65);
     rimLight.position.set(-0.6, 1.2, -1.8);
     scene.add(rimLight);
 
     // Track disposable assets
-    let loadedGeometry: THREE.BufferGeometry | null = null;
-    let loadedMaterial: THREE.MeshStandardMaterial | null = null;
+    let loadedRoot: THREE.Object3D | null = null;
     let gridHelper: THREE.GridHelper | null = null;
 
-    // Load STL
-    const loader = new STLLoader();
-    loader.load(
-      stlUrl,
-      (geometry) => {
-        if (cancelled) {
-          geometry.dispose();
-          return;
+    const finalizeObject = (object: THREE.Object3D) => {
+      loadedRoot = object;
+      scene.add(object);
+
+      // Center object cleanly at origin
+      const rawBox = new THREE.Box3().setFromObject(object);
+      const center = rawBox.getCenter(new THREE.Vector3());
+      object.position.sub(center);
+
+      const box = new THREE.Box3().setFromObject(object);
+      const sphere = box.getBoundingSphere(new THREE.Sphere());
+      const radius = sphere.radius > 0 ? sphere.radius : 50;
+
+      // Collect all materials for shaded/wireframe switching
+      const mats: THREE.Material[] = [];
+      object.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          const mesh = child as THREE.Mesh;
+          const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          for (const m of list) {
+            if (!m) continue;
+            if ('wireframe' in m) {
+              (m as THREE.MeshStandardMaterial).wireframe =
+                renderModeRef.current === 'wireframe';
+            }
+            mats.push(m);
+          }
         }
+      });
+      materialsRef.current = mats;
 
-        // SolidCraft exports Z-up -> rotate -90 deg on X to sit upright in Three.js Y-up
-        geometry.rotateX(-Math.PI / 2);
-        geometry.center();
-        geometry.computeVertexNormals();
-        geometry.computeBoundingBox();
-        geometry.computeBoundingSphere();
+      // Place ground grid cleanly underneath the model
+      const gridSize = Math.max(Math.ceil(radius * 4.2), 20);
+      const gridDivisions = 24;
+      gridHelper = new THREE.GridHelper(
+        gridSize,
+        gridDivisions,
+        0x2d3542,
+        0x1c212b
+      );
+      const gridY = Number.isFinite(box.min.y) ? box.min.y - radius * 0.004 : -radius * 0.5;
+      gridHelper.position.y = gridY;
+      gridHelper.visible = showGridRef.current;
+      gridRef.current = gridHelper;
+      scene.add(gridHelper);
 
-        loadedGeometry = geometry;
+      // Auto-fit camera distance to bounding sphere
+      const halfFovRad = THREE.MathUtils.degToRad(fov / 2);
+      const fitDist = (radius / Math.sin(halfFovRad)) * 1.16;
 
-        const material = new THREE.MeshStandardMaterial({
-          color: 0xc9d1d9,
-          metalness: 0.35,
-          roughness: 0.42,
-          wireframe: renderModeRef.current === 'wireframe',
-        });
-        loadedMaterial = material;
-        materialRef.current = material;
+      const isoDir = new THREE.Vector3(0.68, 0.46, 0.72).normalize();
+      const isoPos = isoDir.multiplyScalar(fitDist);
+      isoPosRef.current.copy(isoPos);
 
-        const mesh = new THREE.Mesh(geometry, material);
-        scene.add(mesh);
+      camera.near = Math.max(0.01, radius * 0.005);
+      camera.far = Math.max(2000, radius * 40);
+      camera.position.copy(isoPos);
+      camera.updateProjectionMatrix();
 
-        // Compute bounding sphere & box for auto-fit camera and ground grid
-        const sphere = geometry.boundingSphere;
-        const box = geometry.boundingBox;
-        const radius = sphere && sphere.radius > 0 ? sphere.radius : 50;
+      controls.target.set(0, 0, 0);
+      controls.minDistance = radius * 0.38;
+      controls.maxDistance = radius * 10;
+      controls.update();
 
-        // Place ground grid cleanly underneath the model
-        const gridSize = Math.max(Math.ceil(radius * 4.2), 20);
-        const gridDivisions = 24;
-        gridHelper = new THREE.GridHelper(
-          gridSize,
-          gridDivisions,
-          0x2d3542,
-          0x1c212b
-        );
-        const gridY = box ? box.min.y - radius * 0.004 : -radius * 0.5;
-        gridHelper.position.y = gridY;
-        gridHelper.visible = showGridRef.current;
-        gridRef.current = gridHelper;
-        scene.add(gridHelper);
+      setLoading(false);
+      setProgress(100);
+    };
 
-        // Auto-fit camera distance to bounding sphere
-        const halfFovRad = THREE.MathUtils.degToRad(fov / 2);
-        const fitDist = (radius / Math.sin(halfFovRad)) * 1.16;
-
-        const isoDir = new THREE.Vector3(0.68, 0.46, 0.72).normalize();
-        const isoPos = isoDir.multiplyScalar(fitDist);
-        isoPosRef.current.copy(isoPos);
-
-        camera.near = Math.max(0.01, radius * 0.005);
-        camera.far = Math.max(2000, radius * 40);
-        camera.position.copy(isoPos);
-        camera.updateProjectionMatrix();
-
-        controls.target.set(0, 0, 0);
-        controls.minDistance = radius * 0.38;
-        controls.maxDistance = radius * 10;
-        controls.update();
-
-        setLoading(false);
-        setProgress(100);
-      },
-      (xhr) => {
-        if (cancelled) return;
-        if (xhr.lengthComputable && xhr.total > 0) {
-          setProgress(Math.min(99, Math.round((xhr.loaded / xhr.total) * 100)));
-        }
-      },
-      () => {
-        if (cancelled) return;
-        setLoading(false);
-        setError('Gagal memuat file model 3D (.stl).');
+    const onProgress = (xhr: ProgressEvent<EventTarget>) => {
+      if (cancelled) return;
+      if (xhr.lengthComputable && xhr.total > 0) {
+        setProgress(Math.min(99, Math.round((xhr.loaded / xhr.total) * 100)));
       }
-    );
+    };
+
+    if (isGlbPath(stlUrl)) {
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.load(
+        stlUrl,
+        (gltf) => {
+          if (cancelled) return;
+          finalizeObject(gltf.scene);
+        },
+        onProgress,
+        () => {
+          if (cancelled) return;
+          setLoading(false);
+          setError('Gagal memuat file model 3D (.glb).');
+        }
+      );
+    } else {
+      const stlLoader = new STLLoader();
+      stlLoader.load(
+        stlUrl,
+        (geometry) => {
+          if (cancelled) {
+            geometry.dispose();
+            return;
+          }
+          // SolidCraft STL exports Z-up -> rotate -90 deg on X to sit upright in Three.js Y-up
+          geometry.rotateX(-Math.PI / 2);
+          geometry.computeVertexNormals();
+          const material = new THREE.MeshStandardMaterial({
+            color: 0xc9d1d9,
+            metalness: 0.35,
+            roughness: 0.42,
+            wireframe: renderModeRef.current === 'wireframe',
+          });
+          const mesh = new THREE.Mesh(geometry, material);
+          finalizeObject(mesh);
+        },
+        onProgress,
+        () => {
+          if (cancelled) return;
+          setLoading(false);
+          setError('Gagal memuat file model 3D (.stl).');
+        }
+      );
+    }
 
     // ResizeObserver for crisp responsive viewport
     const resizeObserver = new ResizeObserver((entries) => {
@@ -303,14 +351,18 @@ export function StlViewport({
       controls.dispose();
       controlsRef.current = null;
       cameraRef.current = null;
-      materialRef.current = null;
+      materialsRef.current = [];
       gridRef.current = null;
 
-      if (loadedGeometry) {
-        loadedGeometry.dispose();
-      }
-      if (loadedMaterial) {
-        loadedMaterial.dispose();
+      if (loadedRoot) {
+        loadedRoot.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            const mesh = child as THREE.Mesh;
+            mesh.geometry?.dispose();
+            const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+            list.forEach((m) => m?.dispose());
+          }
+        });
       }
       if (gridHelper) {
         gridHelper.geometry.dispose();
@@ -360,7 +412,7 @@ export function StlViewport({
                 Memuat geometri 3D...
               </span>
               <span className="font-mono text-[11px] text-[#8B949E]">
-                {progress !== null ? `${progress}%` : 'Fetching .STL'}
+                {progress !== null ? `${progress}%` : `Fetching .${activeFormat}`}
               </span>
             </div>
             {progress !== null && (
@@ -491,7 +543,7 @@ export function StlViewport({
       {/* Bottom-Left HUD: Mono Status */}
       <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden sm:block">
         <div className="font-mono text-[11px] tracking-[0.04em] text-[#8B949E]">
-          Z-UP · {bodyLabel}
+          {activeFormat} {isGlb ? 'COLOR PBR' : 'MESH'} · {bodyLabel}
           {typeof triangleCount === 'number'
             ? ` · ${triangleCount.toLocaleString('en-US')} TRIS`
             : ''}{' '}

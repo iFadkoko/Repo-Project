@@ -246,9 +246,21 @@ function seedIfEmpty(db: NodeDatabaseSync): void {
   }
 }
 
+const globalForSqlite = globalThis as unknown as {
+  __myRepoSqliteDb?: NodeDatabaseSync;
+  __myRepoSqlitePath?: string;
+};
+
 function getDb(): NodeDatabaseSync {
   const targetPath = resolveSqlitePath();
+  if (globalForSqlite.__myRepoSqliteDb && globalForSqlite.__myRepoSqlitePath === targetPath) {
+    dbInstance = globalForSqlite.__myRepoSqliteDb;
+    dbFilePathLoaded = targetPath;
+    return globalForSqlite.__myRepoSqliteDb;
+  }
   if (dbInstance && dbFilePathLoaded === targetPath) {
+    globalForSqlite.__myRepoSqliteDb = dbInstance;
+    globalForSqlite.__myRepoSqlitePath = targetPath;
     return dbInstance;
   }
 
@@ -259,12 +271,20 @@ function getDb(): NodeDatabaseSync {
 
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   const db = new mod.DatabaseSync(targetPath);
-  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  db.exec('PRAGMA busy_timeout = 5000;');
+  try {
+    db.exec('PRAGMA journal_mode = WAL;');
+  } catch {
+    // Another worker may already be switching WAL mode; busy_timeout handles contention.
+  }
+  db.exec('PRAGMA foreign_keys = ON;');
   db.exec(SCHEMA_SQL);
   seedIfEmpty(db);
 
   dbInstance = db;
   dbFilePathLoaded = targetPath;
+  globalForSqlite.__myRepoSqliteDb = db;
+  globalForSqlite.__myRepoSqlitePath = targetPath;
   return db;
 }
 

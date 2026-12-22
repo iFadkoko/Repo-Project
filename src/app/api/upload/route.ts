@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 const ALLOWED_CATEGORIES = ['cad', 'webdev', 'admin-docs', 'gallery', 'general'] as const;
 type UploadCategory = (typeof ALLOWED_CATEGORIES)[number];
 
-const STL_EXTENSION = '.stl';
+const MODEL_EXTENSIONS = new Set(['.stl', '.glb', '.gltf']);
 
 const ALLOWED_EXTENSIONS = new Set([
   '.png',
@@ -18,6 +18,8 @@ const ALLOWED_EXTENSIONS = new Set([
   '.gif',
   '.pdf',
   '.stl',
+  '.glb',
+  '.gltf',
   '.step',
   '.stp',
   '.dwg',
@@ -168,10 +170,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const isStl = ext === STL_EXTENSION;
-    const maxBytes = isStl ? MAX_STL_FILE_SIZE_BYTES : MAX_FILE_SIZE_BYTES;
+    const isModel = MODEL_EXTENSIONS.has(ext);
+    const maxBytes = isModel ? MAX_STL_FILE_SIZE_BYTES : MAX_FILE_SIZE_BYTES;
     if (file.size > maxBytes) {
-      const limitLabel = isStl ? '50 MB' : '10 MB';
+      const limitLabel = isModel ? '50 MB' : '10 MB';
       return NextResponse.json(
         { error: `Ukuran file melebihi batas maksimal ${limitLabel}.` },
         { status: 400 }
@@ -181,8 +183,8 @@ export async function POST(request: NextRequest) {
     const timestamp = Date.now();
     const filename = `${timestamp}-${base}${ext}`;
 
-    const targetRoot = isStl ? MODELS_ROOT : UPLOADS_ROOT;
-    const targetDir = isStl ? MODELS_ROOT : path.resolve(UPLOADS_ROOT, category);
+    const targetRoot = isModel ? MODELS_ROOT : UPLOADS_ROOT;
+    const targetDir = isModel ? MODELS_ROOT : path.resolve(UPLOADS_ROOT, category);
     const targetPath = path.resolve(targetDir, filename);
 
     // Path traversal guard
@@ -197,14 +199,14 @@ export async function POST(request: NextRequest) {
     const bytes = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(targetPath, bytes);
 
-    const url = isStl ? `/models/${filename}` : `/uploads/${category}/${filename}`;
+    const url = isModel ? `/models/${filename}` : `/uploads/${category}/${filename}`;
     return NextResponse.json(
       {
         url,
         filename,
         size: file.size,
-        category: isStl ? 'models' : category,
-        isModel: isStl,
+        category: isModel ? 'models' : category,
+        isModel,
       },
       { status: 201 }
     );
