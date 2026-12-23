@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Box,
   FileCode,
+  FileSpreadsheet,
+  FileText,
   FolderOpen,
   Image as ImageIcon,
   Layers,
@@ -17,21 +19,21 @@ import {
 import { slugify } from '@/lib/utils';
 import type {
   CadMeta,
-  GalleryMeta,
-  OfficeAppType,
-  OfficeMeta,
   ProjectCredit,
   ProjectItem,
   ProjectStatus,
   WebMeta,
-  WorkspaceCategory,
 } from '@/types/portfolio';
 import {
   CATEGORY_LABELS,
   formatBytes,
+  isCsvUrl,
+  isDocUrl,
   isImageUrl,
-  isStlUrl,
-  OFFICE_TEMPLATES,
+  isModelUrl,
+  type AdminCategory,
+  type DocAppType,
+  type DocOfficeMeta,
   type ExtendedCadMeta,
   type MediaAsset,
 } from './types';
@@ -39,7 +41,7 @@ import {
 interface ProjectFormModalProps {
   open: boolean;
   editingProject: ProjectItem | null;
-  defaultCategory?: WorkspaceCategory;
+  defaultCategory?: AdminCategory;
   assets: MediaAsset[];
   onClose: () => void;
   onSaved: (project: ProjectItem, isNew: boolean) => void;
@@ -58,6 +60,7 @@ const DEFAULT_CAD_META: ExtendedCadMeta = {
   revision: 'A',
   projection: 'Third Angle',
   softwareTheme: 'autocad',
+  glbUrl: '',
   stlUrl: '',
   modelSize: '',
   triangleCount: undefined,
@@ -93,42 +96,12 @@ const DEFAULT_CAD_META: ExtendedCadMeta = {
 };
 
 const DEFAULT_WEB_META: WebMeta = {
-  stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS'],
+  stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'SQLite'],
   liveUrl: '',
   repoUrl: 'https://github.com/iFadkoko/Repo-Project',
-  architecture: 'App Router + Modular Storage Adapter + Static Export',
-  metrics: [
-    { label: 'Lighthouse', value: '99' },
-    { label: 'Build Time', value: '18s' },
-  ],
-  endpoints: [{ method: 'GET', path: '/api/projects', description: 'List projects' }],
-  codeSnippet: {
-    filename: 'example.ts',
-    language: 'typescript',
-    code: 'export const status = "ready";',
-  },
-  previewColor: '#2F81F7',
+  architecture: '',
+  metrics: [],
   highlights: ['Responsive UI', 'Strict TypeScript'],
-};
-
-const DEFAULT_OFFICE_META: OfficeMeta = {
-  appType: 'word',
-  docCode: 'DOC-2026-001',
-  version: 'v1.0',
-  author: 'Raka Pratama',
-  department: 'Engineering',
-  ...(OFFICE_TEMPLATES.word as Partial<OfficeMeta>),
-};
-
-const DEFAULT_GALLERY_META: GalleryMeta = {
-  renderEngine: 'Blender Cycles',
-  resolution: '3840 × 2160 (4K)',
-  polycount: '240k tris',
-  lighting: '3-Point Studio HDRI',
-  creditRole: '3D Modeling, Shading & Lighting',
-  camera: '85mm f/4.0',
-  softwareUsed: ['SolidWorks', 'Blender 4.2'],
-  aspectRatio: '16:9',
 };
 
 function safeParseJson<T>(
@@ -146,6 +119,11 @@ function safeParseJson<T>(
   }
 }
 
+function normalizeCategory(cat: string): AdminCategory {
+  if (cat === 'cad' || cat === 'webdev' || cat === 'admin-docs') return cat;
+  return 'cad';
+}
+
 export function ProjectFormModal({
   open,
   editingProject,
@@ -158,17 +136,19 @@ export function ProjectFormModal({
 }: ProjectFormModalProps) {
   const [section, setSection] = useState<ModalSection>('base');
   const [saving, setSaving] = useState(false);
-  const [showPicker, setShowPicker] = useState<'thumbnail' | 'stl' | null>(null);
+  const [showPicker, setShowPicker] = useState<'thumbnail' | 'model' | 'doc' | null>(null);
   const [uploadingQuick, setUploadingQuick] = useState(false);
-  const [uploadingStl, setUploadingStl] = useState(false);
+  const [uploadingModel, setUploadingModel] = useState(false);
+  const [uploadingDoc, setUploadingDoc] = useState(false);
   const quickFileRef = useRef<HTMLInputElement>(null);
-  const stlFileRef = useRef<HTMLInputElement>(null);
+  const modelFileRef = useRef<HTMLInputElement>(null);
+  const docFileRef = useRef<HTMLInputElement>(null);
 
   // Base fields
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
   const [subtitle, setSubtitle] = useState('');
-  const [category, setCategory] = useState<WorkspaceCategory>(defaultCategory);
+  const [category, setCategory] = useState<AdminCategory>(defaultCategory);
   const [status, setStatus] = useState<ProjectStatus>('completed');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   const [order, setOrder] = useState(10);
@@ -183,31 +163,26 @@ export function ProjectFormModal({
   const [imagesText, setImagesText] = useState('');
   const [credits, setCredits] = useState<ProjectCredit[]>([]);
 
-  // CAD Meta (including 3D .stl fields)
+  // CAD Meta (including 3D .glb + .stl fields)
   const [cadMeta, setCadMeta] = useState<ExtendedCadMeta>(DEFAULT_CAD_META);
   const [cadDimensionsJson, setCadDimensionsJson] = useState('');
   const [cadBomJson, setCadBomJson] = useState('');
   const [cadTreeJson, setCadTreeJson] = useState('');
   const [cadRevJson, setCadRevJson] = useState('');
 
-  // Web Meta
+  // Web & App Dev Meta (simplified)
   const [webMeta, setWebMeta] = useState<WebMeta>(DEFAULT_WEB_META);
   const [webStackText, setWebStackText] = useState('');
   const [webHighlightsText, setWebHighlightsText] = useState('');
-  const [webMetricsJson, setWebMetricsJson] = useState('');
-  const [webEndpointsJson, setWebEndpointsJson] = useState('');
 
-  // Office Meta
-  const [officeAppType, setOfficeAppType] = useState<OfficeAppType>('word');
-  const [officeDocCode, setOfficeDocCode] = useState('DOC-2026-001');
-  const [officeVersion, setOfficeVersion] = useState('v1.0');
-  const [officeAuthor, setOfficeAuthor] = useState('Raka Pratama');
-  const [officeDepartment, setOfficeDepartment] = useState('Engineering');
-  const [officeContentJson, setOfficeContentJson] = useState('');
-
-  // Gallery Meta
-  const [galleryMeta, setGalleryMeta] = useState<GalleryMeta>(DEFAULT_GALLERY_META);
-  const [gallerySoftwareText, setGallerySoftwareText] = useState('');
+  // Dokumen PDF / CSV Meta
+  const [docAppType, setDocAppType] = useState<DocAppType>('pdf');
+  const [docFileUrl, setDocFileUrl] = useState('');
+  const [docFileSize, setDocFileSize] = useState('');
+  const [docCode, setDocCode] = useState('DOC-2026-001');
+  const [docVersion, setDocVersion] = useState('v1.0');
+  const [docAuthor, setDocAuthor] = useState('Raka Pratama');
+  const [docDepartment, setDocDepartment] = useState('Engineering');
 
   useEffect(() => {
     if (!open) return;
@@ -218,7 +193,7 @@ export function ProjectFormModal({
       setTitle(editingProject.title);
       setSlug(editingProject.slug);
       setSubtitle(editingProject.subtitle);
-      setCategory(editingProject.category);
+      setCategory(normalizeCategory(editingProject.category));
       setStatus(editingProject.status);
       setDate(editingProject.date);
       setOrder(editingProject.order ?? 10);
@@ -245,34 +220,20 @@ export function ProjectFormModal({
       setWebMeta(wm);
       setWebStackText((wm.stack ?? []).join(', '));
       setWebHighlightsText((wm.highlights ?? []).join('\n'));
-      setWebMetricsJson(JSON.stringify(wm.metrics ?? [], null, 2));
-      setWebEndpointsJson(JSON.stringify(wm.endpoints ?? [], null, 2));
 
-      const om = editingProject.officeMeta ?? DEFAULT_OFFICE_META;
-      setOfficeAppType(om.appType);
-      setOfficeDocCode(om.docCode);
-      setOfficeVersion(om.version);
-      setOfficeAuthor(om.author);
-      setOfficeDepartment(om.department);
-      const contentOnly: Record<string, unknown> = {};
-      if (om.wordSections) contentOnly.wordSections = om.wordSections;
-      if (om.excelSheets) contentOnly.excelSheets = om.excelSheets;
-      if (om.pptSlides) contentOnly.pptSlides = om.pptSlides;
-      if (om.visioNodes) contentOnly.visioNodes = om.visioNodes;
-      if (om.visioEdges) contentOnly.visioEdges = om.visioEdges;
-      setOfficeContentJson(
-        JSON.stringify(
-          Object.keys(contentOnly).length > 0 ? contentOnly : OFFICE_TEMPLATES[om.appType],
-          null,
-          2
-        )
-      );
-
-      const gm = editingProject.galleryMeta ?? DEFAULT_GALLERY_META;
-      setGalleryMeta(gm);
-      setGallerySoftwareText((gm.softwareUsed ?? []).join(', '));
+      const om = editingProject.officeMeta as Partial<DocOfficeMeta> | undefined;
+      const detectedFileUrl = om?.fileUrl || editingProject.downloadUrl || '';
+      const resolvedAppType: DocAppType =
+        om?.appType === 'csv' || isCsvUrl(detectedFileUrl) ? 'csv' : 'pdf';
+      setDocAppType(resolvedAppType);
+      setDocFileUrl(detectedFileUrl);
+      setDocFileSize(om?.fileSize || '');
+      setDocCode(om?.docCode || 'DOC-2026-001');
+      setDocVersion(om?.version || 'v1.0');
+      setDocAuthor(om?.author || 'Raka Pratama');
+      setDocDepartment(om?.department || 'Engineering');
     } else {
-      const cat = defaultCategory;
+      const cat = normalizeCategory(defaultCategory);
       setTitle('');
       setSlug('');
       setSubtitle('');
@@ -290,9 +251,7 @@ export function ProjectFormModal({
           ? '/samples/cad-planetary-gearbox.svg'
           : cat === 'webdev'
           ? '/samples/web-portfolio-engine.svg'
-          : cat === 'admin-docs'
-          ? '/samples/office-word-sop.svg'
-          : '/samples/gallery-gearbox-render.svg'
+          : '/samples/office-word-sop.svg'
       );
       setImagesText('');
       setCredits([{ name: 'Raka Pratama', role: 'Lead Creator' }]);
@@ -306,18 +265,14 @@ export function ProjectFormModal({
       setWebMeta(DEFAULT_WEB_META);
       setWebStackText(DEFAULT_WEB_META.stack.join(', '));
       setWebHighlightsText((DEFAULT_WEB_META.highlights ?? []).join('\n'));
-      setWebMetricsJson(JSON.stringify(DEFAULT_WEB_META.metrics, null, 2));
-      setWebEndpointsJson(JSON.stringify(DEFAULT_WEB_META.endpoints ?? [], null, 2));
 
-      setOfficeAppType('word');
-      setOfficeDocCode('DOC-2026-NEW');
-      setOfficeVersion('v1.0');
-      setOfficeAuthor('Raka Pratama');
-      setOfficeDepartment('Engineering');
-      setOfficeContentJson(JSON.stringify(OFFICE_TEMPLATES.word, null, 2));
-
-      setGalleryMeta(DEFAULT_GALLERY_META);
-      setGallerySoftwareText((DEFAULT_GALLERY_META.softwareUsed ?? []).join(', '));
+      setDocAppType('pdf');
+      setDocFileUrl('');
+      setDocFileSize('');
+      setDocCode('DOC-2026-NEW');
+      setDocVersion('v1.0');
+      setDocAuthor('Raka Pratama');
+      setDocDepartment('Engineering');
     }
   }, [open, editingProject, defaultCategory]);
 
@@ -350,9 +305,9 @@ export function ProjectFormModal({
     }
   };
 
-  const handleStlUpload = async (file: File | undefined) => {
+  const handleModelUpload = async (file: File | undefined) => {
     if (!file) return;
-    setUploadingStl(true);
+    setUploadingModel(true);
     try {
       const formData = new FormData();
       formData.append('file', file);
@@ -360,32 +315,56 @@ export function ProjectFormModal({
       const res = await fetch('/api/upload', { method: 'POST', body: formData });
       const data = await res.json();
       if (!res.ok) {
-        onNotify(data.error || 'Gagal mengunggah file .STL.', 'error');
+        onNotify(data.error || 'Gagal mengunggah model 3D.', 'error');
         return;
       }
       const formattedSize = typeof data.size === 'number' ? formatBytes(data.size) : undefined;
+      const isGlb = /\.(glb|gltf)$/i.test(data.url);
       setCadMeta((prev) => ({
         ...prev,
-        stlUrl: data.url,
+        ...(isGlb ? { glbUrl: data.url } : { stlUrl: data.url }),
         modelSize: formattedSize || prev.modelSize,
       }));
       if (!downloadUrl.trim()) {
         setDownloadUrl(data.url);
       }
-      onNotify(`Model 3D .STL diunggah: ${data.url}`, 'success');
+      onNotify(`Model 3D diunggah: ${data.url}`, 'success');
       await onAssetUploaded();
     } catch {
-      onNotify('Kesalahan jaringan saat upload .STL.', 'error');
+      onNotify('Kesalahan jaringan saat upload model 3D.', 'error');
     } finally {
-      setUploadingStl(false);
-      if (stlFileRef.current) stlFileRef.current.value = '';
+      setUploadingModel(false);
+      if (modelFileRef.current) modelFileRef.current.value = '';
     }
   };
 
-  const applyOfficeTemplate = (app: OfficeAppType) => {
-    setOfficeAppType(app);
-    setOfficeContentJson(JSON.stringify(OFFICE_TEMPLATES[app], null, 2));
-    onNotify(`Template starter ${app.toUpperCase()} dimuat.`, 'success');
+  const handleDocUpload = async (file: File | undefined) => {
+    if (!file) return;
+    setUploadingDoc(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('category', 'admin-docs');
+      const res = await fetch('/api/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (!res.ok) {
+        onNotify(data.error || 'Gagal mengunggah dokumen PDF/CSV.', 'error');
+        return;
+      }
+      const formattedSize = typeof data.size === 'number' ? formatBytes(data.size) : '';
+      const nextAppType: DocAppType = isCsvUrl(data.url) ? 'csv' : 'pdf';
+      setDocAppType(nextAppType);
+      setDocFileUrl(data.url);
+      setDocFileSize(formattedSize);
+      setDownloadUrl(data.url);
+      onNotify(`Dokumen ${nextAppType.toUpperCase()} diunggah: ${data.url}`, 'success');
+      await onAssetUploaded();
+    } catch {
+      onNotify('Kesalahan jaringan saat upload dokumen.', 'error');
+    } finally {
+      setUploadingDoc(false);
+      if (docFileRef.current) docFileRef.current.value = '';
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -436,11 +415,15 @@ export function ProjectFormModal({
         stlUrl: cadMeta.stlUrl?.trim() || undefined,
         modelSize: cadMeta.modelSize?.trim() || undefined,
         triangleCount:
-          typeof cadMeta.triangleCount === 'number' && Number.isFinite(cadMeta.triangleCount) && cadMeta.triangleCount > 0
+          typeof cadMeta.triangleCount === 'number' &&
+          Number.isFinite(cadMeta.triangleCount) &&
+          cadMeta.triangleCount > 0
             ? Math.round(cadMeta.triangleCount)
             : undefined,
         bodyCount:
-          typeof cadMeta.bodyCount === 'number' && Number.isFinite(cadMeta.bodyCount) && cadMeta.bodyCount > 0
+          typeof cadMeta.bodyCount === 'number' &&
+          Number.isFinite(cadMeta.bodyCount) &&
+          cadMeta.bodyCount > 0
             ? Math.round(cadMeta.bodyCount)
             : undefined,
         dimensions: dims.data,
@@ -450,42 +433,33 @@ export function ProjectFormModal({
       };
       payload.cadMeta = cleanedCadMeta;
     } else if (category === 'webdev') {
-      const metrics = safeParseJson<WebMeta['metrics']>(webMetricsJson, 'Web Metrics');
-      const endpoints = safeParseJson<WebMeta['endpoints']>(webEndpointsJson, 'Web Endpoints');
-      if (!metrics.ok) return onNotify(metrics.error, 'error');
-      if (!endpoints.ok) return onNotify(endpoints.error, 'error');
-
       payload.webMeta = {
-        ...webMeta,
         stack: webStackText
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean),
+        liveUrl: webMeta.liveUrl?.trim() || undefined,
+        repoUrl: webMeta.repoUrl?.trim() || undefined,
+        architecture: webMeta.architecture.trim(),
+        metrics: webMeta.metrics ?? [],
         highlights: webHighlightsText
           .split('\n')
           .map((s) => s.trim())
           .filter(Boolean),
-        metrics: metrics.data,
-        endpoints: endpoints.data,
       };
     } else if (category === 'admin-docs') {
-      const parsed = safeParseJson<Record<string, unknown>>(officeContentJson, 'Office Content');
-      if (!parsed.ok) return onNotify(parsed.error, 'error');
+      const resolvedFileUrl = docFileUrl.trim() || downloadUrl.trim() || undefined;
+      if (resolvedFileUrl && !payload.downloadUrl) {
+        payload.downloadUrl = resolvedFileUrl;
+      }
       payload.officeMeta = {
-        appType: officeAppType,
-        docCode: officeDocCode.trim(),
-        version: officeVersion.trim(),
-        author: officeAuthor.trim(),
-        department: officeDepartment.trim(),
-        ...parsed.data,
-      };
-    } else if (category === 'gallery') {
-      payload.galleryMeta = {
-        ...galleryMeta,
-        softwareUsed: gallerySoftwareText
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean),
+        appType: docAppType,
+        fileUrl: resolvedFileUrl,
+        fileSize: docFileSize.trim() || undefined,
+        docCode: docCode.trim(),
+        version: docVersion.trim(),
+        author: docAuthor.trim(),
+        department: docDepartment.trim(),
       };
     }
 
@@ -519,7 +493,8 @@ export function ProjectFormModal({
     }
   };
 
-  const stlAssets = assets.filter((a) => isStlUrl(a.url));
+  const modelAssets = assets.filter((a) => a.source === 'models' || isModelUrl(a.url));
+  const docAssets = assets.filter((a) => a.source === 'docs' || isDocUrl(a.url));
 
   const inputClass =
     'w-full rounded-[6px] border border-[#30363D] bg-[#0D1117] px-3 py-2 text-xs text-[#F0F2F5] placeholder-[#6E7681] focus:border-[#2F81F7] focus:outline-none';
@@ -535,7 +510,8 @@ export function ProjectFormModal({
               {editingProject ? `Edit Proyek: ${editingProject.title}` : 'Buat Proyek Baru'}
             </h2>
             <p className="mt-0.5 font-mono text-[11px] text-[#8B949E]">
-              Workspace: <span className="text-[#79C0FF]">{CATEGORY_LABELS[category]}</span>
+              Workspace:{' '}
+              <span className="text-[#79C0FF]">{CATEGORY_LABELS[category] ?? category}</span>
             </p>
           </div>
           <button
@@ -556,12 +532,10 @@ export function ProjectFormModal({
               id: 'meta' as const,
               label: `3. Metadata ${
                 category === 'cad'
-                  ? '3D CAD'
+                  ? '3D Design'
                   : category === 'webdev'
-                  ? 'WebDev'
-                  : category === 'admin-docs'
-                  ? 'Office'
-                  : 'Gallery'
+                  ? 'Web & App Dev'
+                  : 'Dokumen PDF/CSV'
               }`,
               icon: FileCode,
             },
@@ -626,13 +600,12 @@ export function ProjectFormModal({
                   <label className={labelClass}>Workspace Kategori *</label>
                   <select
                     value={category}
-                    onChange={(e) => setCategory(e.target.value as WorkspaceCategory)}
+                    onChange={(e) => setCategory(e.target.value as AdminCategory)}
                     className={inputClass}
                   >
-                    <option value="cad">3D CAD Engineering (/cad)</option>
-                    <option value="webdev">Web Dev Studio (/webdev)</option>
-                    <option value="admin-docs">Dokumen Office (/admin-docs)</option>
-                    <option value="gallery">3D Gallery (/gallery)</option>
+                    <option value="cad">3D Design (/cad)</option>
+                    <option value="webdev">Web &amp; App Dev (/webdev)</option>
+                    <option value="admin-docs">Dokumen PDF/CSV (/admin-docs)</option>
                   </select>
                 </div>
                 <div className="sm:col-span-2">
@@ -704,7 +677,7 @@ export function ProjectFormModal({
                     type="text"
                     value={tagsText}
                     onChange={(e) => setTagsText(e.target.value)}
-                    placeholder="SolidCraft, 3D STL, CNC"
+                    placeholder="SolidCraft, 3D GLB, Next.js"
                     className={inputClass}
                   />
                 </div>
@@ -714,7 +687,7 @@ export function ProjectFormModal({
                     type="text"
                     value={downloadUrl}
                     onChange={(e) => setDownloadUrl(e.target.value)}
-                    placeholder="/models/wrc-steering-wheel.stl"
+                    placeholder="/models/... atau /docs/..."
                     className={`${inputClass} font-mono`}
                   />
                 </div>
@@ -736,7 +709,7 @@ export function ProjectFormModal({
               <div className="space-y-4">
                 {/* Thumbnail + Picker + Quick Upload */}
                 <div className="rounded-[8px] border border-[#21262D] bg-[#0D1117] p-4">
-                  <label className={labelClass}>Thumbnail Utama</label>
+                  <label className={labelClass}>Thumbnail Utama / Preview Screenshot / GIF</label>
                   <div className="flex flex-wrap gap-2">
                     <input
                       type="text"
@@ -809,14 +782,16 @@ export function ProjectFormModal({
                   )}
                 </div>
 
-                {/* Additional Images */}
+                {/* Additional Images / Screenshots / GIFs */}
                 <div>
-                  <label className={labelClass}>Daftar Gambar Tambahan (satu URL per baris)</label>
+                  <label className={labelClass}>
+                    Screenshots / GIFs Tambahan (satu URL per baris)
+                  </label>
                   <textarea
                     rows={3}
                     value={imagesText}
                     onChange={(e) => setImagesText(e.target.value)}
-                    placeholder="/samples/gallery-gearbox-render.svg"
+                    placeholder="/uploads/webdev/preview-1.png&#10;/uploads/webdev/demo.gif"
                     className={`${inputClass} font-mono`}
                   />
                 </div>
@@ -896,27 +871,35 @@ export function ProjectFormModal({
               </div>
             )}
 
+            {/* CAD / 3D DESIGN METADATA */}
             {section === 'meta' && category === 'cad' && (
               <div className="space-y-4">
-                {/* 3D .STL Model Section */}
+                {/* 3D .GLB + .STL Model Section */}
                 <div className="space-y-3 rounded-[8px] border border-[#30363D] bg-[#0D1117] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Box className="h-4 w-4 text-[#79C0FF]" />
                       <div>
                         <p className="text-xs font-semibold text-[#F0F2F5]">
-                          3D Model (.STL) — Three.js Viewport
+                          3D Model (.GLB / .STL) — Three.js Viewport
                         </p>
                         <p className="font-mono text-[10px] text-[#6E7681]">
                           Disimpan di public/models/ (maks. 50 MB)
                         </p>
                       </div>
                     </div>
-                    {cadMeta.stlUrl && (
-                      <span className="rounded-[4px] border border-[#238636]/35 bg-[#238636]/15 px-2 py-0.5 font-mono text-[10px] text-[#3FB950]">
-                        STL Terhubung
-                      </span>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      {cadMeta.glbUrl && (
+                        <span className="rounded-[4px] border border-[#238636]/35 bg-[#238636]/15 px-2 py-0.5 font-mono text-[10px] text-[#3FB950]">
+                          GLB Terhubung
+                        </span>
+                      )}
+                      {cadMeta.stlUrl && (
+                        <span className="rounded-[4px] border border-[#2F81F7]/35 bg-[#2F81F7]/15 px-2 py-0.5 font-mono text-[10px] text-[#79C0FF]">
+                          STL Terhubung
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div>
@@ -931,7 +914,7 @@ export function ProjectFormModal({
                   </div>
 
                   <div>
-                    <label className={labelClass}>STL / GLB File URL (cadMeta.stlUrl)</label>
+                    <label className={labelClass}>STL File URL (cadMeta.stlUrl)</label>
                     <div className="flex flex-wrap gap-2">
                       <input
                         type="text"
@@ -942,71 +925,80 @@ export function ProjectFormModal({
                       />
                       <button
                         type="button"
-                        onClick={() => setShowPicker((prev) => (prev === 'stl' ? null : 'stl'))}
+                        onClick={() =>
+                          setShowPicker((prev) => (prev === 'model' ? null : 'model'))
+                        }
                         className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#161B22] px-3 py-2 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
                       >
                         <FolderOpen className="h-3.5 w-3.5 text-[#8B949E]" />
-                        Pilih .STL ({stlAssets.length})
+                        Pilih Model ({modelAssets.length})
                       </button>
                       <button
                         type="button"
-                        disabled={uploadingStl}
-                        onClick={() => stlFileRef.current?.click()}
+                        disabled={uploadingModel}
+                        onClick={() => modelFileRef.current?.click()}
                         className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
                       >
                         <Upload className="h-3.5 w-3.5" />
-                        {uploadingStl ? 'Uploading...' : 'Upload .STL'}
+                        {uploadingModel ? 'Uploading...' : 'Upload .GLB / .STL'}
                       </button>
                       <input
-                        ref={stlFileRef}
+                        ref={modelFileRef}
                         type="file"
                         accept=".stl,.glb,.gltf"
                         className="hidden"
-                        onChange={(e) => void handleStlUpload(e.target.files?.[0])}
+                        onChange={(e) => void handleModelUpload(e.target.files?.[0])}
                       />
                     </div>
                   </div>
 
-                  {showPicker === 'stl' && (
+                  {showPicker === 'model' && (
                     <div className="space-y-1.5 rounded-[6px] border border-[#30363D] bg-[#14171D] p-2">
-                      {stlAssets.length === 0 ? (
+                      {modelAssets.length === 0 ? (
                         <p className="py-3 text-center text-xs text-[#6E7681]">
-                          Belum ada file .stl di public/models/. Klik &quot;Upload .STL&quot; untuk menambahkan.
+                          Belum ada file .glb/.stl di public/models/. Klik &quot;Upload .GLB /
+                          .STL&quot; untuk menambahkan.
                         </p>
                       ) : (
                         <div className="grid max-h-44 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
-                          {stlAssets.map((a) => (
-                            <button
-                              key={a.url}
-                              type="button"
-                              onClick={() => {
-                                setCadMeta((prev) => ({
-                                  ...prev,
-                                  stlUrl: a.url,
-                                  modelSize: formatBytes(a.size),
-                                }));
-                                if (!downloadUrl.trim()) setDownloadUrl(a.url);
-                                setShowPicker(null);
-                              }}
-                              className={`flex items-center justify-between gap-2 rounded-[6px] border px-2.5 py-2 text-left transition ${
-                                cadMeta.stlUrl === a.url
-                                  ? 'border-[#2F81F7] bg-[#2F81F7]/15'
-                                  : 'border-[#21262D] bg-[#0D1117] hover:border-[#30363D]'
-                              }`}
-                            >
-                              <div className="min-w-0">
-                                <p className="truncate font-mono text-xs text-[#F0F2F5]">
-                                  {a.name}
-                                </p>
-                                <p className="truncate font-mono text-[10px] text-[#6E7681]">
-                                  {a.url}
-                                </p>
-                              </div>
-                              <span className="shrink-0 font-mono text-[10px] text-[#8B949E]">
-                                {formatBytes(a.size)}
-                              </span>
-                            </button>
-                          ))}
+                          {modelAssets.map((a) => {
+                            const isGlb = /\.(glb|gltf)$/i.test(a.url);
+                            const isSelected = isGlb
+                              ? cadMeta.glbUrl === a.url
+                              : cadMeta.stlUrl === a.url;
+                            return (
+                              <button
+                                key={a.url}
+                                type="button"
+                                onClick={() => {
+                                  setCadMeta((prev) => ({
+                                    ...prev,
+                                    ...(isGlb ? { glbUrl: a.url } : { stlUrl: a.url }),
+                                    modelSize: formatBytes(a.size),
+                                  }));
+                                  if (!downloadUrl.trim()) setDownloadUrl(a.url);
+                                  setShowPicker(null);
+                                }}
+                                className={`flex items-center justify-between gap-2 rounded-[6px] border px-2.5 py-2 text-left transition ${
+                                  isSelected
+                                    ? 'border-[#2F81F7] bg-[#2F81F7]/15'
+                                    : 'border-[#21262D] bg-[#0D1117] hover:border-[#30363D]'
+                                }`}
+                              >
+                                <div className="min-w-0">
+                                  <p className="truncate font-mono text-xs text-[#F0F2F5]">
+                                    {a.name}
+                                  </p>
+                                  <p className="truncate font-mono text-[10px] text-[#6E7681]">
+                                    {a.url}
+                                  </p>
+                                </div>
+                                <span className="shrink-0 font-mono text-[10px] text-[#8B949E]">
+                                  {formatBytes(a.size)}
+                                </span>
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
@@ -1183,293 +1175,287 @@ export function ProjectFormModal({
               </div>
             )}
 
+            {/* WEB & APP DEV METADATA (SIMPLIFIED v3) */}
             {section === 'meta' && category === 'webdev' && (
               <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className={labelClass}>Tech Stack (pisahkan koma)</label>
-                    <input
-                      value={webStackText}
-                      onChange={(e) => setWebStackText(e.target.value)}
-                      className={inputClass}
-                    />
-                  </div>
-                  <div>
-                    <label className={labelClass}>Preview Accent Color</label>
-                    <input
-                      value={webMeta.previewColor || ''}
-                      onChange={(e) => setWebMeta({ ...webMeta, previewColor: e.target.value })}
-                      placeholder="#2F81F7"
-                      className={`${inputClass} font-mono`}
-                    />
-                  </div>
+                <div className="rounded-[8px] border border-[#21262D] bg-[#0D1117] px-3.5 py-2.5 text-[11px] text-[#8B949E]">
+                  Screenshot utama, GIF demo, dan Credits proyek diatur di tab{' '}
+                  <button
+                    type="button"
+                    onClick={() => setSection('media')}
+                    className="font-medium text-[#79C0FF] hover:underline"
+                  >
+                    2. Media &amp; Credits
+                  </button>
+                  .
+                </div>
+
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                   <div>
                     <label className={labelClass}>Live URL</label>
                     <input
+                      type="url"
                       value={webMeta.liveUrl || ''}
                       onChange={(e) => setWebMeta({ ...webMeta, liveUrl: e.target.value })}
+                      placeholder="https://my-app.netlify.app"
                       className={`${inputClass} font-mono`}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Repo URL</label>
+                    <label className={labelClass}>GitHub Repo URL</label>
                     <input
+                      type="url"
                       value={webMeta.repoUrl || ''}
                       onChange={(e) => setWebMeta({ ...webMeta, repoUrl: e.target.value })}
+                      placeholder="https://github.com/username/repo"
                       className={`${inputClass} font-mono`}
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Architecture Summary</label>
+                    <label className={labelClass}>
+                      Tech Stack (pisahkan koma — ikon otomatis tampil)
+                    </label>
+                    <input
+                      type="text"
+                      value={webStackText}
+                      onChange={(e) => setWebStackText(e.target.value)}
+                      placeholder="Next.js, React, TypeScript, Tailwind CSS, SQLite"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className={labelClass}>Penjelasan Arsitektur</label>
                     <textarea
-                      rows={2}
+                      rows={5}
                       value={webMeta.architecture}
                       onChange={(e) => setWebMeta({ ...webMeta, architecture: e.target.value })}
+                      placeholder="Jelaskan arsitektur aplikasi, alur data, dan keputusan teknis utama..."
                       className={inputClass}
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Highlights (satu per baris)</label>
+                    <label className={labelClass}>Key Highlights (satu poin per baris)</label>
                     <textarea
-                      rows={2}
+                      rows={4}
                       value={webHighlightsText}
                       onChange={(e) => setWebHighlightsText(e.target.value)}
+                      placeholder="Static Export ke Netlify&#10;Real-time 3D STL/GLB Viewer&#10;SQLite + JSON Mirror CMS"
                       className={inputClass}
                     />
                   </div>
-                </div>
-                <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
-                  <div>
-                    <label className={labelClass}>Metrics (JSON array)</label>
-                    <textarea
-                      rows={5}
-                      value={webMetricsJson}
-                      onChange={(e) => setWebMetricsJson(e.target.value)}
-                      className={`${inputClass} font-mono text-[11px]`}
-                    />
-                  </div>
-                  <div>
-                    <label className={labelClass}>API Endpoints (JSON array)</label>
-                    <textarea
-                      rows={5}
-                      value={webEndpointsJson}
-                      onChange={(e) => setWebEndpointsJson(e.target.value)}
-                      className={`${inputClass} font-mono text-[11px]`}
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2.5 rounded-[8px] border border-[#21262D] bg-[#0D1117] p-3.5">
-                  <label className="text-xs font-semibold text-[#F0F2F5]">Code Snippet</label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <input
-                      placeholder="Filename (e.g. api.ts)"
-                      value={webMeta.codeSnippet?.filename || ''}
-                      onChange={(e) =>
-                        setWebMeta({
-                          ...webMeta,
-                          codeSnippet: {
-                            filename: e.target.value,
-                            language: webMeta.codeSnippet?.language || 'typescript',
-                            code: webMeta.codeSnippet?.code || '',
-                          },
-                        })
-                      }
-                      className={`${inputClass} font-mono`}
-                    />
-                    <input
-                      placeholder="Language (typescript)"
-                      value={webMeta.codeSnippet?.language || ''}
-                      onChange={(e) =>
-                        setWebMeta({
-                          ...webMeta,
-                          codeSnippet: {
-                            filename: webMeta.codeSnippet?.filename || 'snippet.ts',
-                            language: e.target.value,
-                            code: webMeta.codeSnippet?.code || '',
-                          },
-                        })
-                      }
-                      className={`${inputClass} font-mono`}
-                    />
-                  </div>
-                  <textarea
-                    rows={4}
-                    placeholder="Paste contoh kode di sini..."
-                    value={webMeta.codeSnippet?.code || ''}
-                    onChange={(e) =>
-                      setWebMeta({
-                        ...webMeta,
-                        codeSnippet: {
-                          filename: webMeta.codeSnippet?.filename || 'snippet.ts',
-                          language: webMeta.codeSnippet?.language || 'typescript',
-                          code: e.target.value,
-                        },
-                      })
-                    }
-                    className={`${inputClass} font-mono text-[11px]`}
-                  />
                 </div>
               </div>
             )}
 
+            {/* DOKUMEN PDF / CSV METADATA (CLEAN v3) */}
             {section === 'meta' && category === 'admin-docs' && (
               <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {/* PDF / CSV Type Selector */}
+                <div className="rounded-[8px] border border-[#30363D] bg-[#0D1117] p-4 space-y-4">
                   <div>
-                    <label className={labelClass}>Aplikasi Office</label>
-                    <select
-                      value={officeAppType}
-                      onChange={(e) => setOfficeAppType(e.target.value as OfficeAppType)}
-                      className={inputClass}
-                    >
-                      <option value="word">Microsoft Word (SOP)</option>
-                      <option value="excel">Microsoft Excel (Register/Sheet)</option>
-                      <option value="powerpoint">Microsoft PowerPoint (Slides)</option>
-                      <option value="visio">Microsoft Visio (Flowchart)</option>
-                    </select>
+                    <label className={labelClass}>Tipe Dokumen *</label>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setDocAppType('pdf')}
+                        className={`flex items-center gap-2.5 rounded-[6px] border px-3.5 py-2.5 text-left transition ${
+                          docAppType === 'pdf'
+                            ? 'border-[#DC2626] bg-[#DC2626]/15 text-[#F0F2F5]'
+                            : 'border-[#21262D] bg-[#161B22] text-[#8B949E] hover:border-[#30363D] hover:text-[#F0F2F5]'
+                        }`}
+                      >
+                        <FileText className="h-4 w-4 shrink-0 text-[#F87171]" />
+                        <div>
+                          <p className="text-xs font-semibold">PDF Document</p>
+                          <p className="font-mono text-[10px] text-[#8B949E]">
+                            Native PDF Viewer (.pdf)
+                          </p>
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDocAppType('csv')}
+                        className={`flex items-center gap-2.5 rounded-[6px] border px-3.5 py-2.5 text-left transition ${
+                          docAppType === 'csv'
+                            ? 'border-[#107C41] bg-[#107C41]/15 text-[#F0F2F5]'
+                            : 'border-[#21262D] bg-[#161B22] text-[#8B949E] hover:border-[#30363D] hover:text-[#F0F2F5]'
+                        }`}
+                      >
+                        <FileSpreadsheet className="h-4 w-4 shrink-0 text-[#3FB950]" />
+                        <div>
+                          <p className="text-xs font-semibold">CSV Spreadsheet</p>
+                          <p className="font-mono text-[10px] text-[#8B949E]">
+                            Interactive Table Viewer (.csv)
+                          </p>
+                        </div>
+                      </button>
+                    </div>
                   </div>
+
+                  {/* Document File URL + Picker + Upload */}
                   <div>
-                    <label className={labelClass}>Kode Dokumen</label>
+                    <div className="mb-1 flex items-center justify-between">
+                      <label className="text-[11px] font-medium text-[#8B949E]">
+                        Document File URL (officeMeta.fileUrl)
+                      </label>
+                      {docFileUrl && (
+                        <span
+                          className={`rounded-[4px] border px-1.5 py-0.5 font-mono text-[10px] ${
+                            docAppType === 'csv'
+                              ? 'border-[#107C41]/40 bg-[#107C41]/15 text-[#3FB950]'
+                              : 'border-[#DC2626]/40 bg-[#DC2626]/15 text-[#F87171]'
+                          }`}
+                        >
+                          {docAppType.toUpperCase()} Terhubung
+                          {docFileSize ? ` · ${docFileSize}` : ''}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <input
+                        type="text"
+                        value={docFileUrl}
+                        onChange={(e) => {
+                          const nextUrl = e.target.value;
+                          setDocFileUrl(nextUrl);
+                          if (isCsvUrl(nextUrl)) setDocAppType('csv');
+                          else if (/\.pdf(\?.*)?$/i.test(nextUrl)) setDocAppType('pdf');
+                        }}
+                        placeholder="/docs/sop-engineering.pdf atau /docs/bom-register.csv"
+                        className={`${inputClass} flex-1 font-mono`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPicker((prev) => (prev === 'doc' ? null : 'doc'))}
+                        className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#161B22] px-3 py-2 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                      >
+                        <FolderOpen className="h-3.5 w-3.5 text-[#8B949E]" />
+                        Pilih File ({docAssets.length})
+                      </button>
+                      <button
+                        type="button"
+                        disabled={uploadingDoc}
+                        onClick={() => docFileRef.current?.click()}
+                        className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
+                      >
+                        <Upload className="h-3.5 w-3.5" />
+                        {uploadingDoc ? 'Uploading...' : 'Upload .PDF / .CSV'}
+                      </button>
+                      <input
+                        ref={docFileRef}
+                        type="file"
+                        accept=".pdf,.csv"
+                        className="hidden"
+                        onChange={(e) => void handleDocUpload(e.target.files?.[0])}
+                      />
+                    </div>
+                    <p className="mt-1 font-mono text-[10px] text-[#6E7681]">
+                      Disimpan otomatis ke public/docs/ (maks. 20 MB) &amp; mengisi downloadUrl +
+                      fileSize.
+                    </p>
+                  </div>
+
+                  {showPicker === 'doc' && (
+                    <div className="space-y-1.5 rounded-[6px] border border-[#30363D] bg-[#14171D] p-2">
+                      {docAssets.length === 0 ? (
+                        <p className="py-3 text-center text-xs text-[#6E7681]">
+                          Belum ada file .pdf / .csv di public/docs/. Klik &quot;Upload .PDF /
+                          .CSV&quot; untuk menambahkan.
+                        </p>
+                      ) : (
+                        <div className="grid max-h-44 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
+                          {docAssets.map((a) => {
+                            const isCsv = isCsvUrl(a.url);
+                            return (
+                              <button
+                                key={a.url}
+                                type="button"
+                                onClick={() => {
+                                  setDocFileUrl(a.url);
+                                  setDocAppType(isCsv ? 'csv' : 'pdf');
+                                  setDocFileSize(formatBytes(a.size));
+                                  setDownloadUrl(a.url);
+                                  setShowPicker(null);
+                                }}
+                                className={`flex items-center justify-between gap-2 rounded-[6px] border px-2.5 py-2 text-left transition ${
+                                  docFileUrl === a.url
+                                    ? 'border-[#2F81F7] bg-[#2F81F7]/15'
+                                    : 'border-[#21262D] bg-[#0D1117] hover:border-[#30363D]'
+                                }`}
+                              >
+                                <div className="min-w-0">
+                                  <p className="truncate font-mono text-xs text-[#F0F2F5]">
+                                    {a.name}
+                                  </p>
+                                  <p className="truncate font-mono text-[10px] text-[#6E7681]">
+                                    {a.url}
+                                  </p>
+                                </div>
+                                <span
+                                  className={`shrink-0 rounded-[4px] px-1.5 py-0.5 font-mono text-[10px] font-medium ${
+                                    isCsv
+                                      ? 'bg-[#107C41]/15 text-[#3FB950]'
+                                      : 'bg-[#DC2626]/15 text-[#F87171]'
+                                  }`}
+                                >
+                                  {isCsv ? 'CSV' : 'PDF'} · {formatBytes(a.size)}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Document Metadata Fields */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>Kode Dokumen (docCode)</label>
                     <input
-                      value={officeDocCode}
-                      onChange={(e) => setOfficeDocCode(e.target.value)}
+                      value={docCode}
+                      onChange={(e) => setDocCode(e.target.value)}
+                      placeholder="DOC-2026-001"
                       className={`${inputClass} font-mono`}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Versi</label>
+                    <label className={labelClass}>Versi (version)</label>
                     <input
-                      value={officeVersion}
-                      onChange={(e) => setOfficeVersion(e.target.value)}
+                      value={docVersion}
+                      onChange={(e) => setDocVersion(e.target.value)}
+                      placeholder="v1.0"
                       className={inputClass}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Penulis (Author)</label>
+                    <label className={labelClass}>Penulis (author)</label>
                     <input
-                      value={officeAuthor}
-                      onChange={(e) => setOfficeAuthor(e.target.value)}
+                      value={docAuthor}
+                      onChange={(e) => setDocAuthor(e.target.value)}
+                      placeholder="Raka Pratama"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Departemen (department)</label>
+                    <input
+                      value={docDepartment}
+                      onChange={(e) => setDocDepartment(e.target.value)}
+                      placeholder="Engineering"
                       className={inputClass}
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Departemen</label>
+                    <label className={labelClass}>Ukuran File (fileSize — otomatis saat upload)</label>
                     <input
-                      value={officeDepartment}
-                      onChange={(e) => setOfficeDepartment(e.target.value)}
-                      className={inputClass}
+                      value={docFileSize}
+                      onChange={(e) => setDocFileSize(e.target.value)}
+                      placeholder="Contoh: 1.24 MB"
+                      className={`${inputClass} font-mono`}
                     />
                   </div>
-                </div>
-
-                {/* Starter Templates */}
-                <div className="flex flex-wrap items-center gap-2 rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
-                  <span className="text-[11px] font-medium text-[#8B949E]">Starter Template:</span>
-                  {(['word', 'excel', 'powerpoint', 'visio'] as const).map((app) => (
-                    <button
-                      key={app}
-                      type="button"
-                      onClick={() => applyOfficeTemplate(app)}
-                      className={`rounded-[6px] border px-2.5 py-1 text-[11px] font-medium capitalize transition ${
-                        officeAppType === app
-                          ? 'border-[#2F81F7]/50 bg-[#2F81F7]/15 text-[#F0F2F5]'
-                          : 'border-[#30363D] bg-[#161B22] text-[#8B949E] hover:text-[#F0F2F5]'
-                      }`}
-                    >
-                      Muat {app}
-                    </button>
-                  ))}
-                </div>
-
-                <div>
-                  <label className={labelClass}>
-                    Struktur Konten Office (JSON: wordSections / excelSheets / pptSlides / visioNodes & visioEdges)
-                  </label>
-                  <textarea
-                    rows={12}
-                    value={officeContentJson}
-                    onChange={(e) => setOfficeContentJson(e.target.value)}
-                    className={`${inputClass} font-mono text-[11px] leading-relaxed`}
-                  />
-                </div>
-              </div>
-            )}
-
-            {section === 'meta' && category === 'gallery' && (
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                <div>
-                  <label className={labelClass}>Render Engine</label>
-                  <input
-                    value={galleryMeta.renderEngine}
-                    onChange={(e) =>
-                      setGalleryMeta({ ...galleryMeta, renderEngine: e.target.value })
-                    }
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>Resolusi</label>
-                  <input
-                    value={galleryMeta.resolution}
-                    onChange={(e) =>
-                      setGalleryMeta({ ...galleryMeta, resolution: e.target.value })
-                    }
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>Polycount</label>
-                  <input
-                    value={galleryMeta.polycount || ''}
-                    onChange={(e) => setGalleryMeta({ ...galleryMeta, polycount: e.target.value })}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>Aspect Ratio</label>
-                  <input
-                    value={galleryMeta.aspectRatio || ''}
-                    onChange={(e) =>
-                      setGalleryMeta({ ...galleryMeta, aspectRatio: e.target.value })
-                    }
-                    placeholder="16:9"
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>Lighting Setup</label>
-                  <input
-                    value={galleryMeta.lighting || ''}
-                    onChange={(e) => setGalleryMeta({ ...galleryMeta, lighting: e.target.value })}
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>Camera</label>
-                  <input
-                    value={galleryMeta.camera || ''}
-                    onChange={(e) => setGalleryMeta({ ...galleryMeta, camera: e.target.value })}
-                    className={inputClass}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelClass}>Credit Role</label>
-                  <input
-                    value={galleryMeta.creditRole}
-                    onChange={(e) =>
-                      setGalleryMeta({ ...galleryMeta, creditRole: e.target.value })
-                    }
-                    className={inputClass}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className={labelClass}>Software Used (pisahkan koma)</label>
-                  <input
-                    value={gallerySoftwareText}
-                    onChange={(e) => setGallerySoftwareText(e.target.value)}
-                    placeholder="SolidWorks, Blender Cycles, Photoshop"
-                    className={inputClass}
-                  />
                 </div>
               </div>
             )}

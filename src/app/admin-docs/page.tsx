@@ -3,9 +3,9 @@ import { getProjectsByCategory } from '@/lib/data';
 import { OfficeWorkspace } from '@/components/office/OfficeWorkspace';
 
 export const metadata: Metadata = {
-  title: 'Dokumen & Administrasi | My Repo',
+  title: 'Dokumen PDF & CSV | My Repo',
   description:
-    'Viewer dokumen teknik bergaya Microsoft Fluent 2 untuk Word, Excel, PowerPoint, dan Visio.',
+    'Viewer native dokumen PDF dan tabel data CSV interaktif bergaya Microsoft Fluent 2.',
 };
 
 export default async function AdminDocsPage() {

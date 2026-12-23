@@ -1,0 +1,137 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2911 >>
+stream
+0.08 0.11 0.16 rg
+48 754 499 46 re f
+1 1 1 rg
+BT /F2 13 Tf 60 780 Td (Ringkasan Arsitektur Sistem My Repo v3) Tj ET
+0.78 0.83 0.89 rg
+BT /F1 9 Tf 60 764 Td (Engineering Brief  |  Next.js 15 App Router  |  Dual-Mode Storage & Static CDN) Tj ET
+0.45 0.72 0.98 rg
+BT /F2 9 Tf 450 780 Td (ARC-WEB-003 Rev 3.0) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 720 Td (1. Ikhtisar Platform) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 715 m 547 715 l S
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 48 699 Td (My Repo v3 adalah platform portofolio teknik terpadu yang menggabungkan tiga ruang kerja) Tj ET
+BT /F1 9.5 Tf 48 685 Td (utama: 3D Design Viewer \(GLB & STL\), Web & App Dev Showcase, dan Pustaka Dokumen \(PDF & CSV\).) Tj ET
+BT /F1 9.5 Tf 48 671 Td (Seluruh antarmuka dirancang dengan Design System v2 berbasis Manrope & JetBrains Mono.) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 641 Td (2. Arsitektur Storage Dual-Mode) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 636 m 547 636 l S
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 58 620 Td (- Mode Lokal \(Development / CMS\): SQLite native \(node:sqlite\) dengan WAL mode.) Tj ET
+BT /F1 9.5 Tf 58 606 Td (- Auto-Sync Mirror: Setiap operasi tulis di SQLite otomatis menyinkronkan data/projects.json.) Tj ET
+BT /F1 9.5 Tf 58 592 Td (- Mode Static Export \(Netlify CDN\): Membaca langsung dari JSON adapter tanpa server runtime.) Tj ET
+BT /F1 9.5 Tf 58 578 Td (- Zero-Leak Build Pipeline: Route /admin dan /api diisolasi otomatis saat build static.) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 548 Td (3. Peta Workspace & Teknologi) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 543 m 547 543 l S
+0.93 0.95 0.97 rg
+48 523 499 18 re f
+0.12 0.14 0.16 rg
+BT /F2 8.5 Tf 54 528 Td (Workspace) Tj ET
+BT /F2 8.5 Tf 165 528 Td (Route) Tj ET
+BT /F2 8.5 Tf 290 528 Td (Format Aset) Tj ET
+BT /F2 8.5 Tf 440 528 Td (Engine Utama) Tj ET
+0.22 0.25 0.29 rg
+BT /F1 8.5 Tf 54 509 Td (3D Design) Tj ET
+BT /F1 8.5 Tf 165 509 Td (/cad) Tj ET
+BT /F1 8.5 Tf 290 509 Td (GLB & Binary STL) Tj ET
+BT /F1 8.5 Tf 440 509 Td (Three.js WebGL) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 504 m 547 504 l S
+BT /F1 8.5 Tf 54 494 Td (Web & App Dev) Tj ET
+BT /F1 8.5 Tf 165 494 Td (/webdev) Tj ET
+BT /F1 8.5 Tf 290 494 Td (Artikel & Repo) Tj ET
+BT /F1 8.5 Tf 440 494 Td (Next.js SSG) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 489 m 547 489 l S
+BT /F1 8.5 Tf 54 479 Td (Dokumen) Tj ET
+BT /F1 8.5 Tf 165 479 Td (/admin-docs) Tj ET
+BT /F1 8.5 Tf 290 479 Td (PDF 1.4 & CSV) Tj ET
+BT /F1 8.5 Tf 440 479 Td (Native Viewer) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 474 m 547 474 l S
+BT /F1 8.5 Tf 54 464 Td (Local Admin) Tj ET
+BT /F1 8.5 Tf 165 464 Td (/admin \(dev\)) Tj ET
+BT /F1 8.5 Tf 290 464 Td (CRUD + Upload) Tj ET
+BT /F1 8.5 Tf 440 464 Td (SQLite + REST) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 459 m 547 459 l S
+0.85 0.87 0.90 RG 0.5 w 48 56 m 547 56 l S
+0.45 0.49 0.54 rg
+BT /F1 8 Tf 48 42 Td (My Repo Engineering Documentation  |  Controlled Copy) Tj ET
+BT /F1 8 Tf 485 42 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1787 >>
+stream
+0.08 0.11 0.16 rg
+48 754 499 46 re f
+1 1 1 rg
+BT /F2 13 Tf 60 780 Td (Ringkasan Arsitektur Sistem My Repo v3) Tj ET
+0.78 0.83 0.89 rg
+BT /F1 9 Tf 60 764 Td (Target Performa, Keamanan Deployment & Pipeline CI/CD) Tj ET
+0.45 0.72 0.98 rg
+BT /F2 9 Tf 450 780 Td (ARC-WEB-003 Rev 3.0) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 720 Td (4. Target Performa & Optimasi Aset) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 715 m 547 715 l S
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 58 699 Td (- Model 3D diprioritaskan memuat format GLB terkompresi dengan fallback STL biner.) Tj ET
+BT /F1 9.5 Tf 58 685 Td (- Total ukuran bundle 3 model GLB < 1.2 MB sehingga viewport tampil cepat di browser.) Tj ET
+BT /F1 9.5 Tf 58 671 Td (- Dokumen PDF disajikan statis dari /public/docs/ untuk rendering instan tanpa konversi server.) Tj ET
+BT /F1 9.5 Tf 58 657 Td (- File CSV diparsing client-side menjadi tabel interaktif dengan pencarian dan filter kolom.) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 627 Td (5. Alur Deployment & Validasi) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 622 m 547 622 l S
+0.95 0.97 0.99 rg
+48 572 499 44 re f
+0.18 0.50 0.97 rg
+48 572 3 44 re f
+0.12 0.14 0.16 rg
+BT /F2 9 Tf 60 600 Td (Build Command: npm run build:static \(menghasilkan direktori out/ murni statis\).) Tj ET
+BT /F2 9 Tf 60 586 Td (Verifikasi wajib: 0 kebocoran /admin atau /api di output statis, semua aset publik valid.) Tj ET
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 48 552 Td (Penyusun : Raka Pratama \(System Architect & Full-Stack Builder\)) Tj ET
+BT /F1 9.5 Tf 48 538 Td (Repositori : https://github.com/my-repo/portfolio  |  Revisi : v3.0 \(Maret 2026\)) Tj ET
+0.85 0.87 0.90 RG 0.5 w 48 56 m 547 56 l S
+0.45 0.49 0.54 rg
+BT /F1 8 Tf 48 42 Td (My Repo Engineering Documentation  |  Controlled Copy) Tj ET
+BT /F1 8 Tf 485 42 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000003424 00000 n 
+0000003560 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5398
+%%EOF

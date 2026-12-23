@@ -51,7 +51,6 @@ export async function getCategoryCounts(): Promise<CategoryCounts> {
       cad: 0,
       webdev: 0,
       'admin-docs': 0,
-      gallery: 0,
     }
   );
 }

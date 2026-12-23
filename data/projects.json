@@ -148,7 +148,8 @@
           "by": "RP"
         }
       ],
-      "glbUrl": "/models/wrc-steering-wheel.glb"
+      "glbUrl": "/models/wrc-steering-wheel.glb",
+      "stlUrl": "/models/wrc-steering-wheel.stl"
     }
   },
   {
@@ -295,7 +296,8 @@
           "by": "RP"
         }
       ],
-      "glbUrl": "/models/gitar.glb"
+      "glbUrl": "/models/gitar.glb",
+      "stlUrl": "/models/gitar.stl"
     }
   },
   {
@@ -408,7 +410,8 @@
           "by": "RP"
         }
       ],
-      "glbUrl": "/models/gear.glb"
+      "glbUrl": "/models/gear.glb",
+      "stlUrl": "/models/gear.stl"
     }
   },
   {
@@ -418,16 +421,16 @@
     "subtitle": "Multi-Workspace CMS & Zero-Leak Static Netlify Export",
     "category": "webdev",
     "summary": "Platform portofolio dual-mode berbasis Next.js 15 yang memisahkan UI lokal CMS (/admin + REST API) dari hasil static export ke Netlify CDN.",
-    "description": "Dibangun dengan adapter storage modular yang menggunakan SQLite lokal (node:sqlite) dengan auto-sync ke file JSON, serta opsi Supabase PostgreSQL. Skrip build-static.mjs secara otomatis membackup dan mengembalikan route /admin dan /api menggunakan blok finally serta signal handler agar tidak pernah ada kebocoran endpoint ke bundle publik.",
+    "description": "My Repo dibangun sebagai ruang kerja tunggal yang menggabungkan inspeksi model 3D WebGL, artikel studi kasus rekayasa perangkat lunak, serta pustaka dokumen PDF & CSV dalam satu arsitektur yang tenang dan terukur.\n\nPada lingkungan lokal, engine ini menjalankan SQLite bawaan Node.js (node:sqlite) dengan mode WAL dan sinkronisasi otomatis ke data/projects.json. Ketika siap dirilis ke publik, skrip build-static.mjs memindahkan sementara route /admin dan /api menggunakan blok finally sehingga bundle statis di Netlify CDN bersih tanpa kebocoran endpoint privat.",
     "featured": true,
     "status": "completed",
-    "date": "2026-03-01",
+    "date": "2026-03-12",
     "tags": [
-      "Next.js 15",
+      "Next.js",
       "TypeScript",
       "Tailwind CSS",
-      "Netlify",
-      "Supabase"
+      "SQLite",
+      "Netlify"
     ],
     "thumbnail": "/samples/web-portfolio-engine.svg",
     "images": [
@@ -436,23 +439,25 @@
     "credits": [
       {
         "name": "Raka Pratama",
-        "role": "System Architect & Full-Stack Dev"
+        "role": "System Architect & Full-Stack Dev",
+        "url": "https://github.com/my-repo"
       }
     ],
-    "order": 5,
+    "order": 4,
     "webMeta": {
       "stack": [
-        "Next.js 15",
-        "React 19",
+        "Next.js",
+        "React",
         "TypeScript",
         "Tailwind CSS",
-        "node:sqlite",
-        "Supabase JS"
+        "SQLite",
+        "Netlify",
+        "GitHub"
       ],
       "liveUrl": "https://my-repo.netlify.app",
       "repoUrl": "https://github.com/my-repo/portfolio",
-      "architecture": "App Router Hybrid SSG + Adapter Pattern Storage (SQLite / JSON / Supabase) + Guarded Static Export Pipeline",
-      "previewColor": "#10b981",
+      "architecture": "Menggunakan pola Adapter Storage berlapis di atas Next.js App Router: mode pengembangan lokal membaca dan menulis ke SQLite (node:sqlite) sambil memirror perubahan secara atomik ke JSON, sedangkan build statis Netlify mengunci pembacaan ke JSON adapter murni untuk performa edge CDN instan.",
+      "previewColor": "#2F81F7",
       "metrics": [
         {
           "label": "Lighthouse Score",
@@ -463,8 +468,8 @@
           "value": "28s"
         },
         {
-          "label": "Workspace Themes",
-          "value": "4 Modes"
+          "label": "Workspaces",
+          "value": "3 Modes"
         },
         {
           "label": "API Leaks in out/",
@@ -475,7 +480,7 @@
         "Atomic JSON file writes with Windows rename fallback",
         "Auto-backup & guaranteed restore for /admin and /api during static export",
         "Swappable STORAGE_DRIVER env variable (sqlite | json | supabase)",
-        "Custom themed routes: CAD, WebDev IDE, Office Fluent, 3D Gallery"
+        "Clean 3-workspace navigation: 3D Design, Web & App Dev, and PDF/CSV Docs"
       ],
       "endpoints": [
         {
@@ -491,7 +496,7 @@
         {
           "method": "PUT",
           "path": "/api/projects/:id",
-          "description": "Update metadata, BOM, slides, or credits"
+          "description": "Update metadata, BOM, documents, or credits"
         },
         {
           "method": "DELETE",
@@ -510,19 +515,19 @@
     "id": "web-002",
     "slug": "cad-vault-web-viewer",
     "title": "CAD Vault Web Viewer",
-    "subtitle": "Browser-Based Assembly Tree & Section Inspector",
+    "subtitle": "Browser-Based Assembly Tree & GLB/STL Inspector",
     "category": "webdev",
-    "summary": "Antarmuka web inspeksi model CAD interaktif dengan model tree, measurement tool, section clipping plane, dan telemetry performa 60 FPS.",
-    "description": "Konsep aplikasi engineering SaaS untuk meninjau file assembly STEP/STL langsung dari browser tanpa perlu instalasi workstation CAD berat. Menyediakan panel layer, toggle wireframe/shaded, serta anotasi dimensi real-time untuk kolaborasi tim manufaktur.",
+    "summary": "Antarmuka web inspeksi model CAD interaktif dengan model tree, orbit camera, wireframe toggle, dan telemetry performa 60 FPS.",
+    "description": "CAD Vault Web Viewer dirancang untuk memangkas waktu tinjauan desain antara engineer CAD dan tim manufaktur. Alih-alih membuka workstation CAD berat hanya untuk memeriksa dimensi atau susunan sub-assembly, seluruh model GLB dan binary STL dapat diinspeksi langsung dari browser.\n\nPipeline konversi berbasis Python mengoptimalkan mesh SolidCraft menjadi aset GLB terkompresi di bawah 600 KB tanpa mengorbankan ketajaman chamfer maupun profil gigi, lalu dirender menggunakan Three.js dengan pencahayaan studio yang konsisten.",
     "featured": true,
-    "status": "concept",
-    "date": "2026-02-11",
+    "status": "completed",
+    "date": "2026-02-18",
     "tags": [
-      "React",
       "Three.js",
-      "WebGL",
+      "React",
       "TypeScript",
-      "CAD SaaS"
+      "Python",
+      "WebGL"
     ],
     "thumbnail": "/samples/web-cad-vault.svg",
     "images": [
@@ -531,25 +536,27 @@
     "credits": [
       {
         "name": "Raka Pratama",
-        "role": "Frontend & WebGL Concept"
+        "role": "Frontend & WebGL Engineer",
+        "url": "https://github.com/my-repo"
       },
       {
         "name": "Siti Rahma",
         "role": "UI/UX Interaction Design"
       }
     ],
-    "order": 6,
+    "order": 5,
     "webMeta": {
       "stack": [
-        "React 19",
+        "React",
         "Three.js",
-        "WebGL 2.0",
         "TypeScript",
-        "Zustand",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "Python",
+        "GitHub"
       ],
+      "liveUrl": "https://my-repo.netlify.app/cad",
       "repoUrl": "https://github.com/my-repo/cad-vault-viewer",
-      "architecture": "Client-side WebGL Scene Graph + Virtualized Assembly Tree + Worker-based Mesh Parser",
+      "architecture": "Menggabungkan prapemrosesan geometri off-line menggunakan skrip Python (konversi SolidCraft ke GLB/STL ringan) dengan Three.js WebGL scene graph di sisi klien, dilengkapi kamera orbit terkendali, isolasi wireframe, serta panel spesifikasi BOM real-time.",
       "previewColor": "#38bdf8",
       "metrics": [
         {
@@ -561,18 +568,18 @@
           "value": "1.2M"
         },
         {
-          "label": "Bundle Overhead",
-          "value": "184 KB"
+          "label": "GLB Avg Size",
+          "value": "380 KB"
         },
         {
-          "label": "Supported Formats",
-          "value": "STEP/STL"
+          "label": "Formats",
+          "value": "GLB / STL"
         }
       ],
       "highlights": [
-        "Interactive section plane clipping with live cap shading",
-        "Point-to-point distance & angle measurement HUD",
-        "Hierarchical assembly isolation and visibility toggles"
+        "Dual GLB primary loader with automatic binary STL fallback",
+        "Studio-balanced lighting rig with wireframe and camera preset toggles",
+        "Synchronized BOM & feature tree inspector sidebar"
       ],
       "endpoints": [
         {
@@ -600,16 +607,16 @@
     "subtitle": "Production Costing & Lead-Time REST Platform",
     "category": "webdev",
     "summary": "Dashboard pelacakan Bill of Materials (BOM) bengkel CNC lengkap dengan estimasi biaya material, lead time vendor, dan REST API SQLite.",
-    "description": "Menghubungkan data BOM dari gambar kerja CAD langsung ke sistem estimasi biaya dan pengadaan material bengkel. Membantu engineer memantau deviasi anggaran bulanan, status stok komponen standar, dan performa API.",
+    "description": "Smart Workshop BOM Tracker menjembatani daftar komponen hasil ekspor CAD dengan alur pengadaan material di bengkel fabrikasi. Setiap baris part number yang diimpor dari CSV otomatis dipetakan ke harga satuan material terbaru dan status stok gudang.\n\nDengan backend Node.js dan SQLite yang ringan, tim produksi dapat memantau deviasi anggaran bulanan, membandingkan penawaran vendor CNC, serta mengekspor laporan RAB siap cetak dalam hitungan detik.",
     "featured": false,
     "status": "in-progress",
-    "date": "2026-01-19",
+    "date": "2026-01-24",
     "tags": [
+      "Node.js",
       "TypeScript",
       "SQLite",
-      "REST API",
-      "Dashboard",
-      "BOM"
+      "Next.js",
+      "REST API"
     ],
     "thumbnail": "/samples/web-bom-tracker.svg",
     "images": [
@@ -618,20 +625,23 @@
     "credits": [
       {
         "name": "Raka Pratama",
-        "role": "Backend & API Developer"
+        "role": "Backend & API Developer",
+        "url": "https://github.com/my-repo"
       }
     ],
-    "order": 7,
+    "order": 6,
     "webMeta": {
       "stack": [
+        "Next.js",
         "TypeScript",
         "Node.js",
-        "SQLite (node:sqlite)",
-        "Next.js",
-        "Recharts"
+        "SQLite",
+        "Tailwind CSS",
+        "GitHub"
       ],
+      "liveUrl": "https://my-repo.netlify.app/webdev/smart-workshop-bom-tracker",
       "repoUrl": "https://github.com/my-repo/workshop-bom-tracker",
-      "architecture": "Layered REST API + Embedded SQLite WAL + Material Cost Aggregation Queries",
+      "architecture": "Arsitektur REST API berlapis di atas Node.js dan SQLite WAL mode dengan modul parser CSV BOM otomatis, agregasi biaya per grade material, serta jejak audit perubahan harga vendor untuk kontrol RAB produksi.",
       "previewColor": "#f59e0b",
       "metrics": [
         {
@@ -652,7 +662,7 @@
         }
       ],
       "highlights": [
-        "Automated CSV/JSON BOM import from SolidWorks exports",
+        "Automated CSV BOM import from SolidCraft & CAD exports",
         "Monthly material spend analytics per alloy grade",
         "Vendor quotation comparison & price-history audit log"
       ],
@@ -665,7 +675,7 @@
         {
           "method": "POST",
           "path": "/api/bom/import",
-          "description": "Validate and ingest SolidWorks BOM rows"
+          "description": "Validate and ingest CAD BOM CSV rows"
         },
         {
           "method": "PUT",
@@ -676,27 +686,27 @@
       "codeSnippet": {
         "filename": "src/api/bom-summary.ts",
         "language": "typescript",
-        "code": "const [rows] = await pool.query(\n  `SELECT material, SUM(qty * unit_cost) AS total_idr\n   FROM bom_items WHERE status = 'active'\n   GROUP BY material ORDER BY total_idr DESC`\n);"
+        "code": "const rows = db.prepare(\n  `SELECT material, SUM(qty * unit_cost) AS total_idr\n   FROM bom_items WHERE status = 'Approved'\n   GROUP BY material ORDER BY total_idr DESC`\n).all();"
       }
     }
   },
   {
-    "id": "doc-001",
-    "slug": "sop-dokumentasi-revisi-cad",
-    "title": "SOP Dokumentasi Gambar Teknik & Revisi CAD",
-    "subtitle": "Standard Operating Procedure — ISO-9001:2015",
+    "id": "doc-pdf-001",
+    "slug": "sop-produksi-qa-teknik",
+    "title": "SOP Produksi, Dokumentasi CAD & QA Teknik",
+    "subtitle": "Standard Operating Procedure — ISO-9001:2015 (PDF 2 Halaman)",
     "category": "admin-docs",
-    "summary": "Dokumen Word standar operasional untuk penomoran gambar kerja, kontrol revisi (A → B → C), checklist GD&T, dan matriks persetujuan rilis produksi.",
-    "description": "Disusun mengikuti format Microsoft Word korporat agar seluruh engineer, drafter, dan operator CNC mengacu pada versi gambar teknik terbaru tanpa risiko kesalahan fabrikasi.",
+    "summary": "Dokumen PDF standar operasional untuk penamaan file CAD, kontrol revisi (Rev A → C), matriks persetujuan rilis, dan checklist inspeksi QA workshop.",
+    "description": "Prosedur operasional baku resmi dalam format PDF siap cetak yang mengatur kualitas model 3D SolidCraft, toleransi ISO 2768, parameter ekspor GLB/STL, serta kriteria inspeksi dimensi sebelum masuk proses fabrikasi CNC.",
     "featured": true,
     "status": "completed",
-    "date": "2026-02-04",
+    "date": "2026-03-12",
     "tags": [
-      "Word",
+      "PDF",
       "SOP",
       "ISO-9001",
-      "CAD Control",
-      "QA"
+      "QA Teknik",
+      "CAD Control"
     ],
     "thumbnail": "/samples/office-word-sop.svg",
     "images": [
@@ -705,96 +715,80 @@
     "credits": [
       {
         "name": "Raka Pratama",
-        "role": "Author & Engineering Lead"
+        "role": "Author & Mechanical QA Lead"
       }
     ],
-    "order": 8,
+    "downloadUrl": "/docs/sop-produksi-qa-teknik.pdf",
+    "order": 7,
     "officeMeta": {
-      "appType": "word",
+      "appType": "pdf",
       "docCode": "SOP-ENG-014",
       "version": "3.0",
       "author": "Raka Pratama",
       "department": "Mechanical Engineering & QA",
-      "wordSections": [
-        {
-          "id": "sec-1",
-          "heading": "1. Tujuan & Ruang Lingkup",
-          "content": "SOP ini menetapkan standar baku pembuatan, penamaan file, peninjauan toleransi, dan kontrol revisi untuk seluruh gambar teknik 2D/3D (AutoCAD DWG, SolidWorks SLDDRW/SLDPRT, serta export PDF/SVG) sebelum dirilis ke workshop maupun repositori portofolio.",
-          "bullets": [
-            "Berlaku untuk seluruh proyek mekanikal, struktural weldment, dan jig/fixture CNC.",
-            "Menjamin keterlacakan histori perubahan desain sesuai klausul ISO-9001:2015 §7.5.",
-            "Mencegah penggunaan file revisi kedaluwarsa saat proses manufaktur."
-          ]
-        },
-        {
-          "id": "sec-2",
-          "heading": "2. Aturan Penomoran & Kontrol Revisi",
-          "content": "Setiap file wajib menggunakan format kode `[KODE]-[MODUL]-[NO]-R[REV]` (contoh: `PGB-450-ASSY-001-RC`). Perubahan minor anotasi tidak mengubah geometri, sedangkan perubahan dimensi kritis atau material wajib menaikkan huruf revisi.",
-          "callout": "PENTING: Dilarang menimpa (overwrite) file gambar yang sudah berstatus APPROVED. Simpan arsip revisi sebelumnya di folder /archive/ dengan akhiran _OBSOLETE."
-        },
-        {
-          "id": "sec-3",
-          "heading": "3. Matriks Persetujuan & SLA",
-          "content": "Proses rilis gambar melalui tiga tahap verifikasi terukur agar akurasi dimensi, datum, dan daftar BOM terjaga sebelum rilis ke produksi.",
-          "table": {
-            "headers": [
-              "Tahap",
-              "Penanggung Jawab",
-              "Output Wajib",
-              "SLA"
-            ],
-            "rows": [
-              [
-                "Drafting",
-                "CAD Designer",
-                "Model 3D + Drawing DWG/SLDDRW + PDF",
-                "2 Hari Kerja"
-              ],
-              [
-                "Technical Check",
-                "Lead Mechanical",
-                "Checklist GD&T, Material & Toleransi H7/k6",
-                "1 Hari Kerja"
-              ],
-              [
-                "Final Release",
-                "Document Control",
-                "Stempel APPROVED + Sinkronisasi Register Excel",
-                "4 Jam Kerja"
-              ]
-            ]
-          }
-        },
-        {
-          "id": "sec-4",
-          "heading": "4. Checklist Pra-Rilis Workshop",
-          "content": "Sebelum dikirim ke vendor CNC atau fabrikasi las, pastikan seluruh poin wajib berikut tercentang pada lembar title block.",
-          "bullets": [
-            "Simbol proyeksi (Third Angle) dan skala sesuai ukuran kertas cetak.",
-            "Semua lubang ulir dan bore kritis memiliki toleransi eksplisit dan surface finish Ra.",
-            "Berat total (mass) dan material grade tercantum di title block & BOM."
-          ]
-        }
-      ]
+      "fileUrl": "/docs/sop-produksi-qa-teknik.pdf",
+      "fileSize": "6.9 KB",
+      "pageCount": 2
     }
   },
   {
-    "id": "doc-002",
-    "slug": "master-register-proyek-bom-2026",
-    "title": "Master Register Proyek, BOM & Cost Estimation 2026",
-    "subtitle": "Multi-Sheet Engineering Workbook with Live Formulas",
+    "id": "doc-pdf-002",
+    "slug": "ringkasan-arsitektur-my-repo",
+    "title": "Ringkasan Arsitektur Sistem My Repo v3",
+    "subtitle": "Engineering Brief — Dual-Mode Storage & Static CDN (PDF 2 Halaman)",
     "category": "admin-docs",
-    "summary": "Workbook Microsoft Excel interaktif berisi 3 sheet utama: Document Registry, Project Tracker, dan Cost Summary lengkap dengan string rumus perhitungan.",
-    "description": "Digunakan sebagai pusat kendali jadwal deliverable, status revisi dokumen, dan rekapitulasi anggaran proyek lintas disiplin (CAD, WebDev, Dokumentasi ISO).",
+    "summary": "Dokumen brief arsitektur teknis My Repo v3 mencakup peta 3 workspace, pola SQLite + JSON auto-sync, optimasi GLB/STL, dan pipeline zero-leak static export.",
+    "description": "Ringkasan teknis dalam format PDF yang mendokumentasikan struktur sistem My Repo v3, target performa aset 3D WebGL, serta alur build statis terverifikasi menuju Netlify CDN.",
     "featured": true,
     "status": "completed",
-    "date": "2026-02-20",
+    "date": "2026-03-12",
     "tags": [
-      "Excel",
+      "PDF",
+      "Architecture",
+      "Next.js",
+      "SQLite",
+      "Engineering Brief"
+    ],
+    "thumbnail": "/samples/office-word-sop.svg",
+    "images": [
+      "/samples/office-word-sop.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "System Architect"
+      }
+    ],
+    "downloadUrl": "/docs/ringkasan-arsitektur-my-repo.pdf",
+    "order": 8,
+    "officeMeta": {
+      "appType": "pdf",
+      "docCode": "ARC-WEB-003",
+      "version": "3.0",
+      "author": "Raka Pratama",
+      "department": "Web Architecture & DevOps",
+      "fileUrl": "/docs/ringkasan-arsitektur-my-repo.pdf",
+      "fileSize": "5.5 KB",
+      "pageCount": 2
+    }
+  },
+  {
+    "id": "doc-csv-003",
+    "slug": "rab-bom-fabrikasi-2026",
+    "title": "RAB & Bill of Materials Fabrikasi 2026",
+    "subtitle": "Master CSV Estimasi Biaya Komponen & Material (10 Baris)",
+    "category": "admin-docs",
+    "summary": "Tabel CSV terstruktur berisi 10 item komponen fabrikasi WRC Steering Wheel, Electric Guitar Body, dan Precision Spur Gear lengkap dengan material, kuantitas, harga satuan, dan status.",
+    "description": "Dataset UTF-8 CSV siap impor ke spreadsheet maupun ERP bengkel untuk memantau rincian biaya material (IDR), nomor part, dan status persetujuan pengadaan tahun 2026.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-11",
+    "tags": [
+      "CSV",
       "BOM",
+      "RAB",
       "Costing",
-      "Register",
-      "Formula"
+      "Fabrikasi"
     ],
     "thumbnail": "/samples/office-excel-master.svg",
     "images": [
@@ -803,559 +797,61 @@
     "credits": [
       {
         "name": "Raka Pratama",
-        "role": "Document Controller"
+        "role": "Manufacturing & Cost Engineer"
       }
     ],
+    "downloadUrl": "/docs/rab-bom-fabrikasi-2026.csv",
     "order": 9,
     "officeMeta": {
-      "appType": "excel",
-      "docCode": "XLS-REG-2026",
-      "version": "2.4",
+      "appType": "csv",
+      "docCode": "BOM-FAB-2026",
+      "version": "2.1",
       "author": "Raka Pratama",
-      "department": "Project Management Office",
-      "excelSheets": [
-        {
-          "name": "Document Registry",
-          "columns": [
-            "Doc Code",
-            "Title",
-            "Category",
-            "Rev",
-            "Status",
-            "Owner"
-          ],
-          "rows": [
-            [
-              "PGB-450-ASSY-001",
-              "Planetary Gearbox Assembly 4.5:1",
-              "CAD",
-              "C",
-              "APPROVED",
-              "Raka Pratama"
-            ],
-            [
-              "HMB-6P-350-R2",
-              "Hydraulic Manifold Block 6-Port",
-              "CAD",
-              "B",
-              "APPROVED",
-              "Raka Pratama"
-            ],
-            [
-              "SPB-62-ISO9001",
-              "CNC Spindle Bracket Ø62H7",
-              "CAD",
-              "A",
-              "APPROVED",
-              "Raka Pratama"
-            ],
-            [
-              "CVF-2400-WLD",
-              "Industrial Conveyor Frame 2400 mm",
-              "CAD",
-              "D",
-              "IN REVIEW",
-              "Bagus Santoso"
-            ],
-            [
-              "SOP-ENG-014",
-              "SOP Dokumentasi & Revisi CAD",
-              "Office",
-              "3.0",
-              "APPROVED",
-              "Raka Pratama"
-            ],
-            [
-              "VSD-CICD-004",
-              "Workflow CAD ke Netlify Deploy",
-              "Office",
-              "1.2",
-              "APPROVED",
-              "Raka Pratama"
-            ]
-          ],
-          "formulas": {
-            "E8": "=COUNTA(A2:A7)",
-            "F8": "=COUNTIF(E2:E7,\"APPROVED\")"
-          },
-          "summaryNote": "5 dari 6 dokumen teknik telah berstatus APPROVED dan siap dipublikasikan."
-        },
-        {
-          "name": "Project Tracker",
-          "columns": [
-            "ID",
-            "Project",
-            "Progress %",
-            "Lead Time (d)",
-            "Milestone",
-            "Health"
-          ],
-          "rows": [
-            [
-              "CAD-01",
-              "Planetary Gearbox 4.5:1",
-              100,
-              14,
-              "Released to CNC",
-              "On Track"
-            ],
-            [
-              "CAD-02",
-              "Hydraulic Manifold 350 Bar",
-              100,
-              10,
-              "Pressure Verified",
-              "On Track"
-            ],
-            [
-              "CAD-04",
-              "Conveyor Frame 2400 mm",
-              75,
-              18,
-              "Weldment Review",
-              "Monitor"
-            ],
-            [
-              "WEB-01",
-              "My Repo Portfolio Engine",
-              100,
-              12,
-              "Netlify Static CI",
-              "On Track"
-            ],
-            [
-              "WEB-02",
-              "CAD Vault Web Viewer",
-              45,
-              25,
-              "WebGL Prototype",
-              "Concept"
-            ],
-            [
-              "DOC-02",
-              "Master Register 2026",
-              100,
-              4,
-              "Synced to JSON",
-              "On Track"
-            ]
-          ],
-          "formulas": {
-            "C8": "=AVERAGE(C2:C7)",
-            "D8": "=SUM(D2:D7)"
-          },
-          "summaryNote": "Rata-rata progres seluruh proyek aktif mencapai 86.7% dengan SLA terjaga."
-        },
-        {
-          "name": "Cost Summary",
-          "columns": [
-            "Cost Center",
-            "Material (IDR)",
-            "Machining/Dev (IDR)",
-            "Qty",
-            "Subtotal (IDR)",
-            "PPN 11% (IDR)"
-          ],
-          "rows": [
-            [
-              "Planetary Gearbox 4.5:1",
-              8200000,
-              10300000,
-              1,
-              18500000,
-              2035000
-            ],
-            [
-              "Hydraulic Manifold 6-Port",
-              6400000,
-              7800000,
-              1,
-              14200000,
-              1562000
-            ],
-            [
-              "CNC Spindle Bracket",
-              2600000,
-              5800000,
-              1,
-              8400000,
-              924000
-            ],
-            [
-              "Conveyor Frame 2400 mm",
-              19500000,
-              12500000,
-              1,
-              32000000,
-              3520000
-            ],
-            [
-              "My Repo Web Platform",
-              0,
-              12000000,
-              1,
-              12000000,
-              1320000
-            ]
-          ],
-          "formulas": {
-            "E7": "=SUM(E2:E6)",
-            "F7": "=E7*0.11",
-            "G7": "=E7+F7"
-          },
-          "summaryNote": "Grand Total (Inc. PPN 11%): Rp 94.461.000 — estimasi Q1 2026."
-        }
-      ]
+      "department": "Production & Procurement",
+      "fileUrl": "/docs/rab-bom-fabrikasi-2026.csv",
+      "fileSize": "1.0 KB",
+      "rowCount": 10
     }
   },
   {
-    "id": "proj-b73d1dba",
-    "slug": "wrc-steering-wheel-2",
-    "title": "WRC Steering Wheel",
-    "subtitle": "WRC Steering Wheel yang di design oleh ai",
-    "category": "gallery",
-    "summary": "WRC Steering Wheel",
-    "description": "",
-    "featured": true,
-    "status": "completed",
-    "date": "2026-12-22",
-    "tags": [
-      "SolidCraft"
-    ],
-    "thumbnail": "/uploads/gallery/1797961881069-render.png",
-    "images": [],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Lead Creator"
-      }
-    ],
-    "order": 10,
-    "galleryMeta": {
-      "renderEngine": "Blender Cycles",
-      "resolution": "3840 × 2160 (4K)",
-      "polycount": "240k tris",
-      "lighting": "3-Point Studio HDRI",
-      "creditRole": "3D Modeling, Shading & Lighting",
-      "camera": "85mm f/4.0",
-      "softwareUsed": [
-        "SolidWorks",
-        "Blender 4.2"
-      ],
-      "aspectRatio": "16:9"
-    }
-  },
-  {
-    "id": "doc-003",
-    "slug": "design-review-gearbox-cicd",
-    "title": "Design Review Gearbox & Pipeline Deploy",
-    "subtitle": "Executive Technical Briefing Deck — 6 Slides",
+    "id": "doc-csv-004",
+    "slug": "daftar-model-cad-stl-glb",
+    "title": "Daftar Katalog Model CAD (STL & GLB)",
+    "subtitle": "Inventaris Aset 3D SolidCraft — Dimensi, Bodies & Ukuran File (CSV)",
     "category": "admin-docs",
-    "summary": "Deck presentasi PowerPoint interaktif 6 slide yang merangkum hasil review desain planetary gearbox, analisis BOM, serta arsitektur static CI/CD Netlify.",
-    "description": "Menyajikan ringkasan eksekutif, metrik efisiensi mekanikal, perbandingan iterasi revisi B vs C, serta otomasi publikasi portofolio dari workstation lokal ke edge CDN.",
+    "summary": "Katalog CSV resmi berisi spesifikasi teknis seluruh model 3D di My Repo: WRC Steering Wheel, Electric Guitar Body, dan Precision Spur Gear beserta jumlah solid bodies, triangles, serta ukuran GLB & STL.",
+    "description": "Register aset 3D dalam format CSV UTF-8 sebagai acuan sinkronisasi antara repositori model public/models/ dan dokumentasi portofolio 3D Design.",
     "featured": false,
     "status": "completed",
-    "date": "2026-02-22",
+    "date": "2026-03-10",
     "tags": [
-      "PowerPoint",
-      "Design Review",
-      "Gearbox",
-      "CI/CD",
-      "KPI"
+      "CSV",
+      "CAD Catalog",
+      "GLB",
+      "STL",
+      "SolidCraft"
     ],
-    "thumbnail": "/samples/office-ppt-review.svg",
+    "thumbnail": "/samples/office-excel-master.svg",
     "images": [
-      "/samples/office-ppt-review.svg"
+      "/samples/office-excel-master.svg"
     ],
     "credits": [
       {
         "name": "Raka Pratama",
-        "role": "Presenter & Author"
+        "role": "3D CAD Asset Manager"
       }
     ],
+    "downloadUrl": "/docs/daftar-model-cad-stl-glb.csv",
     "order": 10,
     "officeMeta": {
-      "appType": "powerpoint",
-      "docCode": "PPT-REV-2026-Q1",
-      "version": "1.5",
-      "author": "Raka Pratama",
-      "department": "Engineering Presentation",
-      "pptSlides": [
-        {
-          "id": "slide-1",
-          "title": "Planetary Gearbox 4.5:1 & CI/CD Pipeline",
-          "subtitle": "Technical Design Review • Q1 2026 • My Repo Engineering",
-          "layout": "title",
-          "accent": "#C43E1C",
-          "bullets": [
-            "Presenter: Raka Pratama",
-            "Scope: Validasi Assembly CAD & Publikasi Portofolio Otomatis"
-          ],
-          "notes": "Selamat datang di sesi Design Review Q1 2026. Hari ini kita bahas dua pencapaian utama: rilis final Planetary Gearbox Rev C dan pipeline publikasi static Netlify."
-        },
-        {
-          "id": "slide-2",
-          "title": "Target Performa & Kendala Utama",
-          "subtitle": "Perbandingan kebutuhan industri terhadap baseline Rev B",
-          "layout": "bullets",
-          "accent": "#C43E1C",
-          "bullets": [
-            "Torsi output kontinyu minimal 450 Nm pada 140 RPM.",
-            "Diameter luar housing wajib muat di ruang ≤ 225 mm.",
-            "Perlu dokumentasi revisi ISO yang mudah diaudit tanpa server berbayar.",
-            "Publikasi portofolio wajib bebas kebocoran route /admin dan /api."
-          ],
-          "notes": "Tekankan pada batasan ruang pemasangan Ø225 mm yang membuat konfigurasi planetari 3-planet menjadi opsi paling padat."
-        },
-        {
-          "id": "slide-3",
-          "title": "Metrik Hasil Validasi Rev C",
-          "subtitle": "Peningkatan signifikan setelah penambahan fillet R3 & optimasi H7/k6",
-          "layout": "metrics",
-          "accent": "#107C41",
-          "metrics": [
-            {
-              "label": "Mechanical Efficiency",
-              "value": "96.4%",
-              "delta": "+1.8% vs Rev B"
-            },
-            {
-              "label": "Max Output Torque",
-              "value": "480 Nm",
-              "delta": "SF 2.4x"
-            },
-            {
-              "label": "Assembly Mass",
-              "value": "9.1 kg",
-              "delta": "-0.6 kg AL housing"
-            },
-            {
-              "label": "Static Build Time",
-              "value": "28 sec",
-              "delta": "0 API leaks"
-            }
-          ],
-          "notes": "Efisiensi meningkat menjadi 96.4% setelah pemilihan bearing 6008-2RS dan optimasi kelonggaran flank gigi."
-        },
-        {
-          "id": "slide-4",
-          "title": "Arsitektur Dual-Mode: Lokal CMS ↔ Netlify",
-          "subtitle": "Satu basis kode, dua lingkungan operasi aman",
-          "layout": "split",
-          "accent": "#185ABD",
-          "bullets": [
-            "Mode Lokal: npm run dev mengaktifkan /admin, /api, dan upload media.",
-            "Adapter Storage: mendukung SQLite (default + auto-sync JSON), JSON, maupun Supabase.",
-            "Mode CI/CD: build-static.mjs membackup /admin & /api sementara.",
-            "Hasil out/: HTML/CSS/SVG statis murni siap dilayani Netlify Edge CDN."
-          ],
-          "notes": "Jelaskan mengapa backup-restore berbasis finally{} menjamin file lokal tidak pernah hilang meski build dibatalkan Ctrl+C."
-        },
-        {
-          "id": "slide-5",
-          "title": "Kesiapan Manufaktur & Estimasi Jadwal",
-          "subtitle": "Milestone Q2 2026 pasca-persetujuan dokumen",
-          "layout": "bullets",
-          "accent": "#d97706",
-          "bullets": [
-            "Minggu 1–2: Pengadaan billet AL 6061-T6 dan baja SCM440.",
-            "Minggu 3–4: CNC turning housing & hobbing profil gigi M2.",
-            "Minggu 5: Perlakuan panas (hardening), perakitan, dan uji beban 480 Nm.",
-            "Minggu 6: Dokumentasi foto hasil & update status ke Completed di /admin."
-          ],
-          "notes": "Konfirmasi kesiapan vendor CNC lokal di Bandung untuk toleransi bore H7."
-        },
-        {
-          "id": "slide-6",
-          "title": "Kesimpulan & Langkah Selanjutnya",
-          "subtitle": "Seluruh deliverable CAD dan infrastruktur web siap produksi",
-          "layout": "summary",
-          "accent": "#10b981",
-          "bullets": [
-            "PGB-450-ASSY-001 Rev C disetujui untuk produksi batch prototipe.",
-            "SOP-ENG-014 & Master Register Excel telah tersinkronisasi.",
-            "Pipeline git push → Netlify deploy berjalan otomatis dalam 28 detik."
-          ],
-          "notes": "Tutup presentasi dengan sesi tanya jawab mengenai jadwal machining dan kemungkinan migrasi database ke Supabase."
-        }
-      ]
-    }
-  },
-  {
-    "id": "doc-004",
-    "slug": "workflow-cad-ke-netlify-deploy",
-    "title": "Flowchart Workflow CAD ke Netlify Deploy",
-    "subtitle": "Interactive End-to-End Engineering & CI/CD Diagram",
-    "category": "admin-docs",
-    "summary": "Diagram alir Microsoft Visio interaktif yang memetakan perjalanan proyek dari brief awal, pemodelan CAD, QA GD&T, input CMS lokal, hingga rilis static CDN.",
-    "description": "Menampilkan 3 swimlane tanggung jawab (Engineering, CMS & Data Sync, CI/CD) lengkap dengan decision gate QA, durasi SLA per tahap, dan informasi pemilik proses.",
-    "featured": true,
-    "status": "completed",
-    "date": "2026-02-26",
-    "tags": [
-      "Visio",
-      "Flowchart",
-      "Workflow",
-      "CI/CD",
-      "Process"
-    ],
-    "thumbnail": "/samples/office-visio-workflow.svg",
-    "images": [
-      "/samples/office-visio-workflow.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Process Architect"
-      }
-    ],
-    "order": 11,
-    "officeMeta": {
-      "appType": "visio",
-      "docCode": "VSD-CICD-004",
+      "appType": "csv",
+      "docCode": "CAT-CAD-003",
       "version": "1.2",
       "author": "Raka Pratama",
-      "department": "Engineering Operations",
-      "visioNodes": [
-        {
-          "id": "n1",
-          "label": "Start: Design Brief",
-          "type": "start",
-          "x": 40,
-          "y": 140,
-          "owner": "Client / PM",
-          "duration": "0.5 d",
-          "description": "Penerimaan spesifikasi torsi, dimensi, material, dan target SLA.",
-          "color": "#3955A3"
-        },
-        {
-          "id": "n2",
-          "label": "3D CAD & Drawing",
-          "type": "process",
-          "x": 240,
-          "y": 140,
-          "owner": "CAD Engineer",
-          "duration": "3–5 d",
-          "description": "Pemodelan assembly di SolidWorks / AutoCAD beserta gambar kerja & BOM.",
-          "color": "#2563eb"
-        },
-        {
-          "id": "n3",
-          "label": "GD&T QA Pass?",
-          "type": "decision",
-          "x": 460,
-          "y": 140,
-          "owner": "Lead Engineer",
-          "duration": "1 d",
-          "description": "Verifikasi toleransi ISO 2768, interferensi part, dan kelengkapan title block.",
-          "color": "#d97706"
-        },
-        {
-          "id": "n4",
-          "label": "Export SVG & PDF",
-          "type": "document",
-          "x": 680,
-          "y": 140,
-          "owner": "Doc Control",
-          "duration": "0.5 d",
-          "description": "Ekspor blueprint tajam ke public/samples/ dan arsip PDF cetak.",
-          "color": "#0284c7"
-        },
-        {
-          "id": "n5",
-          "label": "Local /admin CMS",
-          "type": "process",
-          "x": 680,
-          "y": 300,
-          "owner": "Raka Pratama",
-          "duration": "15 m",
-          "description": "Input metadata proyek, BOM, credits, dan unggah thumbnail lewat /admin.",
-          "color": "#107C41"
-        },
-        {
-          "id": "n6",
-          "label": "data/*.json / DB",
-          "type": "database",
-          "x": 460,
-          "y": 300,
-          "owner": "Storage Layer",
-          "duration": "Real-time",
-          "description": "Penyimpanan lokal ke SQLite + auto-sync atomik ke data/projects.json (atau opsional Supabase).",
-          "color": "#059669"
-        },
-        {
-          "id": "n7",
-          "label": "git push & Guard",
-          "type": "process",
-          "x": 240,
-          "y": 300,
-          "owner": "build-static.mjs",
-          "duration": "28 s",
-          "description": "Netlify menjalankan build:static, menyembunyikan /admin & /api lalu memulihkannya.",
-          "color": "#b45309"
-        },
-        {
-          "id": "n8",
-          "label": "Live Netlify CDN",
-          "type": "output",
-          "x": 40,
-          "y": 300,
-          "owner": "Edge Network",
-          "duration": "Live",
-          "description": "Website portofolio statis aktif dengan performa tinggi dan 0 endpoint bocor.",
-          "color": "#10b981"
-        }
-      ],
-      "visioEdges": [
-        {
-          "id": "e1",
-          "from": "n1",
-          "to": "n2",
-          "label": "Spec OK"
-        },
-        {
-          "id": "e2",
-          "from": "n2",
-          "to": "n3",
-          "label": "Submit"
-        },
-        {
-          "id": "e3",
-          "from": "n3",
-          "to": "n2",
-          "label": "Revise"
-        },
-        {
-          "id": "e4",
-          "from": "n3",
-          "to": "n4",
-          "label": "Yes"
-        },
-        {
-          "id": "e5",
-          "from": "n4",
-          "to": "n5",
-          "label": "Assets"
-        },
-        {
-          "id": "e6",
-          "from": "n5",
-          "to": "n6",
-          "label": "Save"
-        },
-        {
-          "id": "e7",
-          "from": "n6",
-          "to": "n7",
-          "label": "Push"
-        },
-        {
-          "id": "e8",
-          "from": "n7",
-          "to": "n8",
-          "label": "Publish"
-        }
-      ]
+      "department": "3D CAD Engineering",
+      "fileUrl": "/docs/daftar-model-cad-stl-glb.csv",
+      "fileSize": "0.4 KB",
+      "rowCount": 3
     }
   }
 ]

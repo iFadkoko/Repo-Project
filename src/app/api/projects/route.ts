@@ -9,7 +9,7 @@ import type {
 
 export const dynamic = 'force-dynamic';
 
-const VALID_CATEGORIES: WorkspaceCategory[] = ['cad', 'webdev', 'admin-docs', 'gallery'];
+const VALID_CATEGORIES: WorkspaceCategory[] = ['cad', 'webdev', 'admin-docs'];
 const VALID_STATUSES: ProjectStatus[] = ['completed', 'in-progress', 'archived', 'concept'];
 
 function isWorkspaceCategory(value: unknown): value is WorkspaceCategory {

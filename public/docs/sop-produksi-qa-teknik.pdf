@@ -1,0 +1,167 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3164 >>
+stream
+0.08 0.11 0.16 rg
+48 754 499 46 re f
+1 1 1 rg
+BT /F2 13 Tf 60 780 Td (SOP Produksi, Dokumentasi CAD & QA Teknik) Tj ET
+0.78 0.83 0.89 rg
+BT /F1 9 Tf 60 764 Td (Standard Operating Procedure  |  ISO-9001:2015  |  Mechanical Engineering & QA) Tj ET
+0.45 0.72 0.98 rg
+BT /F2 9 Tf 450 780 Td (SOP-ENG-014 Rev 3.0) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 720 Td (1. Tujuan & Ruang Lingkup) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 715 m 547 715 l S
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 48 699 Td (Dokumen ini menetapkan prosedur baku untuk pembuatan model 3D CAD, penomoran gambar kerja,) Tj ET
+BT /F1 9.5 Tf 48 685 Td (kontrol revisi, verifikasi toleransi ISO 2768, serta inspeksi kualitas \(QA\) sebelum rilis ke) Tj ET
+BT /F1 9.5 Tf 48 671 Td (lini fabrikasi CNC maupun publikasi ke repositori portofolio teknik My Repo.) Tj ET
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 58 651 Td (- Berlaku untuk seluruh assembly SolidCraft 3D, file GLB/STL, dan gambar manufaktur 2D.) Tj ET
+BT /F1 9.5 Tf 58 637 Td (- Menjamin keterlacakan revisi \(Rev A -> Rev B -> Rev C\) sesuai klausul ISO-9001:2015 7.5.) Tj ET
+BT /F1 9.5 Tf 58 623 Td (- Menghilangkan risiko penggunaan file kedaluwarsa saat pemesinan CNC atau 3D printing.) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 593 Td (2. Standar Penamaan File & Kontrol Revisi) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 588 m 547 588 l S
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 48 572 Td (Format baku kode dokumen dan file model: [KODE]-[MODUL]-[NOMOR]-R[REV].[ext]) Tj ET
+BT /F1 9.5 Tf 48 558 Td (Contoh: SC-WRC-320-001-RA.glb, SC-SPG-104-003-RA.stl, SOP-ENG-014-R3.pdf.) Tj ET
+0.95 0.97 0.99 rg
+48 504 499 44 re f
+0.18 0.50 0.97 rg
+48 504 3 44 re f
+0.12 0.14 0.16 rg
+BT /F2 9 Tf 60 532 Td (ATURAN WAJIB: File yang sudah berstatus APPROVED dilarang ditimpa \(overwrite\).) Tj ET
+BT /F2 9 Tf 60 518 Td (Simpan versi sebelumnya di direktori /archive/ dengan akhiran _OBSOLETE.) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 474 Td (3. Matriks Persetujuan & SLA Rilis) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 469 m 547 469 l S
+0.93 0.95 0.97 rg
+48 449 499 18 re f
+0.12 0.14 0.16 rg
+BT /F2 8.5 Tf 54 454 Td (Tahap) Tj ET
+BT /F2 8.5 Tf 155 454 Td (Penanggung Jawab) Tj ET
+BT /F2 8.5 Tf 290 454 Td (Output Wajib) Tj ET
+BT /F2 8.5 Tf 470 454 Td (SLA) Tj ET
+0.22 0.25 0.29 rg
+BT /F1 8.5 Tf 54 435 Td (1. Modeling) Tj ET
+BT /F1 8.5 Tf 155 435 Td (3D CAD Engineer) Tj ET
+BT /F1 8.5 Tf 290 435 Td (Model SolidCraft + Export GLB/STL) Tj ET
+BT /F1 8.5 Tf 470 435 Td (2 Hari) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 430 m 547 430 l S
+BT /F1 8.5 Tf 54 420 Td (2. QA Check) Tj ET
+BT /F1 8.5 Tf 155 420 Td (Lead Mechanical QA) Tj ET
+BT /F1 8.5 Tf 290 420 Td (Checklist GD&T, Toleransi & BOM) Tj ET
+BT /F1 8.5 Tf 470 420 Td (1 Hari) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 415 m 547 415 l S
+BT /F1 8.5 Tf 54 405 Td (3. Release) Tj ET
+BT /F1 8.5 Tf 155 405 Td (Document Control) Tj ET
+BT /F1 8.5 Tf 290 405 Td (Stempel APPROVED + Update CSV) Tj ET
+BT /F1 8.5 Tf 470 405 Td (4 Jam) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 400 m 547 400 l S
+0.85 0.87 0.90 RG 0.5 w 48 56 m 547 56 l S
+0.45 0.49 0.54 rg
+BT /F1 8 Tf 48 42 Td (My Repo Engineering Documentation  |  Controlled Copy) Tj ET
+BT /F1 8 Tf 485 42 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2990 >>
+stream
+0.08 0.11 0.16 rg
+48 754 499 46 re f
+1 1 1 rg
+BT /F2 13 Tf 60 780 Td (SOP Produksi, Dokumentasi CAD & QA Teknik) Tj ET
+0.78 0.83 0.89 rg
+BT /F1 9 Tf 60 764 Td (Checklist Inspeksi Kualitas & Kriteria Penerimaan Fabrikasi) Tj ET
+0.45 0.72 0.98 rg
+BT /F2 9 Tf 450 780 Td (SOP-ENG-014 Rev 3.0) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 720 Td (4. Checklist Pra-Rilis Workshop & WebGL) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 715 m 547 715 l S
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 58 699 Td (- Geometri solid bersifat watertight \(manifold\) tanpa self-intersecting faces.) Tj ET
+BT /F1 9.5 Tf 58 685 Td (- Toleransi umum mengikuti ISO 2768-m atau ISO 2768-fH untuk lubang poros kritis.) Tj ET
+BT /F1 9.5 Tf 58 671 Td (- Ekspor STL menggunakan chord tolerance <= 0.35 mm untuk keseimbangan ukuran & presisi.) Tj ET
+BT /F1 9.5 Tf 58 657 Td (- Ekspor GLB diverifikasi normal vector, orientasi sumbu Y-up, dan skala milimeter.) Tj ET
+BT /F1 9.5 Tf 58 643 Td (- Seluruh komponen masuk ke tabel RAB/BOM CSV dengan kode material yang konsisten.) Tj ET
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 613 Td (5. Parameter Inspeksi Dimensi Kritis) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 608 m 547 608 l S
+0.93 0.95 0.97 rg
+48 588 499 18 re f
+0.12 0.14 0.16 rg
+BT /F2 8.5 Tf 54 593 Td (Parameter) Tj ET
+BT /F2 8.5 Tf 185 593 Td (Standar Acuan) Tj ET
+BT /F2 8.5 Tf 315 593 Td (Alat Ukur) Tj ET
+BT /F2 8.5 Tf 445 593 Td (Toleransi) Tj ET
+0.22 0.25 0.29 rg
+BT /F1 8.5 Tf 54 574 Td (Diameter Luar \(OD\)) Tj ET
+BT /F1 8.5 Tf 185 574 Td (ISO 2768-m) Tj ET
+BT /F1 8.5 Tf 315 574 Td (Micrometer / Caliper) Tj ET
+BT /F1 8.5 Tf 445 574 Td (+/- 0.10 mm) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 569 m 547 569 l S
+BT /F1 8.5 Tf 54 559 Td (Lubang Poros \(Bore\)) Tj ET
+BT /F1 8.5 Tf 185 559 Td (ISO 286 H7) Tj ET
+BT /F1 8.5 Tf 315 559 Td (Bore Gauge / CMM) Tj ET
+BT /F1 8.5 Tf 445 559 Td (+0.025 / 0 mm) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 554 m 547 554 l S
+BT /F1 8.5 Tf 54 544 Td (Kekasaran Permukaan) Tj ET
+BT /F1 8.5 Tf 185 544 Td (ISO 1302) Tj ET
+BT /F1 8.5 Tf 315 544 Td (Surface Roughness) Tj ET
+BT /F1 8.5 Tf 445 544 Td (Ra 1.6 - 3.2) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 539 m 547 539 l S
+BT /F1 8.5 Tf 54 529 Td (Kerataan Plat \(Flatness\)) Tj ET
+BT /F1 8.5 Tf 185 529 Td (ASME Y14.5) Tj ET
+BT /F1 8.5 Tf 315 529 Td (Dial Indicator) Tj ET
+BT /F1 8.5 Tf 445 529 Td (0.05 mm) Tj ET
+0.90 0.92 0.94 RG 0.4 w 48 524 m 547 524 l S
+0.12 0.14 0.16 rg
+BT /F2 11.5 Tf 48 496 Td (6. Pengesahan Dokumen) Tj ET
+0.85 0.87 0.90 RG 0.6 w 48 491 m 547 491 l S
+0.22 0.25 0.29 rg
+BT /F1 9.5 Tf 48 475 Td (Disusun oleh : Raka Pratama \(Mechanical Engineering & QA Lead\)) Tj ET
+BT /F1 9.5 Tf 48 461 Td (Tanggal Efektif : 12 Maret 2026  |  Status : APPROVED FOR PRODUCTION) Tj ET
+BT /F1 9.5 Tf 48 447 Td (Distribusi : Tim Desain 3D, Operator CNC, Document Control, Arsip My Repo) Tj ET
+0.85 0.87 0.90 RG 0.5 w 48 56 m 547 56 l S
+0.45 0.49 0.54 rg
+BT /F1 8 Tf 48 42 Td (My Repo Engineering Documentation  |  Controlled Copy) Tj ET
+BT /F1 8 Tf 485 42 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000462 00000 n 
+0000003677 00000 n 
+0000003813 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+6854
+%%EOF

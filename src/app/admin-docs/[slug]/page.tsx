@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, getProjectsByCategory } from '@/lib/data';
 import { OfficeWorkspace } from '@/components/office/OfficeWorkspace';
+import { getDocumentType } from '@/components/office/officeConfig';
 
 export const dynamicParams = false;
 
@@ -20,9 +21,9 @@ export async function generateMetadata({
   if (!project || project.category !== 'admin-docs') {
     return { title: 'Dokumen Tidak Ditemukan | My Repo' };
   }
-  const appLabel = project.officeMeta?.appType?.toUpperCase() ?? 'OFFICE';
+  const docLabel = getDocumentType(project).toUpperCase();
   return {
-    title: `${project.title} (${appLabel}) | My Repo`,
+    title: `${project.title} (${docLabel}) | My Repo`,
     description: project.summary,
   };
 }

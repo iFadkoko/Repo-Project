@@ -4,10 +4,11 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
 
-const ALLOWED_CATEGORIES = ['cad', 'webdev', 'admin-docs', 'gallery', 'general'] as const;
+const ALLOWED_CATEGORIES = ['cad', 'webdev', 'admin-docs', 'general'] as const;
 type UploadCategory = (typeof ALLOWED_CATEGORIES)[number];
 
 const MODEL_EXTENSIONS = new Set(['.stl', '.glb', '.gltf']);
+const DOC_EXTENSIONS = new Set(['.pdf', '.csv']);
 
 const ALLOWED_EXTENSIONS = new Set([
   '.png',
@@ -17,6 +18,7 @@ const ALLOWED_EXTENSIONS = new Set([
   '.svg',
   '.gif',
   '.pdf',
+  '.csv',
   '.stl',
   '.glb',
   '.gltf',
@@ -33,13 +35,15 @@ const ALLOWED_EXTENSIONS = new Set([
   '.vsdx',
 ]);
 
-const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB for standard media & docs
-const MAX_STL_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB for 3D .stl models
+const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB for standard media
+const MAX_DOC_FILE_SIZE_BYTES = 20 * 1024 * 1024; // 20 MB for PDF & CSV docs
+const MAX_STL_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB for 3D .stl/.glb models
 
 const PUBLIC_ROOT = path.resolve(process.cwd(), 'public');
 const UPLOADS_ROOT = path.resolve(PUBLIC_ROOT, 'uploads');
 const SAMPLES_ROOT = path.resolve(PUBLIC_ROOT, 'samples');
 const MODELS_ROOT = path.resolve(PUBLIC_ROOT, 'models');
+const DOCS_ROOT = path.resolve(PUBLIC_ROOT, 'docs');
 
 function sanitizeCategory(raw: FormDataEntryValue | null): UploadCategory {
   if (typeof raw !== 'string') return 'general';
@@ -63,18 +67,20 @@ function sanitizeFilename(originalName: string): { base: string; ext: string } {
   return { base: safeBase, ext };
 }
 
+type AssetSource = 'uploads' | 'samples' | 'models' | 'docs';
+
 interface MediaAsset {
   url: string;
   name: string;
   folder: string;
   size: number;
   modifiedAt: string;
-  source: 'uploads' | 'samples' | 'models';
+  source: AssetSource;
 }
 
 async function scanDirectory(
   rootDir: string,
-  source: 'uploads' | 'samples' | 'models',
+  source: AssetSource,
   relativePrefix = ''
 ): Promise<MediaAsset[]> {
   const results: MediaAsset[] = [];
@@ -118,13 +124,14 @@ async function scanDirectory(
 
 export async function GET() {
   try {
-    const [models, uploads, samples] = await Promise.all([
+    const [models, docs, uploads, samples] = await Promise.all([
       scanDirectory(MODELS_ROOT, 'models'),
+      scanDirectory(DOCS_ROOT, 'docs'),
       scanDirectory(UPLOADS_ROOT, 'uploads'),
       scanDirectory(SAMPLES_ROOT, 'samples'),
     ]);
 
-    const assets = [...models, ...uploads, ...samples].sort((a, b) =>
+    const assets = [...models, ...docs, ...uploads, ...samples].sort((a, b) =>
       b.modifiedAt.localeCompare(a.modifiedAt)
     );
 
@@ -133,6 +140,7 @@ export async function GET() {
       counts: {
         total: assets.length,
         models: models.length,
+        docs: docs.length,
         uploads: uploads.length,
         samples: samples.length,
       },
@@ -171,9 +179,19 @@ export async function POST(request: NextRequest) {
     }
 
     const isModel = MODEL_EXTENSIONS.has(ext);
-    const maxBytes = isModel ? MAX_STL_FILE_SIZE_BYTES : MAX_FILE_SIZE_BYTES;
+    const isDoc =
+      !isModel &&
+      DOC_EXTENSIONS.has(ext) &&
+      (ext === '.csv' || category === 'admin-docs');
+
+    const maxBytes = isModel
+      ? MAX_STL_FILE_SIZE_BYTES
+      : isDoc
+      ? MAX_DOC_FILE_SIZE_BYTES
+      : MAX_FILE_SIZE_BYTES;
+
     if (file.size > maxBytes) {
-      const limitLabel = isModel ? '50 MB' : '10 MB';
+      const limitLabel = isModel ? '50 MB' : isDoc ? '20 MB' : '10 MB';
       return NextResponse.json(
         { error: `Ukuran file melebihi batas maksimal ${limitLabel}.` },
         { status: 400 }
@@ -183,8 +201,12 @@ export async function POST(request: NextRequest) {
     const timestamp = Date.now();
     const filename = `${timestamp}-${base}${ext}`;
 
-    const targetRoot = isModel ? MODELS_ROOT : UPLOADS_ROOT;
-    const targetDir = isModel ? MODELS_ROOT : path.resolve(UPLOADS_ROOT, category);
+    const targetRoot = isModel ? MODELS_ROOT : isDoc ? DOCS_ROOT : UPLOADS_ROOT;
+    const targetDir = isModel
+      ? MODELS_ROOT
+      : isDoc
+      ? DOCS_ROOT
+      : path.resolve(UPLOADS_ROOT, category);
     const targetPath = path.resolve(targetDir, filename);
 
     // Path traversal guard
@@ -199,14 +221,20 @@ export async function POST(request: NextRequest) {
     const bytes = Buffer.from(await file.arrayBuffer());
     await fs.writeFile(targetPath, bytes);
 
-    const url = isModel ? `/models/${filename}` : `/uploads/${category}/${filename}`;
+    const url = isModel
+      ? `/models/${filename}`
+      : isDoc
+      ? `/docs/${filename}`
+      : `/uploads/${category}/${filename}`;
+
     return NextResponse.json(
       {
         url,
         filename,
         size: file.size,
-        category: isModel ? 'models' : category,
+        category: isModel ? 'models' : isDoc ? 'docs' : category,
         isModel,
+        isDoc,
       },
       { status: 201 }
     );

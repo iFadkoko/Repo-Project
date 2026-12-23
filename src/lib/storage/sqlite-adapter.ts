@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS projects (
   slug TEXT NOT NULL UNIQUE,
   title TEXT NOT NULL,
   subtitle TEXT NOT NULL DEFAULT '',
-  category TEXT NOT NULL CHECK (category IN ('cad', 'webdev', 'admin-docs', 'gallery')),
+  category TEXT NOT NULL CHECK (category IN ('cad', 'webdev', 'admin-docs')),
   summary TEXT NOT NULL DEFAULT '',
   description TEXT NOT NULL DEFAULT '',
   featured INTEGER NOT NULL DEFAULT 0,

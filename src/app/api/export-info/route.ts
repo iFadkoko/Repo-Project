@@ -94,7 +94,6 @@ export async function GET() {
         cad: 0,
         webdev: 0,
         'admin-docs': 0,
-        gallery: 0,
         featured: 0,
       }
     );

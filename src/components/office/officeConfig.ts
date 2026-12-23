@@ -1,10 +1,12 @@
-import type { OfficeAppType, ProjectItem } from '@/types/portfolio';
+import type { ProjectItem } from '@/types/portfolio';
 
-export interface OfficeAppTheme {
-  id: OfficeAppType;
+export type DocumentType = 'pdf' | 'csv';
+
+export interface DocumentTheme {
+  id: DocumentType;
   label: string;
   filterLabel: string;
-  shortLabel: string;
+  badgeLabel: string;
   fullName: string;
   color: string;
   colorDark: string;
@@ -12,116 +14,118 @@ export interface OfficeAppTheme {
   colorBorder: string;
   colorText: string;
   extension: string;
+  downloadLabel: string;
 }
 
-export const OFFICE_THEMES: Record<OfficeAppType, OfficeAppTheme> = {
-  word: {
-    id: 'word',
-    label: 'Word',
-    filterLabel: 'Word',
-    shortLabel: 'W',
-    fullName: 'Microsoft Word',
-    color: '#185ABD',
-    colorDark: '#124694',
-    colorLight: '#EBF2FC',
-    colorBorder: '#B7D0F5',
-    colorText: '#124694',
-    extension: '.docx',
+export interface ExtendedOfficeMeta {
+  appType?: string;
+  docCode?: string;
+  version?: string;
+  author?: string;
+  department?: string;
+  fileUrl?: string;
+  fileSize?: string;
+  pageCount?: number;
+  rowCount?: number;
+}
+
+export const DOC_THEMES: Record<DocumentType, DocumentTheme> = {
+  pdf: {
+    id: 'pdf',
+    label: 'PDF',
+    filterLabel: 'PDF',
+    badgeLabel: 'PDF',
+    fullName: 'Dokumen PDF',
+    color: '#DC2626',
+    colorDark: '#B91C1C',
+    colorLight: '#FEF2F2',
+    colorBorder: '#FECACA',
+    colorText: '#B91C1C',
+    extension: '.pdf',
+    downloadLabel: 'Unduh .PDF',
   },
-  excel: {
-    id: 'excel',
-    label: 'Excel',
-    filterLabel: 'Excel',
-    shortLabel: 'X',
-    fullName: 'Microsoft Excel',
+  csv: {
+    id: 'csv',
+    label: 'CSV',
+    filterLabel: 'CSV',
+    badgeLabel: 'CSV',
+    fullName: 'Tabel Data CSV',
     color: '#107C41',
     colorDark: '#0B5D30',
     colorLight: '#E8F5EE',
     colorBorder: '#A6D9BC',
     colorText: '#0B5D30',
-    extension: '.xlsx',
-  },
-  powerpoint: {
-    id: 'powerpoint',
-    label: 'PowerPoint',
-    filterLabel: 'PPT',
-    shortLabel: 'P',
-    fullName: 'Microsoft PowerPoint',
-    color: '#C43E1C',
-    colorDark: '#9A2E12',
-    colorLight: '#FDEEE9',
-    colorBorder: '#F2B8A6',
-    colorText: '#9A2E12',
-    extension: '.pptx',
-  },
-  visio: {
-    id: 'visio',
-    label: 'Visio',
-    filterLabel: 'Visio',
-    shortLabel: 'V',
-    fullName: 'Microsoft Visio',
-    color: '#3955A3',
-    colorDark: '#2A407D',
-    colorLight: '#ECEFF9',
-    colorBorder: '#B6C3E8',
-    colorText: '#2A407D',
-    extension: '.vsdx',
+    extension: '.csv',
+    downloadLabel: 'Unduh .CSV',
   },
 };
 
-export const OFFICE_APP_ORDER: OfficeAppType[] = [
-  'word',
-  'excel',
-  'powerpoint',
-  'visio',
-];
+export const OFFICE_THEMES = DOC_THEMES;
+
+export const DOC_TYPE_ORDER: DocumentType[] = ['pdf', 'csv'];
+
+export function getOfficeMeta(project: ProjectItem): ExtendedOfficeMeta {
+  return (project.officeMeta as ExtendedOfficeMeta | undefined) ?? {};
+}
+
+export function getDocumentFileUrl(project: ProjectItem): string | undefined {
+  const meta = getOfficeMeta(project);
+  return meta.fileUrl || project.downloadUrl || undefined;
+}
+
+export function getDocumentType(project: ProjectItem): DocumentType {
+  const meta = getOfficeMeta(project);
+  const rawType = meta.appType?.toLowerCase();
+  if (rawType === 'csv') return 'csv';
+  if (rawType === 'pdf') return 'pdf';
+
+  const fileUrl = getDocumentFileUrl(project)?.toLowerCase() ?? '';
+  if (fileUrl.endsWith('.csv') || fileUrl.includes('.csv?')) {
+    return 'csv';
+  }
+  return 'pdf';
+}
 
 export function getDocumentMonoSubtitle(project: ProjectItem): string {
-  const meta = project.officeMeta;
-  const app = meta?.appType ?? 'word';
-  if (app === 'word') {
-    const sections = meta?.wordSections ?? [];
-    const count = sections.length;
-    return count > 0 ? `Word · ${count} Bagian` : 'Word · Dokumen';
+  const meta = getOfficeMeta(project);
+  const docType = getDocumentType(project);
+
+  if (docType === 'csv') {
+    if (typeof meta.rowCount === 'number' && meta.rowCount > 0) {
+      return `CSV · ${meta.rowCount} Baris`;
+    }
+    if (meta.fileSize) {
+      return `CSV · ${meta.fileSize}`;
+    }
+    if (meta.docCode) {
+      return `CSV · ${meta.docCode}`;
+    }
+    return 'CSV · Tabel Data';
   }
-  if (app === 'excel') {
-    const sheets = meta?.excelSheets ?? [];
-    const count = sheets.length;
-    return count > 0 ? `Excel · ${count} Sheet` : 'Excel · Workbook';
+
+  if (typeof meta.pageCount === 'number' && meta.pageCount > 0) {
+    return `PDF · ${meta.pageCount} Hal`;
   }
-  if (app === 'powerpoint') {
-    const slides = meta?.pptSlides ?? [];
-    const count = slides.length;
-    return count > 0 ? `PPT · ${count} Slide` : 'PPT · Presentasi';
+  if (meta.fileSize) {
+    return `PDF · ${meta.fileSize}`;
   }
-  const nodes = meta?.visioNodes ?? [];
-  const count = nodes.length;
-  return count > 0 ? `Visio · ${count} Node` : 'Visio · Diagram';
+  if (meta.docCode) {
+    return `PDF · ${meta.docCode}`;
+  }
+  return 'PDF · Dokumen';
 }
 
-export function getColumnLetter(index: number): string {
-  let result = '';
-  let n = index;
-  while (n >= 0) {
-    result = String.fromCharCode((n % 26) + 65) + result;
-    n = Math.floor(n / 26) - 1;
+export function getDownloadFilename(
+  project: ProjectItem,
+  docType: DocumentType,
+  fileUrl?: string
+): string {
+  if (fileUrl) {
+    const cleanPath = fileUrl.split('?')[0]?.split('#')[0] ?? '';
+    const segment = cleanPath.split('/').pop();
+    if (segment && segment.includes('.')) {
+      return segment;
+    }
   }
-  return result;
-}
-
-export function getColumnIndex(letters: string): number {
-  let index = 0;
-  for (let i = 0; i < letters.length; i += 1) {
-    index = index * 26 + (letters.charCodeAt(i) - 64);
-  }
-  return index - 1;
-}
-
-export function parseCellCoord(coord: string): { col: number; row: number } | null {
-  const match = /^([A-Z]+)(\d+)$/.exec(coord.toUpperCase());
-  if (!match) return null;
-  return {
-    col: getColumnIndex(match[1]),
-    row: parseInt(match[2], 10) - 1, // 0-indexed sheet row (row 1 = header, row 2 = rows[0])
-  };
+  return `${project.slug}${DOC_THEMES[docType].extension}`;
 }

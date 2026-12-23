@@ -18,10 +18,9 @@ export function Footer({ profile, settings, variant = 'dark' }: FooterProps) {
 
   const navLinks = [
     { href: '/', label: 'Overview' },
-    { href: '/cad', label: '3D CAD' },
+    { href: '/cad', label: '3D Design' },
+    { href: '/webdev', label: 'Web & App Dev' },
     { href: '/admin-docs', label: 'Dokumen' },
-    { href: '/webdev', label: 'Web Dev' },
-    { href: '/gallery', label: 'Galeri' },
   ];
 
   return (

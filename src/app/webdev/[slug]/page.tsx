@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { WebDevIde } from '@/components/webdev/WebDevIde';
+import { WebDevDetail } from '@/components/webdev/WebDevDetail';
 import {
   getProfile,
   getProjectBySlug,
@@ -25,12 +25,12 @@ export async function generateMetadata({
 
   if (!project || project.category !== 'webdev') {
     return {
-      title: 'WebDev Project Not Found',
+      title: 'Web & App Dev Project Not Found',
     };
   }
 
   return {
-    title: `${project.title} — Web Dev`,
+    title: `${project.title} — Web & App Dev`,
     description: project.summary,
   };
 }
@@ -41,8 +41,7 @@ export default async function WebDevProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [projects, project, profile, settings] = await Promise.all([
-    getProjectsByCategory('webdev'),
+  const [project, profile, settings] = await Promise.all([
     getProjectBySlug(slug),
     getProfile(),
     getSettings(),
@@ -53,9 +52,8 @@ export default async function WebDevProjectPage({
   }
 
   return (
-    <WebDevIde
-      projects={projects}
-      activeProject={project}
+    <WebDevDetail
+      project={project}
       profile={profile}
       settings={settings}
     />

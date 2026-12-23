@@ -74,7 +74,7 @@ const DEFAULT_PROFILE: PortfolioProfile = {
 
 const DEFAULT_SETTINGS: SiteSettings = {
   siteName: 'My Repo',
-  siteSubtitle: 'Engineering CAD • Web Dev • Office Docs • 3D Gallery',
+  siteSubtitle: '3D Design • Web & App Dev • Dokumen PDF & CSV',
   defaultCadTheme: 'autocad',
   storageDriver: 'json',
   repoUrl: 'https://github.com/my-repo/portfolio',

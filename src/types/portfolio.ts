@@ -1,6 +1,6 @@
-export type WorkspaceCategory = 'cad' | 'webdev' | 'admin-docs' | 'gallery';
+export type WorkspaceCategory = 'cad' | 'webdev' | 'admin-docs';
 
-export type OfficeAppType = 'word' | 'excel' | 'powerpoint' | 'visio';
+export type OfficeAppType = 'pdf' | 'csv';
 
 export type CadThemeMode = 'autocad' | 'solidworks';
 
@@ -158,6 +158,10 @@ export interface OfficeMeta {
   version: string;
   author: string;
   department: string;
+  fileUrl?: string;
+  fileSize?: string;
+  pageCount?: number;
+  rowCount?: number;
   wordSections?: WordSection[];
   excelSheets?: ExcelSheet[];
   pptSlides?: PptSlide[];
@@ -237,6 +241,5 @@ export interface CategoryCounts {
   cad: number;
   webdev: number;
   'admin-docs': number;
-  gallery: number;
 }
 

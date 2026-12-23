@@ -6,7 +6,7 @@ import {
   Box,
   Code2,
   Database,
-  FileSpreadsheet,
+  FileText,
   FolderKanban,
   Image as ImageIcon,
   LayoutDashboard,
@@ -16,7 +16,6 @@ import {
   Search,
   Settings2,
   ShieldAlert,
-  Sparkles,
   Star,
   Trash2,
   UploadCloud,
@@ -25,7 +24,6 @@ import type {
   PortfolioProfile,
   ProjectItem,
   SiteSettings,
-  WorkspaceCategory,
 } from '@/types/portfolio';
 import { DeployDbPanel } from './DeployDbPanel';
 import { MediaLibrary } from './MediaLibrary';
@@ -35,10 +33,13 @@ import {
   CATEGORY_BADGE_CLASSES,
   CATEGORY_SHORT_LABELS,
   formatBytes,
+  isDocUrl,
   isImageUrl,
-  isStlUrl,
+  isModelUrl,
   STATUS_BADGE_CLASSES,
+  type AdminCategory,
   type AdminTab,
+  type DocOfficeMeta,
   type ExportInfo,
   type ExtendedCadMeta,
   type MediaAsset,
@@ -75,6 +76,11 @@ const DEFAULT_SETTINGS: SiteSettings = {
   drawingStandard: 'ISO',
 };
 
+function toAdminCategory(cat: string): AdminCategory {
+  if (cat === 'cad' || cat === 'webdev' || cat === 'admin-docs') return cat;
+  return 'cad';
+}
+
 export function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
   const [loading, setLoading] = useState(true);
@@ -85,13 +91,13 @@ export function AdminDashboard() {
   const [exportInfo, setExportInfo] = useState<ExportInfo | null>(null);
 
   // Filters
-  const [filterCategory, setFilterCategory] = useState<'all' | WorkspaceCategory>('all');
+  const [filterCategory, setFilterCategory] = useState<'all' | AdminCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
-  const [defaultModalCategory, setDefaultModalCategory] = useState<WorkspaceCategory>('cad');
+  const [defaultModalCategory, setDefaultModalCategory] = useState<AdminCategory>('cad');
 
   // Delete confirmation
   const [deleteTarget, setDeleteTarget] = useState<ProjectItem | null>(null);
@@ -165,23 +171,33 @@ export function AdminDashboard() {
   const counts = useMemo(() => {
     return projects.reduce(
       (acc, p) => {
-        acc.all += 1;
-        acc[p.category] += 1;
-        if (p.featured) acc.featured += 1;
+        if (p.category === 'cad' || p.category === 'webdev' || p.category === 'admin-docs') {
+          acc.all += 1;
+          acc[p.category] += 1;
+          if (p.featured) acc.featured += 1;
+        }
         return acc;
       },
-      { all: 0, cad: 0, webdev: 0, 'admin-docs': 0, gallery: 0, featured: 0 }
+      { all: 0, cad: 0, webdev: 0, 'admin-docs': 0, featured: 0 }
     );
   }, [projects]);
 
-  const stlAssetsCount = useMemo(
-    () => assets.filter((a) => isStlUrl(a.url)).length,
+  const modelAssetsCount = useMemo(
+    () => assets.filter((a) => a.source === 'models' || isModelUrl(a.url)).length,
+    [assets]
+  );
+
+  const docAssetsCount = useMemo(
+    () => assets.filter((a) => a.source === 'docs' || isDocUrl(a.url)).length,
     [assets]
   );
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return projects.filter((p) => {
+      if (p.category !== 'cad' && p.category !== 'webdev' && p.category !== 'admin-docs') {
+        return false;
+      }
       if (filterCategory !== 'all' && p.category !== filterCategory) return false;
       if (!q) return true;
       return (
@@ -193,7 +209,7 @@ export function AdminDashboard() {
     });
   }, [projects, filterCategory, searchQuery]);
 
-  const openNewModal = (category: WorkspaceCategory) => {
+  const openNewModal = (category: AdminCategory) => {
     setEditingProject(null);
     setDefaultModalCategory(category);
     setModalOpen(true);
@@ -201,7 +217,7 @@ export function AdminDashboard() {
 
   const openEditModal = (project: ProjectItem) => {
     setEditingProject(project);
-    setDefaultModalCategory(project.category);
+    setDefaultModalCategory(toAdminCategory(project.category));
     setModalOpen(true);
   };
 
@@ -221,7 +237,9 @@ export function AdminDashboard() {
       setProjects((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
       void refreshExportInfo();
       notify(
-        nextValue ? `"${updated.title}" dijadikan Featured.` : `"${updated.title}" dihapus dari Featured.`,
+        nextValue
+          ? `"${updated.title}" dijadikan Featured.`
+          : `"${updated.title}" dihapus dari Featured.`,
         'success'
       );
     } catch {
@@ -253,8 +271,8 @@ export function AdminDashboard() {
 
   const tabs: { id: AdminTab; label: string; count?: number; icon: typeof LayoutDashboard }[] = [
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
-    { id: 'projects', label: 'Projects', count: projects.length, icon: FolderKanban },
-    { id: 'media', label: 'Media & 3D', count: assets.length, icon: ImageIcon },
+    { id: 'projects', label: 'Projects', count: counts.all, icon: FolderKanban },
+    { id: 'media', label: 'Media, 3D & Docs', count: assets.length, icon: ImageIcon },
     { id: 'profile', label: 'Profile & Settings', icon: Settings2 },
     { id: 'deploy', label: 'Database & Deploy', icon: Database },
   ];
@@ -276,7 +294,10 @@ export function AdminDashboard() {
           </div>
           <div className="flex items-center gap-2">
             <span className="rounded-[4px] border border-[#30363D] bg-[#0D1117] px-2 py-0.5 font-mono text-[10px] font-medium uppercase text-[#8B949E]">
-              Driver: <span className="text-[#79C0FF]">{exportInfo?.storageDriver ?? settings.storageDriver}</span>
+              Driver:{' '}
+              <span className="text-[#79C0FF]">
+                {exportInfo?.storageDriver ?? settings.storageDriver}
+              </span>
             </span>
             <button
               type="button"
@@ -303,7 +324,7 @@ export function AdminDashboard() {
                 My Repo CMS Studio
               </h1>
               <p className="mt-0.5 text-xs text-[#8B949E]">
-                Kelola model 3D (.stl), proyek web, dokumen Office, galeri render, dan konfigurasi deploy.
+                Kelola model 3D (.glb/.stl), proyek Web &amp; App Dev, dokumen PDF/CSV, dan konfigurasi deploy.
               </p>
             </div>
             <button
@@ -359,46 +380,50 @@ export function AdminDashboard() {
             {/* TAB 1: DASHBOARD */}
             {activeTab === 'dashboard' && (
               <div className="space-y-5">
-                {/* Workspace KPI cards */}
-                <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-5">
+                {/* Workspace KPI cards — 3 categories + Featured */}
+                <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
                   <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
                     <div className="flex items-center justify-between text-[#8B949E]">
-                      <span className="font-mono text-[11px] uppercase">3D CAD</span>
+                      <span className="font-mono text-[11px] uppercase">3D Design</span>
                       <Box className="h-3.5 w-3.5 text-[#79C0FF]" />
                     </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">{counts.cad}</p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">{stlAssetsCount} file .stl lokal</p>
+                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+                      {counts.cad}
+                    </p>
+                    <p className="mt-1 text-[11px] text-[#6E7681]">
+                      {modelAssetsCount} model .glb/.stl lokal
+                    </p>
                   </div>
                   <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
                     <div className="flex items-center justify-between text-[#8B949E]">
-                      <span className="font-mono text-[11px] uppercase">WebDev</span>
+                      <span className="font-mono text-[11px] uppercase">Web &amp; App Dev</span>
                       <Code2 className="h-3.5 w-3.5 text-[#3FB950]" />
                     </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">{counts.webdev}</p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">Web Apps & Studio</p>
+                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+                      {counts.webdev}
+                    </p>
+                    <p className="mt-1 text-[11px] text-[#6E7681]">Gallery &amp; Engineering Blog</p>
                   </div>
                   <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
                     <div className="flex items-center justify-between text-[#8B949E]">
                       <span className="font-mono text-[11px] uppercase">Dokumen</span>
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-[#D2A8FF]" />
+                      <FileText className="h-3.5 w-3.5 text-[#D2A8FF]" />
                     </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">{counts['admin-docs']}</p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">Word, Excel, PPT, Visio</p>
+                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+                      {counts['admin-docs']}
+                    </p>
+                    <p className="mt-1 text-[11px] text-[#6E7681]">
+                      {docAssetsCount} file PDF &amp; CSV lokal
+                    </p>
                   </div>
                   <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
-                    <div className="flex items-center justify-between text-[#8B949E]">
-                      <span className="font-mono text-[11px] uppercase">Gallery</span>
-                      <Sparkles className="h-3.5 w-3.5 text-[#E3B341]" />
-                    </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">{counts.gallery}</p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">3D Renders & Visuals</p>
-                  </div>
-                  <div className="col-span-2 rounded-[8px] border border-[#21262D] bg-[#14171D] p-4 lg:col-span-1">
                     <div className="flex items-center justify-between text-[#8B949E]">
                       <span className="font-mono text-[11px] uppercase">Featured</span>
                       <Star className="h-3.5 w-3.5 text-[#E3B341]" />
                     </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">{counts.featured}</p>
+                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+                      {counts.featured}
+                    </p>
                     <p className="mt-1 text-[11px] text-[#6E7681]">Dari {counts.all} total proyek</p>
                   </div>
                 </div>
@@ -408,7 +433,7 @@ export function AdminDashboard() {
                   <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#8B949E]">
                     Quick Actions
                   </h2>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <button
                       type="button"
                       onClick={() => openNewModal('cad')}
@@ -418,8 +443,8 @@ export function AdminDashboard() {
                         <Plus className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">New 3D CAD</p>
-                        <p className="text-[11px] text-[#8B949E]">STL Model, Blueprint, BOM</p>
+                        <p className="text-xs font-semibold text-[#F0F2F5]">New 3D Design</p>
+                        <p className="text-[11px] text-[#8B949E]">GLB/STL Model, Blueprint, BOM</p>
                       </div>
                     </button>
                     <button
@@ -431,8 +456,10 @@ export function AdminDashboard() {
                         <Plus className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">New WebDev</p>
-                        <p className="text-[11px] text-[#8B949E]">Stack, API, Code Snippet</p>
+                        <p className="text-xs font-semibold text-[#F0F2F5]">New Web &amp; App Dev</p>
+                        <p className="text-[11px] text-[#8B949E]">
+                          Screenshots/GIF, Architecture, Stack
+                        </p>
                       </div>
                     </button>
                     <button
@@ -444,21 +471,8 @@ export function AdminDashboard() {
                         <Plus className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">New Office Doc</p>
-                        <p className="text-[11px] text-[#8B949E]">Word, Excel, PPT, Visio</p>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openNewModal('gallery')}
-                      className="flex items-center gap-3 rounded-[6px] border border-[#21262D] bg-[#161B22] p-3.5 text-left transition hover:border-[#30363D] hover:bg-[#1C2128]"
-                    >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[#D29922]/35 bg-[#D29922]/15 text-[#E3B341]">
-                        <Plus className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">New Render</p>
-                        <p className="text-[11px] text-[#8B949E]">Engine, Lighting, Credits</p>
+                        <p className="text-xs font-semibold text-[#F0F2F5]">New Dokumen PDF/CSV</p>
+                        <p className="text-[11px] text-[#8B949E]">Upload file .PDF atau .CSV</p>
                       </div>
                     </button>
                   </div>
@@ -474,7 +488,7 @@ export function AdminDashboard() {
                         onClick={() => setActiveTab('deploy')}
                         className="text-xs text-[#2F81F7] hover:underline"
                       >
-                        Deploy & DB →
+                        Deploy &amp; DB →
                       </button>
                     </div>
                     <div className="space-y-2">
@@ -484,7 +498,9 @@ export function AdminDashboard() {
                           className="flex items-center justify-between rounded-[6px] border border-[#21262D] bg-[#0D1117] px-3 py-2 text-xs"
                         >
                           <span className="font-mono text-[#F0F2F5]">data/{f.name}</span>
-                          <span className="font-mono text-[#8B949E]">{formatBytes(f.sizeBytes)}</span>
+                          <span className="font-mono text-[#8B949E]">
+                            {formatBytes(f.sizeBytes)}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -492,7 +508,9 @@ export function AdminDashboard() {
 
                   <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-5">
                     <div className="mb-3 flex items-center justify-between">
-                      <h2 className="text-sm font-semibold text-[#F0F2F5]">Aset Media & Build Target</h2>
+                      <h2 className="text-sm font-semibold text-[#F0F2F5]">
+                        Aset Media &amp; Build Target
+                      </h2>
                       <button
                         type="button"
                         onClick={() => setActiveTab('media')}
@@ -501,13 +519,20 @@ export function AdminDashboard() {
                         Media Library →
                       </button>
                     </div>
-                    <div className="grid grid-cols-3 gap-2.5 text-xs">
+                    <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
                       <div className="rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
                         <p className="text-[11px] text-[#8B949E]">3D Models</p>
                         <p className="mt-1 font-mono text-base font-semibold text-[#79C0FF]">
-                          {stlAssetsCount}
+                          {modelAssetsCount}
                         </p>
                         <p className="font-mono text-[10px] text-[#6E7681]">public/models</p>
+                      </div>
+                      <div className="rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
+                        <p className="text-[11px] text-[#8B949E]">Docs</p>
+                        <p className="mt-1 font-mono text-base font-semibold text-[#D2A8FF]">
+                          {docAssetsCount}
+                        </p>
+                        <p className="font-mono text-[10px] text-[#6E7681]">public/docs</p>
                       </div>
                       <div className="rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
                         <p className="text-[11px] text-[#8B949E]">Uploads</p>
@@ -547,7 +572,7 @@ export function AdminDashboard() {
                 {/* Filter Toolbar */}
                 <div className="flex flex-col gap-3 rounded-[8px] border border-[#21262D] bg-[#14171D] p-3.5 md:flex-row md:items-center md:justify-between">
                   <div className="flex flex-wrap gap-1.5">
-                    {(['all', 'cad', 'webdev', 'admin-docs', 'gallery'] as const).map((cat) => (
+                    {(['all', 'cad', 'webdev', 'admin-docs'] as const).map((cat) => (
                       <button
                         key={cat}
                         type="button"
@@ -611,7 +636,16 @@ export function AdminDashboard() {
                         ) : (
                           filteredProjects.map((project) => {
                             const cadExtended = project.cadMeta as ExtendedCadMeta | undefined;
+                            const hasGlb = Boolean(cadExtended?.glbUrl);
                             const hasStl = Boolean(cadExtended?.stlUrl);
+                            const docMeta = project.officeMeta as Partial<DocOfficeMeta> | undefined;
+                            const docType =
+                              project.category === 'admin-docs'
+                                ? docMeta?.appType === 'csv'
+                                  ? 'CSV'
+                                  : 'PDF'
+                                : null;
+
                             return (
                               <tr
                                 key={project.id}
@@ -626,8 +660,16 @@ export function AdminDashboard() {
                                           alt={project.title}
                                           className="h-full w-full object-contain p-0.5"
                                         />
-                                      ) : hasStl ? (
+                                      ) : hasGlb || hasStl ? (
                                         <Box className="h-4 w-4 text-[#79C0FF]" />
+                                      ) : docType ? (
+                                        <FileText
+                                          className={`h-4 w-4 ${
+                                            docType === 'CSV'
+                                              ? 'text-[#3FB950]'
+                                              : 'text-[#60A5FA]'
+                                          }`}
+                                        />
                                       ) : (
                                         <ImageIcon className="h-4 w-4 text-[#6E7681]" />
                                       )}
@@ -640,10 +682,25 @@ export function AdminDashboard() {
                                         <p className="truncate font-mono text-[11px] text-[#6E7681]">
                                           /{project.category}/{project.slug}
                                         </p>
+                                        {hasGlb && (
+                                          <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#2F81F7]/30 bg-[#2F81F7]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#79C0FF]">
+                                            GLB
+                                          </span>
+                                        )}
                                         {hasStl && (
                                           <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#2F81F7]/30 bg-[#2F81F7]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#79C0FF]">
-                                            <Box className="h-2.5 w-2.5" />
                                             STL
+                                          </span>
+                                        )}
+                                        {docType && (
+                                          <span
+                                            className={`inline-flex items-center rounded-[4px] border px-1.5 py-0.5 font-mono text-[9px] font-medium ${
+                                              docType === 'CSV'
+                                                ? 'border-[#107C41]/40 bg-[#107C41]/15 text-[#3FB950]'
+                                                : 'border-[#DC2626]/40 bg-[#DC2626]/15 text-[#F87171]'
+                                            }`}
+                                          >
+                                            {docType}
                                           </span>
                                         )}
                                       </div>
@@ -652,9 +709,12 @@ export function AdminDashboard() {
                                 </td>
                                 <td className="px-4 py-3">
                                   <span
-                                    className={`inline-flex rounded-[4px] border px-2 py-0.5 font-mono text-[10px] font-medium ${CATEGORY_BADGE_CLASSES[project.category]}`}
+                                    className={`inline-flex rounded-[4px] border px-2 py-0.5 font-mono text-[10px] font-medium ${
+                                      CATEGORY_BADGE_CLASSES[project.category] ??
+                                      'border-[#30363D] bg-[#21262D] text-[#8B949E]'
+                                    }`}
                                   >
-                                    {CATEGORY_SHORT_LABELS[project.category]}
+                                    {CATEGORY_SHORT_LABELS[project.category] ?? project.category}
                                   </span>
                                 </td>
                                 <td className="px-4 py-3">
@@ -789,7 +849,8 @@ export function AdminDashboard() {
             </div>
             <p className="text-xs leading-relaxed text-[#8B949E]">
               Anda yakin ingin menghapus{' '}
-              <span className="font-semibold text-[#F0F2F5]">{deleteTarget.title}</span>? Data akan dihapus dari penyimpanan aktif secara permanen.
+              <span className="font-semibold text-[#F0F2F5]">{deleteTarget.title}</span>? Data akan
+              dihapus dari penyimpanan aktif secara permanen.
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button

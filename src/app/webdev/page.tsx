@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Code2 } from 'lucide-react';
 import { WorkspaceNav } from '@/components/shared/WorkspaceNav';
-import { WebDevIde } from '@/components/webdev/WebDevIde';
+import { Footer } from '@/components/shared/Footer';
+import { WebDevGallery } from '@/components/webdev/WebDevGallery';
 import { getProfile, getProjectsByCategory, getSettings } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Web Dev — My Repo',
+  title: 'Web & App Dev — My Repo',
   description:
-    'Web development showcase featuring live previews, system architecture, REST API specifications, and code inspection.',
+    'Koleksi proyek pengembangan web, arsitektur aplikasi full-stack, dan showcase engineering.',
 };
 
 export default async function WebDevPage() {
@@ -25,7 +26,9 @@ export default async function WebDevPage() {
         <main className="flex flex-1 items-center justify-center p-6">
           <div className="max-w-md rounded-[8px] border border-[#21262D] bg-[#14171D] p-8 text-center">
             <Code2 className="mx-auto mb-3 h-7 w-7 text-[#8B949E]" />
-            <h1 className="text-[16px] font-semibold text-[#F0F2F5]">Belum ada proyek Web Dev</h1>
+            <h1 className="text-[16px] font-semibold text-[#F0F2F5]">
+              Belum ada proyek Web &amp; App Dev
+            </h1>
             <p className="mt-2 text-[13px] text-[#8B949E]">
               Tambahkan proyek kategori pengembangan website melalui panel lokal /admin untuk
               menampilkannya di sini.
@@ -38,16 +41,14 @@ export default async function WebDevPage() {
             </Link>
           </div>
         </main>
+        <Footer profile={profile} settings={settings} />
       </div>
     );
   }
 
-  const activeProject = projects.find((project) => project.featured) ?? projects[0];
-
   return (
-    <WebDevIde
+    <WebDevGallery
       projects={projects}
-      activeProject={activeProject}
       profile={profile}
       settings={settings}
     />

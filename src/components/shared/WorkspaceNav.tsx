@@ -11,11 +11,11 @@ export type WorkspaceNavActive =
   | 'cad'
   | 'webdev'
   | 'admin-docs'
-  | 'gallery'
   | 'admin';
 
 interface WorkspaceNavProps {
   active?: WorkspaceNavActive;
+  transparent?: boolean;
 }
 
 const NAV_ITEMS: {
@@ -24,10 +24,9 @@ const NAV_ITEMS: {
   href: string;
 }[] = [
   { id: 'hub', label: 'Overview', href: '/' },
-  { id: 'cad', label: '3D CAD', href: '/cad' },
+  { id: 'cad', label: '3D Design', href: '/cad' },
+  { id: 'webdev', label: 'Web & App Dev', href: '/webdev' },
   { id: 'admin-docs', label: 'Dokumen', href: '/admin-docs' },
-  { id: 'webdev', label: 'Web Dev', href: '/webdev' },
-  { id: 'gallery', label: 'Galeri', href: '/gallery' },
 ];
 
 function resolveActive(
@@ -37,42 +36,46 @@ function resolveActive(
   if (activeProp) return activeProp;
   if (!pathname || pathname === '/') return 'hub';
   if (pathname.startsWith('/cad')) return 'cad';
-  if (pathname.startsWith('/admin-docs')) return 'admin-docs';
   if (pathname.startsWith('/webdev')) return 'webdev';
-  if (pathname.startsWith('/gallery')) return 'gallery';
+  if (pathname.startsWith('/admin-docs')) return 'admin-docs';
   if (pathname.startsWith('/admin')) return 'admin';
   return 'hub';
 }
 
-export function WorkspaceNav({ active }: WorkspaceNavProps) {
+export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const current = resolveActive(pathname, active);
   const isLight =
-    Boolean(pathname?.startsWith('/admin-docs')) || current === 'admin-docs';
+    !transparent &&
+    (Boolean(pathname?.startsWith('/admin-docs')) || current === 'admin-docs');
   const showAdmin = process.env.NEXT_PUBLIC_STATIC_EXPORT !== 'true';
 
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 h-[52px] border-b transition-colors no-print',
-        isLight
-          ? 'border-[#E5E7EB] bg-[#FFFFFF] text-[#1F2328]'
-          : 'border-[#21262D] bg-[#0D1117]/95 text-[#F0F2F5] backdrop-blur-sm'
+        'sticky top-0 z-40 transition-colors no-print',
+        transparent
+          ? 'h-[64px] border-b border-transparent bg-transparent text-white'
+          : isLight
+          ? 'h-[52px] border-b border-[#E5E7EB] bg-[#FFFFFF] text-[#1F2328]'
+          : 'h-[52px] border-b border-[#21262D] bg-[#0D1117]/95 text-[#F0F2F5] backdrop-blur-sm'
       )}
     >
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 lg:px-6">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
         {/* Left: Brand Identity */}
         <div className="flex h-full items-center gap-6">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 whitespace-nowrap focus:outline-none"
+            className="flex items-center gap-2.5 whitespace-nowrap focus:outline-none"
           >
             <span
               className={cn(
-                'flex h-6 w-6 items-center justify-center rounded-[4px] border font-mono text-[11px] font-semibold',
-                isLight
+                'flex h-7 w-7 items-center justify-center rounded-[6px] border font-mono text-[11px] font-semibold',
+                transparent
+                  ? 'border-white/25 bg-white/15 text-white backdrop-blur-md'
+                  : isLight
                   ? 'border-[#E5E7EB] bg-[#F6F8FA] text-[#1F2328]'
                   : 'border-[#30363D] bg-[#161B22] text-[#F0F2F5]'
               )}
@@ -80,38 +83,84 @@ export function WorkspaceNav({ active }: WorkspaceNavProps) {
             >
               M
             </span>
-            <span className="flex items-center gap-1.5 text-[13px] tracking-tight">
+            <span className="flex items-center gap-1.5 text-[14px] tracking-tight">
               <span
                 className={cn(
                   'font-semibold',
-                  isLight ? 'text-[#1F2328]' : 'text-[#F0F2F5]'
+                  transparent
+                    ? 'text-white'
+                    : isLight
+                    ? 'text-[#1F2328]'
+                    : 'text-[#F0F2F5]'
                 )}
               >
                 My Repo
               </span>
-              <span
-                className={cn(
-                  'font-mono text-xs',
-                  isLight ? 'text-[#8C959F]' : 'text-[#6E7681]'
-                )}
-              >
-                /
-              </span>
-              <span
-                className={cn(
-                  'font-mono text-xs font-medium',
-                  isLight ? 'text-[#57606A]' : 'text-[#8B949E]'
-                )}
-              >
-                portfolio
-              </span>
+              {!transparent && (
+                <>
+                  <span
+                    className={cn(
+                      'font-mono text-xs',
+                      isLight ? 'text-[#8C959F]' : 'text-[#6E7681]'
+                    )}
+                  >
+                    /
+                  </span>
+                  <span
+                    className={cn(
+                      'font-mono text-xs font-medium',
+                      isLight ? 'text-[#57606A]' : 'text-[#8B949E]'
+                    )}
+                  >
+                    portfolio
+                  </span>
+                </>
+              )}
             </span>
           </Link>
 
-          {/* Desktop Navigation Tabs with 2px Active Bottom Underline */}
+          {/* Desktop Navigation Tabs */}
+          {!transparent && (
+            <nav
+              aria-label="Workspace Navigation"
+              className="hidden h-full items-center gap-1 md:flex"
+            >
+              {NAV_ITEMS.map((item) => {
+                const isActive = current === item.id;
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className={cn(
+                      'relative flex h-full items-center px-3 text-[13px] font-medium transition-colors',
+                      isActive
+                        ? isLight
+                          ? 'text-[#1F2328]'
+                          : 'text-[#F0F2F5]'
+                        : isLight
+                        ? 'text-[#57606A] hover:text-[#1F2328]'
+                        : 'text-[#8B949E] hover:text-[#F0F2F5]'
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span
+                        className="absolute inset-x-2 bottom-0 h-[2px] rounded-t-[1px] bg-[#2F81F7]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
+        </div>
+
+        {/* Center Navigation for Transparent Overview Header */}
+        {transparent && (
           <nav
             aria-label="Workspace Navigation"
-            className="hidden h-full items-center gap-1 md:flex"
+            className="hidden items-center gap-6 md:flex"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = current === item.id;
@@ -120,40 +169,38 @@ export function WorkspaceNav({ active }: WorkspaceNavProps) {
                   key={item.id}
                   href={item.href}
                   className={cn(
-                    'relative flex h-full items-center px-3 text-[13px] font-medium transition-colors',
+                    'text-[13px] font-medium transition-colors',
                     isActive
-                      ? isLight
-                        ? 'text-[#1F2328]'
-                        : 'text-[#F0F2F5]'
-                      : isLight
-                      ? 'text-[#57606A] hover:text-[#1F2328]'
-                      : 'text-[#8B949E] hover:text-[#F0F2F5]'
+                      ? 'text-white'
+                      : 'text-white/75 hover:text-white'
                   )}
                 >
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <span
-                      className={cn(
-                        'absolute inset-x-2 bottom-0 h-[2px] rounded-t-[1px]',
-                        isLight ? 'bg-[#2F81F7]' : 'bg-[#2F81F7]'
-                      )}
-                      aria-hidden="true"
-                    />
-                  )}
+                  {item.label}
                 </Link>
               );
             })}
           </nav>
-        </div>
+        )}
 
-        {/* Right: Optional Local Admin & Mobile Toggle */}
-        <div className="flex items-center gap-2">
+        {/* Right: Primary Pill (transparent) / Local Admin & Mobile Toggle */}
+        <div className="flex items-center gap-2.5">
+          {transparent && (
+            <Link
+              href="/cad"
+              className="hidden rounded-[8px] bg-white px-4 py-2 text-[13px] font-semibold text-[#0D1117] transition-colors hover:bg-white/90 md:inline-flex"
+            >
+              Get started
+            </Link>
+          )}
+
           {showAdmin && (
             <Link
               href="/admin"
               className={cn(
-                'hidden items-center gap-1.5 rounded-[6px] border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors sm:inline-flex',
-                current === 'admin'
+                'hidden items-center gap-1.5 rounded-[6px] border px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors sm:inline-flex',
+                transparent
+                  ? 'border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
+                  : current === 'admin'
                   ? 'border-[#2F81F7] bg-[#2F81F7]/15 text-[#2F81F7]'
                   : isLight
                   ? 'border-[#E5E7EB] bg-[#F6F8FA] text-[#1F2328] hover:border-[#D0D7DE] hover:bg-[#EFF2F5]'
@@ -170,8 +217,10 @@ export function WorkspaceNav({ active }: WorkspaceNavProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             className={cn(
-              'inline-flex h-8 w-8 items-center justify-center rounded-[6px] border transition-colors md:hidden',
-              isLight
+              'inline-flex h-9 w-9 items-center justify-center rounded-[8px] border transition-colors md:hidden',
+              transparent
+                ? 'border-white/20 bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
+                : isLight
                 ? 'border-[#E5E7EB] text-[#1F2328] hover:bg-[#F6F8FA]'
                 : 'border-[#30363D] text-[#8B949E] hover:bg-[#161B22] hover:text-[#F0F2F5]'
             )}

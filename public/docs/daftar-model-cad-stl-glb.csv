@@ -1,0 +1,4 @@
+Model ID,Nama Model,Kode Gambar,Dimensi Utama,Solid Bodies,Triangles,Ukuran GLB,Ukuran STL,Status
+cad-wrc-001,WRC Steering Wheel,SC-WRC-320-001,320 x 320 x 72 mm,44,29456,0.50 MB,1.40 MB,Published
+cad-gitar-002,Electric Guitar Body,SC-GTR-123-002,985 x 325 x 48 mm,123,55440,0.44 MB,2.64 MB,Published
+cad-gear-003,Precision Spur Gear,SC-SPG-104-003,104 x 104 x 42 mm,1,3484,0.16 MB,0.17 MB,Published
