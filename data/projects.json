@@ -3,19 +3,19 @@
     "id": "cad-wrc-001",
     "slug": "wrc-steering-wheel",
     "title": "WRC Steering Wheel",
-    "subtitle": "Rally Competition Wheel Assembly — 44 SolidCraft Bodies",
+    "subtitle": "Proyek Hobi 3D · AI-Assisted SolidCraft (44 Bodies)",
     "category": "cad",
-    "summary": "Model 3D SolidCraft setir reli WRC diameter 320 mm terdiri dari 44 komponen presisi termasuk rim ergonomis, plat spoke, layar LCD telemetri, rotary encoder, dan paddle shifter.",
-    "description": "Assembly penuh setir balap WRC yang dimodelkan di SolidCraft 3D dan dioptimalkan untuk web STL viewer (1.40 MB, 29.456 segitiga). Mencakup rim berdiameter luar 320 mm dengan center marker atas, plat spoke utama, modul LCD display, tombol taktil, serta 3 rotary encoder knob.",
+    "summary": "Proyek hobi eksplorasi desain 3D setir reli WRC di SolidCraft dengan bantuan AI untuk membangun rim, spoke plate, layar telemetri, dan tombol kontrol.",
+    "description": "Model 3D setir reli WRC ini adalah proyek hobi pribadi untuk bereksperimen membangun assembly multi-part di SolidCraft dengan bantuan AI. Mulai dari bentuk rim, plat spoke, panel layar telemetri, rotary encoder, hingga tombol kontrol disusun secara bertahap lewat kolaborasi prompt dan pemodelan parametrik, lalu diekspor ke GLB berwarna dan STL agar bisa diputar langsung di browser.",
     "featured": true,
     "status": "completed",
     "date": "2026-03-10",
     "tags": [
+      "Hobi 3D",
+      "AI-Assisted",
       "SolidCraft",
-      "STL 3D",
-      "Motorsport",
-      "Assembly",
-      "CNC"
+      "GLB & STL",
+      "Motorsport"
     ],
     "thumbnail": "/samples/cad-planetary-gearbox.svg",
     "images": [
@@ -23,8 +23,13 @@
     ],
     "credits": [
       {
-        "name": "Raka Pratama",
-        "role": "3D CAD Modeling (SolidCraft)"
+        "url": "https://github.com/iFadkoko",
+        "name": "iFadkoko",
+        "role": "Hobbyist & 3D Concept Direction"
+      },
+      {
+        "name": "AI Assistant",
+        "role": "Parametric CAD Modeling via SolidCraft MCP"
       }
     ],
     "downloadUrl": "/models/wrc-steering-wheel.stl",
@@ -34,7 +39,7 @@
       "drawingNumber": "SC-WRC-320-001",
       "scale": "1:2",
       "material": "Carbon Fiber / AL 6061-T6",
-      "tolerance": "ISO 2768-m (±0.10 mm)",
+      "tolerance": "ISO 2768-m (Â±0.10 mm)",
       "revision": "A",
       "projection": "Third Angle",
       "softwareTheme": "solidworks",
@@ -77,7 +82,7 @@
         {
           "itemNo": "1",
           "partNumber": "WRC-RIM-320",
-          "description": "Ergonomic Rally Wheel Rim Ø320",
+          "description": "Ergonomic Rally Wheel Rim Ã320",
           "material": "Alcantara / AL Core",
           "qty": 1,
           "weight": "0.95 kg"
@@ -93,7 +98,7 @@
         {
           "itemNo": "3",
           "partNumber": "WRC-LCD-058",
-          "description": "Telemetry LCD Display Module 58×30",
+          "description": "Telemetry LCD Display Module 58Ã30",
           "material": "ABS / Glass",
           "qty": 1,
           "weight": "0.04 kg"
@@ -111,12 +116,12 @@
         {
           "name": "wrc_steering_wheel.sc",
           "type": "assembly",
-          "detail": "44 solid bodies · 29,456 tris"
+          "detail": "44 solid bodies Â· 29,456 tris"
         },
         {
           "name": "Rim",
           "type": "revolve",
-          "detail": "Ø320 mm outer sweep profile"
+          "detail": "Ã320 mm outer sweep profile"
         },
         {
           "name": "CenterMarker",
@@ -131,12 +136,12 @@
         {
           "name": "LCD_Display",
           "type": "part",
-          "detail": "58 × 30 mm dash bezel"
+          "detail": "58 Ã 30 mm dash bezel"
         },
         {
           "name": "Encoder_Knobs (L / C / R)",
           "type": "part",
-          "detail": "3× tactile rotary selectors"
+          "detail": "3Ã tactile rotary selectors"
         }
       ],
       "blueprintSvg": "/samples/cad-planetary-gearbox.svg",
@@ -156,19 +161,19 @@
     "id": "cad-gitar-002",
     "slug": "electric-guitar-body",
     "title": "Electric Guitar Body",
-    "subtitle": "Full Multi-Body Instrument Assembly — 123 SolidCraft Bodies",
+    "subtitle": "Proyek Hobi 3D · AI-Assisted SolidCraft (123 Bodies)",
     "category": "cad",
-    "summary": "Model 3D SolidCraft gitar elektrik multi-komponen terdiri dari 123 bodi padat meliputi kontur bodi, neck, fretboard, pickup, bridge, knob kontrol, dan baut pickguard.",
-    "description": "Pemodelan CAD parametrik penuh instrumen gitar elektrik di SolidCraft 3D yang dioptimalkan ke format binary STL (2.64 MB, 55.440 segitiga) untuk inspeksi orbit real-time di browser dengan presisi detail permukaan melengkung.",
+    "summary": "Proyek hobi pemodelan gitar elektrik multi-komponen di SolidCraft dengan bantuan AI untuk latihan desain kontur bodi, neck, fretboard, pickup, dan hardware.",
+    "description": "Gitar elektrik ini dibuat sebagai proyek hobi untuk menguji sejauh mana AI dapat membantu membangun model 3D kompleks di SolidCraft. Total 123 bagian — mulai dari bodi, pickguard, neck, fretboard, pickup, bridge, hingga knob kontrol — dirancang secara iteratif untuk belajar alur kerja CAD parametrik dan visualisasi 3D interaktif di web.",
     "featured": true,
     "status": "completed",
     "date": "2026-03-08",
     "tags": [
+      "Hobi 3D",
+      "AI-Assisted",
       "SolidCraft",
-      "STL 3D",
-      "Product Design",
-      "Multi-Body",
-      "Surfacing"
+      "GLB & STL",
+      "Instrument"
     ],
     "thumbnail": "/samples/cad-planetary-gearbox.svg",
     "images": [
@@ -176,8 +181,13 @@
     ],
     "credits": [
       {
-        "name": "Raka Pratama",
-        "role": "Industrial & CAD Modeler"
+        "url": "https://github.com/iFadkoko",
+        "name": "iFadkoko",
+        "role": "Hobbyist & 3D Concept Direction"
+      },
+      {
+        "name": "AI Assistant",
+        "role": "Parametric CAD Modeling via SolidCraft MCP"
       }
     ],
     "downloadUrl": "/models/gitar.stl",
@@ -187,7 +197,7 @@
       "drawingNumber": "SC-GTR-123-002",
       "scale": "1:5",
       "material": "Alder / Maple / Chrome Hardware",
-      "tolerance": "ISO 2768-m (±0.15 mm)",
+      "tolerance": "ISO 2768-m (Â±0.15 mm)",
       "revision": "A",
       "projection": "Third Angle",
       "softwareTheme": "solidworks",
@@ -198,12 +208,12 @@
         {
           "label": "Total Surface Area",
           "value": "5,640",
-          "unit": "cm²"
+          "unit": "cmÂ²"
         },
         {
           "label": "Solid Volume",
           "value": "5,179",
-          "unit": "cm³"
+          "unit": "cmÂ³"
         },
         {
           "label": "Solid Bodies",
@@ -264,7 +274,7 @@
         {
           "name": "gitar.sc",
           "type": "assembly",
-          "detail": "123 solid bodies · 55,440 tris"
+          "detail": "123 solid bodies Â· 55,440 tris"
         },
         {
           "name": "Body_Contour",
@@ -304,19 +314,19 @@
     "id": "cad-gear-003",
     "slug": "precision-spur-gear",
     "title": "Precision Spur Gear",
-    "subtitle": "Single-Body Involute Mechanical Gear — Ø104 mm",
+    "subtitle": "Proyek Hobi 3D · AI-Assisted SolidCraft (Spur Gear)",
     "category": "cad",
-    "summary": "Roda gigi lurus (spur gear) presisi berdiameter luar 104 mm dan tebal 42 mm yang dimodelkan sebagai satu bodi solid manifold di SolidCraft 3D.",
-    "description": "Komponen transmisi mekanikal spur gear dengan profil gigi involute, hub aksial, dan lubang poros presisi. Diekspor dengan optimasi flat-faces compact menghasilkan file STL ultra-ringan 0.17 MB (3.484 segitiga) yang dimuat instan di WebGL.",
+    "summary": "Proyek hobi latihan desain roda gigi mekanikal (spur gear) parametrik di SolidCraft dengan bantuan AI.",
+    "description": "Model spur gear ini merupakan proyek hobi sederhana untuk belajar pembuatan profil gigi roda, lubang poros, dan struktur mekanikal dasar di SolidCraft bersama bantuan AI. Diekspor dalam format GLB berwarna dan STL ringan sehingga mudah ditinjau bentuk dan geometrinya langsung dari web.",
     "featured": true,
     "status": "completed",
     "date": "2026-03-05",
     "tags": [
+      "Hobi 3D",
+      "AI-Assisted",
       "SolidCraft",
-      "STL 3D",
-      "Spur Gear",
-      "Mechanical",
-      "ISO-2768"
+      "GLB & STL",
+      "Mechanical"
     ],
     "thumbnail": "/samples/cad-hydraulic-manifold.svg",
     "images": [
@@ -324,8 +334,13 @@
     ],
     "credits": [
       {
-        "name": "Raka Pratama",
-        "role": "Mechanical CAD Designer"
+        "url": "https://github.com/iFadkoko",
+        "name": "iFadkoko",
+        "role": "Hobbyist & 3D Concept Direction"
+      },
+      {
+        "name": "AI Assistant",
+        "role": "Parametric CAD Modeling via SolidCraft MCP"
       }
     ],
     "downloadUrl": "/models/gear.stl",
@@ -335,7 +350,7 @@
       "drawingNumber": "SC-SPG-104-003",
       "scale": "1:1",
       "material": "SCM440 Alloy Steel",
-      "tolerance": "ISO 2768-fH (±0.02 mm bore)",
+      "tolerance": "ISO 2768-fH (Â±0.02 mm bore)",
       "revision": "A",
       "projection": "Third Angle",
       "softwareTheme": "solidworks",
@@ -356,7 +371,7 @@
         {
           "label": "Solid Volume",
           "value": "181.8",
-          "unit": "cm³"
+          "unit": "cmÂ³"
         },
         {
           "label": "Solid Bodies",
@@ -378,7 +393,7 @@
         {
           "itemNo": "1",
           "partNumber": "SPG-104-42",
-          "description": "Precision Involute Spur Gear Ø104×42",
+          "description": "Precision Involute Spur Gear Ã104Ã42",
           "material": "SCM440 Hardened",
           "qty": 1,
           "weight": "1.42 kg"
@@ -388,12 +403,12 @@
         {
           "name": "gear.sc",
           "type": "part",
-          "detail": "1 closed solid body · 3,484 tris"
+          "detail": "1 closed solid body Â· 3,484 tris"
         },
         {
           "name": "SpurGear",
           "type": "extrude",
-          "detail": "Ø104 mm involute profile × 42 mm"
+          "detail": "Ã104 mm involute profile Ã 42 mm"
         },
         {
           "name": "Hub_And_Bore",
@@ -415,22 +430,23 @@
     }
   },
   {
-    "id": "web-001",
-    "slug": "my-repo-portfolio-engine",
-    "title": "My Repo Portfolio Engine",
-    "subtitle": "Multi-Workspace CMS & Zero-Leak Static Netlify Export",
+    "id": "web-whitelist-app",
+    "slug": "whitelist-app",
+    "title": "WhiteList — Productivity App",
+    "subtitle": "Cross-Platform Calendar, Tasks & Focus Mode (Android & Windows)",
     "category": "webdev",
-    "summary": "Platform portofolio dual-mode berbasis Next.js 15 yang memisahkan UI lokal CMS (/admin + REST API) dari hasil static export ke Netlify CDN.",
-    "description": "My Repo dibangun sebagai ruang kerja tunggal yang menggabungkan inspeksi model 3D WebGL, artikel studi kasus rekayasa perangkat lunak, serta pustaka dokumen PDF & CSV dalam satu arsitektur yang tenang dan terukur.\n\nPada lingkungan lokal, engine ini menjalankan SQLite bawaan Node.js (node:sqlite) dengan mode WAL dan sinkronisasi otomatis ke data/projects.json. Ketika siap dirilis ke publik, skrip build-static.mjs memindahkan sementara route /admin dan /api menggunakan blok finally sehingga bundle statis di Netlify CDN bersih tanpa kebocoran endpoint privat.",
+    "summary": "Aplikasi produktivitas lintas platform (Android & Windows) berbasis Flutter yang menggabungkan kalender event, manajemen tugas berprioritas, dan Focus Timer dengan sinkronisasi Supabase + penyimpanan lokal.",
+    "description": "WhiteList adalah aplikasi produktivitas cross-platform yang dibangun dengan Flutter dan Dart untuk Android serta Windows Desktop. Aplikasi ini menyatukan tiga alur kerja harian utama dalam satu antarmuka yang bersih: penjadwalan event di kalender interaktif, daftar tugas terhubung langsung ke tiap event dengan indikator prioritas, serta Focus Mode untuk mencatat durasi dan penyelesaian sesi fokus.\\n\\nUntuk keandalan penggunaan harian, WhiteList mendukung penyimpanan lokal (SharedPreferences) sekaligus sinkronisasi cloud ke Supabase (PostgreSQL) yang bisa dikonfigurasi langsung dari layar pengaturan di dalam aplikasi. Tersedia juga tema Light & Dark Mode bawaan dengan tipografi Google Fonts.",
     "featured": true,
     "status": "completed",
-    "date": "2026-03-12",
+    "date": "2026-12-23",
     "tags": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "SQLite",
-      "Netlify"
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "PostgreSQL",
+      "Android",
+      "Windows"
     ],
     "thumbnail": "/samples/web-portfolio-engine.svg",
     "images": [
@@ -438,256 +454,30 @@
     ],
     "credits": [
       {
-        "name": "Raka Pratama",
-        "role": "System Architect & Full-Stack Dev",
-        "url": "https://github.com/my-repo"
+        "url": "https://github.com/iFadkoko",
+        "name": "iFadkoko",
+        "role": "App Developer & Architecture Designer"
       }
     ],
     "order": 4,
     "webMeta": {
       "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "SQLite",
-        "Netlify",
+        "Flutter",
+        "Dart",
+        "Supabase",
+        "PostgreSQL",
         "GitHub"
       ],
-      "liveUrl": "https://my-repo.netlify.app",
-      "repoUrl": "https://github.com/my-repo/portfolio",
-      "architecture": "Menggunakan pola Adapter Storage berlapis di atas Next.js App Router: mode pengembangan lokal membaca dan menulis ke SQLite (node:sqlite) sambil memirror perubahan secara atomik ke JSON, sedangkan build statis Netlify mengunci pembacaan ke JSON adapter murni untuk performa edge CDN instan.",
-      "previewColor": "#2F81F7",
-      "metrics": [
-        {
-          "label": "Lighthouse Score",
-          "value": "99/100"
-        },
-        {
-          "label": "Static Build Time",
-          "value": "28s"
-        },
-        {
-          "label": "Workspaces",
-          "value": "3 Modes"
-        },
-        {
-          "label": "API Leaks in out/",
-          "value": "0"
-        }
-      ],
       "highlights": [
-        "Atomic JSON file writes with Windows rename fallback",
-        "Auto-backup & guaranteed restore for /admin and /api during static export",
-        "Swappable STORAGE_DRIVER env variable (sqlite | json | supabase)",
-        "Clean 3-workspace navigation: 3D Design, Web & App Dev, and PDF/CSV Docs"
+        "Cross-platform Flutter (Android & Windows Desktop) dari satu codebase Dart",
+        "Kalender interaktif (table_calendar) terintegrasi langsung dengan daftar tugas & prioritas",
+        "Focus Mode dengan pelacakan durasi sesi dan riwayat penyelesaian (focus_sessions)",
+        "Sinkronisasi cloud Supabase (PostgreSQL) + penyimpanan lokal offline-first dengan layar setup mandiri",
+        "Mendukung Light Mode dan Dark Mode secara dinamis melalui SettingsProvider"
       ],
-      "endpoints": [
-        {
-          "method": "GET",
-          "path": "/api/projects",
-          "description": "List all portfolio items with optional category filter"
-        },
-        {
-          "method": "POST",
-          "path": "/api/projects",
-          "description": "Create a new project entry via local Admin CMS"
-        },
-        {
-          "method": "PUT",
-          "path": "/api/projects/:id",
-          "description": "Update metadata, BOM, documents, or credits"
-        },
-        {
-          "method": "DELETE",
-          "path": "/api/projects/:id",
-          "description": "Remove project safely from active storage driver"
-        }
-      ],
-      "codeSnippet": {
-        "filename": "src/lib/storage/index.ts",
-        "language": "typescript",
-        "code": "export function getStorageAdapter(): StorageAdapter {\n  if (isStaticExport()) return jsonAdapter;\n  const driver = (process.env.STORAGE_DRIVER || 'sqlite').toLowerCase();\n  if (driver === 'sqlite') return sqliteAdapter;\n  if (driver === 'supabase') return supabaseAdapter;\n  return jsonAdapter;\n}"
-      }
-    }
-  },
-  {
-    "id": "web-002",
-    "slug": "cad-vault-web-viewer",
-    "title": "CAD Vault Web Viewer",
-    "subtitle": "Browser-Based Assembly Tree & GLB/STL Inspector",
-    "category": "webdev",
-    "summary": "Antarmuka web inspeksi model CAD interaktif dengan model tree, orbit camera, wireframe toggle, dan telemetry performa 60 FPS.",
-    "description": "CAD Vault Web Viewer dirancang untuk memangkas waktu tinjauan desain antara engineer CAD dan tim manufaktur. Alih-alih membuka workstation CAD berat hanya untuk memeriksa dimensi atau susunan sub-assembly, seluruh model GLB dan binary STL dapat diinspeksi langsung dari browser.\n\nPipeline konversi berbasis Python mengoptimalkan mesh SolidCraft menjadi aset GLB terkompresi di bawah 600 KB tanpa mengorbankan ketajaman chamfer maupun profil gigi, lalu dirender menggunakan Three.js dengan pencahayaan studio yang konsisten.",
-    "featured": true,
-    "status": "completed",
-    "date": "2026-02-18",
-    "tags": [
-      "Three.js",
-      "React",
-      "TypeScript",
-      "Python",
-      "WebGL"
-    ],
-    "thumbnail": "/samples/web-cad-vault.svg",
-    "images": [
-      "/samples/web-cad-vault.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Frontend & WebGL Engineer",
-        "url": "https://github.com/my-repo"
-      },
-      {
-        "name": "Siti Rahma",
-        "role": "UI/UX Interaction Design"
-      }
-    ],
-    "order": 5,
-    "webMeta": {
-      "stack": [
-        "React",
-        "Three.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Python",
-        "GitHub"
-      ],
-      "liveUrl": "https://my-repo.netlify.app/cad",
-      "repoUrl": "https://github.com/my-repo/cad-vault-viewer",
-      "architecture": "Menggabungkan prapemrosesan geometri off-line menggunakan skrip Python (konversi SolidCraft ke GLB/STL ringan) dengan Three.js WebGL scene graph di sisi klien, dilengkapi kamera orbit terkendali, isolasi wireframe, serta panel spesifikasi BOM real-time.",
-      "previewColor": "#38bdf8",
-      "metrics": [
-        {
-          "label": "Target FPS",
-          "value": "60 FPS"
-        },
-        {
-          "label": "Max Triangles",
-          "value": "1.2M"
-        },
-        {
-          "label": "GLB Avg Size",
-          "value": "380 KB"
-        },
-        {
-          "label": "Formats",
-          "value": "GLB / STL"
-        }
-      ],
-      "highlights": [
-        "Dual GLB primary loader with automatic binary STL fallback",
-        "Studio-balanced lighting rig with wireframe and camera preset toggles",
-        "Synchronized BOM & feature tree inspector sidebar"
-      ],
-      "endpoints": [
-        {
-          "method": "GET",
-          "path": "/api/models",
-          "description": "Fetch indexed CAD assembly manifests"
-        },
-        {
-          "method": "POST",
-          "path": "/api/annotations",
-          "description": "Pin review comment to 3D world coordinates"
-        }
-      ],
-      "codeSnippet": {
-        "filename": "src/viewer/SectionPlane.ts",
-        "language": "typescript",
-        "code": "export function applySectionClip(plane: THREE.Plane, offset: number) {\n  plane.constant = offset;\n  renderer.localClippingEnabled = true;\n  meshMaterial.clippingPlanes = [plane];\n  meshMaterial.needsUpdate = true;\n}"
-      }
-    }
-  },
-  {
-    "id": "web-003",
-    "slug": "smart-workshop-bom-tracker",
-    "title": "Smart Workshop BOM Tracker",
-    "subtitle": "Production Costing & Lead-Time REST Platform",
-    "category": "webdev",
-    "summary": "Dashboard pelacakan Bill of Materials (BOM) bengkel CNC lengkap dengan estimasi biaya material, lead time vendor, dan REST API SQLite.",
-    "description": "Smart Workshop BOM Tracker menjembatani daftar komponen hasil ekspor CAD dengan alur pengadaan material di bengkel fabrikasi. Setiap baris part number yang diimpor dari CSV otomatis dipetakan ke harga satuan material terbaru dan status stok gudang.\n\nDengan backend Node.js dan SQLite yang ringan, tim produksi dapat memantau deviasi anggaran bulanan, membandingkan penawaran vendor CNC, serta mengekspor laporan RAB siap cetak dalam hitungan detik.",
-    "featured": false,
-    "status": "in-progress",
-    "date": "2026-01-24",
-    "tags": [
-      "Node.js",
-      "TypeScript",
-      "SQLite",
-      "Next.js",
-      "REST API"
-    ],
-    "thumbnail": "/samples/web-bom-tracker.svg",
-    "images": [
-      "/samples/web-bom-tracker.svg"
-    ],
-    "credits": [
-      {
-        "name": "Raka Pratama",
-        "role": "Backend & API Developer",
-        "url": "https://github.com/my-repo"
-      }
-    ],
-    "order": 6,
-    "webMeta": {
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Node.js",
-        "SQLite",
-        "Tailwind CSS",
-        "GitHub"
-      ],
-      "liveUrl": "https://my-repo.netlify.app/webdev/smart-workshop-bom-tracker",
-      "repoUrl": "https://github.com/my-repo/workshop-bom-tracker",
-      "architecture": "Arsitektur REST API berlapis di atas Node.js dan SQLite WAL mode dengan modul parser CSV BOM otomatis, agregasi biaya per grade material, serta jejak audit perubahan harga vendor untuk kontrol RAB produksi.",
-      "previewColor": "#f59e0b",
-      "metrics": [
-        {
-          "label": "Tracked Parts",
-          "value": "1,284"
-        },
-        {
-          "label": "Avg Lead Time",
-          "value": "6.2 days"
-        },
-        {
-          "label": "Cost Variance",
-          "value": "-3.8%"
-        },
-        {
-          "label": "API P95 Latency",
-          "value": "42 ms"
-        }
-      ],
-      "highlights": [
-        "Automated CSV BOM import from SolidCraft & CAD exports",
-        "Monthly material spend analytics per alloy grade",
-        "Vendor quotation comparison & price-history audit log"
-      ],
-      "endpoints": [
-        {
-          "method": "GET",
-          "path": "/api/bom/summary",
-          "description": "Return aggregated cost and lead-time KPIs"
-        },
-        {
-          "method": "POST",
-          "path": "/api/bom/import",
-          "description": "Validate and ingest CAD BOM CSV rows"
-        },
-        {
-          "method": "PUT",
-          "path": "/api/parts/:code/price",
-          "description": "Update latest vendor unit cost"
-        }
-      ],
-      "codeSnippet": {
-        "filename": "src/api/bom-summary.ts",
-        "language": "typescript",
-        "code": "const rows = db.prepare(\n  `SELECT material, SUM(qty * unit_cost) AS total_idr\n   FROM bom_items WHERE status = 'Approved'\n   GROUP BY material ORDER BY total_idr DESC`\n).all();"
-      }
+      "metrics": [],
+      "architecture": "Arsitektur berlapis Flutter (Models -> Services -> Providers -> Screens/Widgets) menggunakan Provider untuk state management reaktif. Lapisan data memisahkan LocalStorageService (shared_preferences) dan SupabaseService (supabase_flutter + PostgreSQL) yang dikoordinasikan oleh SyncService. Skema database terdiri dari 3 tabel relasional: events, tasks (FK event_id ON DELETE CASCADE), dan focus_sessions dengan index pada tanggal dan waktu mulai.",
+      "repoUrl": "https://github.com/iFadkoko/WhiteListAPP"
     }
   },
   {
@@ -814,6 +604,136 @@
     }
   },
   {
+    "id": "proj-d5f2ac26",
+    "slug": "prototype-drone",
+    "title": "Prototype Drone",
+    "subtitle": "Proyek Hobi 3D · AI-Assisted SolidCraft (Prototype Drone)",
+    "category": "cad",
+    "summary": "Proyek hobi eksplorasi desain 3D rangka dan bodi prototipe drone di SolidCraft dengan bantuan AI-agent.",
+    "description": "Prototipe drone ini adalah proyek hobi pribadi untuk mengeksplorasi desain 3D rangka dan komponen drone secara langsung menggunakan SolidCraft yang terhubung dengan AI-agent. Dibuat murni untuk belajar, bereksperimen bentuk, dan menampilkan hasil model 3D secara interaktif di portofolio web.",
+    "featured": false,
+    "status": "in-progress",
+    "date": "2026-12-23",
+    "tags": [
+      "Hobi 3D",
+      "AI-Assisted",
+      "SolidCraft",
+      "GLB & STL",
+      "Drone"
+    ],
+    "thumbnail": "/samples/cad-planetary-gearbox.svg",
+    "images": [],
+    "credits": [
+      {
+        "url": "https://github.com/iFadkoko",
+        "name": "iFadkoko",
+        "role": "Hobbyist & 3D Concept Direction"
+      },
+      {
+        "name": "AI Assistant",
+        "role": "Parametric CAD Modeling via SolidCraft MCP"
+      }
+    ],
+    "downloadUrl": "/models/1798017150342-drone_x250.glb",
+    "order": 10,
+    "cadMeta": {
+      "software": "SolidCraft / SolidWorks",
+      "drawingNumber": "DWG-NEW-001",
+      "scale": "1:2",
+      "material": "Aluminum 6061-T6",
+      "tolerance": "ISO 2768-mK",
+      "revision": "A",
+      "projection": "Third Angle",
+      "softwareTheme": "autocad",
+      "glbUrl": "/models/1798017150342-drone_x250.glb",
+      "modelSize": "1.10 MB",
+      "dimensions": [
+        {
+          "label": "Length",
+          "value": "120",
+          "unit": "mm"
+        },
+        {
+          "label": "Width",
+          "value": "80",
+          "unit": "mm"
+        }
+      ],
+      "bomRows": [
+        {
+          "itemNo": "1",
+          "partNumber": "PN-001",
+          "description": "Main Body",
+          "material": "Al 6061-T6",
+          "qty": 1,
+          "weight": "1.2 kg"
+        }
+      ],
+      "featureTree": [
+        {
+          "name": "Main Assembly",
+          "type": "assembly",
+          "detail": "Top-level assembly"
+        },
+        {
+          "name": "Base Sketch",
+          "type": "sketch",
+          "detail": "Front Plane"
+        },
+        {
+          "name": "Boss-Extrude1",
+          "type": "extrude",
+          "detail": "Depth 40mm"
+        }
+      ],
+      "blueprintSvg": "/samples/cad-planetary-gearbox.svg",
+      "revisionHistory": [
+        {
+          "rev": "A",
+          "date": "2026-12-23",
+          "description": "Initial release",
+          "by": "Engineer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "proj-87c14397",
+    "slug": "website-peminjaman-buku-with-laravel-rust",
+    "title": "Website peminjaman buku with Laravel-rust",
+    "subtitle": "",
+    "category": "webdev",
+    "summary": "Website peminjaman buku with Laravel-rust",
+    "description": "",
+    "featured": true,
+    "status": "in-progress",
+    "date": "2026-12-23",
+    "tags": [],
+    "thumbnail": "/samples/web-portfolio-engine.svg",
+    "images": [],
+    "credits": [
+      {
+        "name": "Muhamad Fadli Firdaus",
+        "role": "Solo",
+        "url": "https://github.com/iFadkoko"
+      }
+    ],
+    "order": 10,
+    "webMeta": {
+      "stack": [
+        "Laravel-Rust",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "SQLite"
+      ],
+      "repoUrl": "https://github.com/iFadkoko/Perpustsite-clone-with-laravel-rust",
+      "architecture": "",
+      "metrics": [],
+      "highlights": []
+    }
+  },
+  {
     "id": "doc-csv-004",
     "slug": "daftar-model-cad-stl-glb",
     "title": "Daftar Katalog Model CAD (STL & GLB)",
@@ -852,6 +772,220 @@
       "fileUrl": "/docs/daftar-model-cad-stl-glb.csv",
       "fileSize": "0.4 KB",
       "rowCount": 3
+    }
+  },
+  {
+    "id": "web-fireguard-ai",
+    "slug": "fireguard-ai",
+    "title": "FireGuard AI",
+    "subtitle": "Real-Time Fire & Smoke Detection Desktop Platform",
+    "category": "webdev",
+    "summary": "Aplikasi desktop Windows x64 (.NET 8 WPF) untuk deteksi kebakaran dan asap real-time berbasis YOLO dengan akselerasi multi-backend (DirectML, OpenVINO, TensorRT, CPU) dan desain industrial 0px Obsidian.",
+    "description": "FireGuard AI v2.0.0 menyelesaikan tantangan deteksi dini kebakaran dan asap secara real-time di perangkat Windows tanpa membebani pengguna dengan instalasi Python, Conda, atau PyTorch. Dengan melatih model 4 kelas (fire, light, nonfire, smoke), sistem mampu membedakan nyala api dan kepulan asap dari sumber cahaya pengecoh maupun latar belakang kompleks.\n\nAplikasi mendukung input fleksibel mulai dari Webcam (DirectShow), File Video, Gambar, hingga stream RTSP CCTV. Area preview kamera dijaga tetap bersih (Clean Viewport) hanya menampilkan bounding box tajam 0px, sementara grafik performa Real-Time Inference Throughput 3-zona (<5 FPS Critical, 5-30 FPS Caution, >=30 FPS Nominal), kontrol Confidence/IoU, auto-snapshot, audible hazard chime, dan ekspor log CSV ditempatkan terpisah agar mudah diaudit.\n\nDari sisi rekayasa sistem, FireGuard AI dibangun secara native menggunakan C# (.NET 8 WPF x64) dengan sistem desain FigCraft v2 (Neutral Obsidian + tema aksen adaptif NVIDIA Green, AMD Red, dan Intel Blue). Dilengkapi One-Time First-Run Hardware & Discharge Wizard, enumerasi resolusi webcam non-blocking via DirectShow COM (4K UHD hingga 320x240), serta rantai fallback multi-backend dengan NaN guard yang mencapai 66.3 FPS (15.07 ms) pada RTX 2060 SUPER.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-12-23",
+    "tags": [
+      "YOLO",
+      "C# .NET 8",
+      "WPF",
+      "ONNX DirectML",
+      "OpenVINO",
+      "TensorRT"
+    ],
+    "thumbnail": "/uploads/webdev/fireguard-ai-hero.png",
+    "images": [
+      "/uploads/webdev/fireguard-ai-hero.png",
+      "/uploads/webdev/fireguard-ai-feature-1.png",
+      "/uploads/webdev/fireguard-ai-feature-2.png"
+    ],
+    "credits": [
+      {
+        "url": "https://github.com/iFadkoko",
+        "name": "Muhamad Fadli Firdaus",
+        "role": "AI Engineer & Desktop Application Developer"
+      }
+    ],
+    "order": 11,
+    "webMeta": {
+      "stack": [
+        "YOLO",
+        "C# (.NET 8 WPF)",
+        "ONNX DirectML",
+        "OpenVINO",
+        "TensorRT",
+        "Python",
+        "GitHub"
+      ],
+      "repoUrl": "https://github.com/iFadkoko/Deteksi-api-menggunakan-Yolo26m",
+      "architecture": "UI Layer (C# .NET 8 WPF / MVVM + Dynamic ThemeManager & External 3-Zone FPS Chart) -> Hardware & Media Layer (WMI/nvidia-smi HardwareDetector, DirectShow COM IAMStreamConfig Camera Prober, FrameSourceManager untuk Webcam/Video/Image/RTSP, serta persistensi config.json) -> Multi-Backend Inference Engine (Unsafe Letterbox BGR-to-RGB CHW Preprocessor -> InferenceEngineManager dengan rantai fallback otomatis DirectML / TensorRT / OpenVINO IR / ONNX CPU + Warmup -> NaN-Guarded YoloPostProcessor & Class-Aware NMS) -> Distribution & Companion Tooling (Self-Contained win-x64 Portable ZIP & Inno Setup 6 Installer di GitHub Releases v2.0.0 + skrip Python OpenVINO & multi-format export).",
+      "metrics": [],
+      "highlights": [
+        "Akselerasi hardware multi-backend (ONNX DirectML, OpenVINO IR, NVIDIA TensorRT, dan CPU Multi-Thread) dengan fallback otomatis & NaN guard — mencapai 66.3 FPS (15.07 ms) pada RTX 2060 SUPER.",
+        "Mendukung deteksi 4 kelas (fire, light, nonfire, smoke) edisi Standard YOLO26m (mAP@0.50 58.0%) hingga Flagship YOLO26x hasil training Dual-GPU Kaggle (mAP@0.50 70.9%, AP fire 79.8%, AP smoke 58.2%).",
+        "One-Time First-Run Hardware & Discharge Wizard dan Non-Blocking DirectShow COM Camera Prober (4K UHD hingga 320x240) yang otomatis mengunci mode tidak didukung sensor webcam.",
+        "Sistem desain industrial 0px Neutral Obsidian (FigCraft v2) dengan Clean Camera Viewport, grafik FPS 3-zona eksternal, serta tema aksen adaptif NVIDIA, AMD, dan Intel.",
+        "Paket rilis Windows x64 mandiri (Inno Setup 6 Installer & Portable ZIP di GitHub Releases v2.0.0) tanpa instalasi Python/.NET Runtime, lengkap dengan auto-snapshot, hazard chime, dan ekspor CSV."
+      ]
+    }
+  },
+  {
+    "id": "web-handvision",
+    "slug": "handvision",
+    "title": "HandVision",
+    "subtitle": "Real-Time Hand Tracking & Gesture Recognition Desktop App",
+    "category": "webdev",
+    "summary": "Aplikasi desktop Windows x64 (.NET 9 WPF + Python) untuk pelacakan tangan 21-titik dan pengenalan gestur secara real-time menggunakan MediaPipe Tasks API dan OpenCV melalui komunikasi TCP socket lokal.",
+    "description": "HandVision dibangun untuk menggabungkan keandalan antarmuka desktop native Windows (.NET 9 WPF) dengan kekuatan ekosistem Computer Vision Python (OpenCV, MediaPipe Tasks API, dan NumPy) dalam satu aplikasi yang mudah dijalankan. Melalui skrip build_release.ps1, runtime Python 3.12 embeddable beserta model hand_landmarker.task dibundel langsung bersama binary WPF self-contained sehingga pengguna tidak perlu mengonfigurasi environment Python secara manual.\n\nSaat engine dijalankan, klien C# WPF meluncurkan proses Python secara latar belakang dan terhubung ke server TCP lokal (127.0.0.1:9876). Engine Python menangkap frame webcam 640x480 via DirectShow, memproses pipeline koreksi warna 5-tahap (White Balance Kelvin / Gray-World Auto WB, Brightness & Contrast, Saturation, Hue Shift, serta Gamma LUT), lalu menjalankan inferensi HandLandmarker (maksimal 2 tangan, 21 landmark per tangan) untuk mengenali 10 jenis gestur dan status jari terangkat secara real-time.\n\nFrame hasil anotasi (skeleton berwarna per jari, titik landmark, bounding box sudut-L, dan HUD) dikirim kembali ke WPF bersama payload JSON telemetri menggunakan protokol biner berheader 8-byte ([JPEG_SIZE:4][JSON_SIZE:4]) dengan opsi TCP_NODELAY agar latensi tetap rendah. Seluruh pengaturan tampilan dan koreksi warna dikendalikan dua arah secara instan lewat perintah teks TCP dari antarmuka dark-mode 0px yang dilengkapi panel kontrol kiri-kanan collapsible serta log engine real-time.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-12-23",
+    "tags": [
+      "Python",
+      "C# .NET 9",
+      "WPF",
+      "OpenCV",
+      "MediaPipe",
+      "Computer Vision"
+    ],
+    "thumbnail": "/uploads/webdev/handvision-hero.png",
+    "images": [
+      "/uploads/webdev/handvision-hero.png"
+    ],
+    "credits": [
+      {
+        "url": "https://github.com/iFadkoko",
+        "name": "Muhamad Fadli Firdaus",
+        "role": "Computer Vision & Desktop Application Developer"
+      }
+    ],
+    "order": 12,
+    "webMeta": {
+      "stack": [
+        "Python",
+        "C# (.NET 9 WPF)",
+        "OpenCV",
+        "MediaPipe",
+        "NumPy",
+        "TCP Socket",
+        "GitHub"
+      ],
+      "highlights": [
+        "Arsitektur hybrid C# (.NET 9 WPF x64) + Python yang terhubung lewat TCP socket lokal berlatensi rendah (TCP_NODELAY) dengan framing biner JPEG + JSON.",
+        "Pelacakan hingga 2 tangan (21 landmark per tangan) menggunakan MediaPipe Tasks API (HandLandmarker) lengkap dengan deteksi 10 gestur (Fist, Open Palm, Peace, Rock, Thumbs Up, dll.) dan indikator status 5 jari (T/I/M/R/P).",
+        "Pipeline koreksi warna OpenCV/NumPy 5-tahap secara real-time: White Balance Kelvin (algoritma Tanner Helland) & Gray-World Auto WB, Brightness/Contrast, Saturation, Hue Shift, serta Gamma LUT.",
+        "Kontrol interaktif dua arah dari UI WPF (toggle Landmarks, Skeleton, Bounding Box, Mirror, Confidence Threshold, dan Reset Color) tanpa perlu me-restart kamera.",
+        "Skrip build_release.ps1 otomatis memaketkan aplikasi WPF self-contained beserta Embedded Python 3.12.10 dan model hand_landmarker.task menjadi distribusi standalone siap pakai."
+      ],
+      "metrics": [],
+      "architecture": "UI Layer (C# .NET 9 WPF x64 - Dark-Mode 0px Studio UI dengan Collapsible Left Control Panel, Camera Viewport, Right Tracking Telemetry & Finger Indicators, serta Engine Log) <-> Local IPC Layer (Bidirectional TCP Socket 127.0.0.1:9876 dengan TCP_NODELAY; Binary Frame Stream [JPEG_SIZE:4][JSON_SIZE:4][JPEG][JSON] dari Python ke WPF & Newline-Delimited Control Commands dari WPF ke Python) <-> Vision Engine (Python 3.12 + OpenCV DirectShow Capture -> 5-Stage Color Correction Pipeline -> MediaPipe Tasks HandLandmarker 21-Point Inference & Gesture Classifier -> Overlay Renderer) -> Distribution (PowerShell build_release.ps1 bundling .NET 9 self-contained win-x64 + Embedded Python 3.12.10 + hand_landmarker.task).",
+      "repoUrl": "https://github.com/iFadkoko/HandVision"
+    }
+  },
+  {
+    "id": "web-editorial-book-portfolio",
+    "slug": "editorial-book-portfolio",
+    "title": "Editorial Book Portfolio — Volume I",
+    "subtitle": "Interactive 3D Hardcover Book Portfolio with Blender STL",
+    "category": "webdev",
+    "summary": "Portofolio web interaktif berbentuk buku hardcover 3D bergaya majalah sastra Prancis yang memproyeksikan 6 bab portofolio langsung di atas halaman buku Three.js/Blender STL dengan ekspor statis 100% client-side.",
+    "description": "Editorial Book Portfolio — Volume I hadir untuk menjawab kejenuhan tata letak portofolio web konvensional dengan menghadirkan pengalaman membaca layaknya buku cetak taktil. Seluruh konten portofolio—mulai dari Prelude, About Me, Craft & Skills, Selected Works, Experience, hingga Reach Out—tidak hanya ditempatkan di samping kanvas, melainkan diproyeksikan langsung ke area halaman kiri dan kanan buku 3D yang terbuka.\n\nModel buku dimodelkan secara modular di Blender menjadi lima bagian binary .stl (sampul kiri, sampul kanan, punggung berusuk, blok halaman bertingkat, dan lembar halaman yang membalik) dengan total 57.440 segitiga serta poros engsel presisi di sumbu Z (X=0, Y=0). Saat dibuka atau berpindah bab, lembar book-flip-page.stl beranimasi melintasi punggung buku secara sinkron dengan transisi Framer Motion, navigasi keyboard, swipe sentuh, sinkronisasi URL hash, serta mode Inspect 3D 360 derajat.\n\nSecara teknis, aplikasi dibangun dengan Next.js 16 (output: 'export'), React 19, TypeScript, Tailwind CSS, dan React Three Fiber tanpa beban komputasi server sama sekali. Untuk menjaga kelancaran di perangkat spesifikasi rendah, pipeline WebGL menerapkan pengindeksan vertex (mergeVertices), UV box-projection otomatis untuk tekstur kertas .webp, baked shadow map tanpa FBO blur per-frame, serta switcher kualitas Auto / High / Eco dengan jeda rendering otomatis saat tab berada di latar belakang.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-12-23",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Three.js",
+      "WebGL",
+      "Tailwind CSS"
+    ],
+    "thumbnail": "/uploads/webdev/editorial-book-portfolio-hero.png",
+    "images": [
+      "/uploads/webdev/editorial-book-portfolio-hero.png",
+      "/uploads/webdev/editorial-book-portfolio-feature-1.png",
+      "/uploads/webdev/editorial-book-portfolio-feature-2.png"
+    ],
+    "credits": [
+      {
+        "name": "Muhamad Fadli Firdaus",
+        "role": "Full-Stack Developer & 3D Web Designer",
+        "url": "https://github.com/iFadkoko"
+      }
+    ],
+    "order": 13,
+    "webMeta": {
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Three.js",
+        "WebGL",
+        "GitHub",
+        "Netlify"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/iFadkoko/Portofolio-book-theme",
+      "architecture": "Client UI Shell (Next.js 16 Static Export + React 19 + Framer Motion + 6 Chapter Pages & Orientation/Preload Gate) -> 3D Book Engine (BookSceneWrapper SSR-disabled dynamic import -> BookScene R3F Canvas + OrbitControls + ProjectedBookBounds 2D screen-rect projection) -> Blender STL Geometry Pipeline (STLLoader memuat 5 part binary .stl dengan mergeVertices & box-projected UVs + shared MeshStandardMaterial & 6 tekstur kertas .webp) -> Adaptive GPU & Deployment (useGraphicsProfile + Drei PerformanceMonitor + visibilitychange pause -> static out/ bundle di-deploy ke Netlify dengan cache header immutable).",
+      "metrics": [],
+      "highlights": [
+        "Model buku hardcover 3D modular dari Blender (.stl, 57.440 segitiga) dengan poros engsel presisi di X=0, Y=0 serta pemisahan material kulit bordeaux, kuningan antik, dan linen endpaper.",
+        "Proyeksi koordinat 3D-ke-2D real-time (ProjectedBookBounds) yang memetakan 6 bab portofolio interaktif langsung ke dalam halaman kiri dan kanan buku yang terbuka.",
+        "Optimasi WebGL adaptif: mergeVertices untuk vertex buffer terindeks, baked shadow map + radial shadow plane (0 shadow pass saat idle), switcher Auto/High/Eco, dan pemulihan webglcontextlost.",
+        "Interaksi kaya: animasi pembukaan buku, efek corner-peek saat hover tombol Prev/Next, swipe gestur mobile landscape, navigasi keyboard & URL hash (#hero..#contact), serta mode Inspect 3D 360°.",
+        "Arsitektur 100% statis (output: 'export' ke folder out/) dengan 0% beban CPU server, siap deploy langsung ke Netlify."
+      ]
+    }
+  },
+  {
+    "id": "web-padipeduli",
+    "slug": "padipeduli",
+    "title": "PADIPEDULI — Smart Rice Distribution & IoT Dashboard",
+    "subtitle": "Sistem Distribusi Beras Sosial Berbasis Laravel, RFID & ESP32",
+    "category": "webdev",
+    "summary": "Aplikasi web manajemen donasi dan distribusi beras sosial berbasis Laravel 12 dengan integrasi perangkat keras ESP32 RFID, kontrol servo dispenser, serta dashboard analitik real-time.",
+    "description": "PADIPEDULI hadir untuk mendigitalisasi dan mengotomatisasi pengelolaan bantuan pangan beras dari proses penerimaan donasi hingga penyaluran ke penerima manfaat. Sistem ini menggantikan pencatatan manual yang rentan selisih stok dengan alur terintegrasi antara aplikasi web admin dan perangkat dispenser beras berbasis mikrokontroler.\n\nPada sisi operasional, pengelola dapat mendaftarkan data donatur beserta UID RFID, mengelola daftar penerima manfaat lengkap dengan kuota kilogram beras dan status keaktifan, serta memantau riwayat pengisian stok dan transaksi distribusi. Ketika penerima menempelkan kartu RFID pada perangkat ESP32, mikrokontroler memanggil endpoint REST API /api/rfid-check untuk memvalidasi kartu, mencatat transaksi secara otomatis ke tabel distribusis, dan menerima nilai durasi bukaan servo dispenser (nominal_beras * 15000 ms).\n\nSecara teknis, proyek ini dibangun menggunakan Laravel 12 (PHP 8.2) dengan autentikasi Laravel Breeze, Tailwind CSS v4, Alpine.js, dan Vite. Dashboard utama menyajikan kartu statistik dan grafik perbandingan bulanan pengisian vs distribusi menggunakan Chart.js yang diperbarui otomatis setiap 30 detik melalui AJAX polling ke /api/chart-data dan /api/stats, serta dilengkapi paket php-mqtt/laravel-client untuk kebutuhan komunikasi MQTT.",
+    "featured": true,
+    "status": "completed",
+    "date": "2025-12-29",
+    "tags": [
+      "Laravel",
+      "PHP",
+      "Tailwind CSS",
+      "JavaScript",
+      "IoT ESP32",
+      "MariaDB"
+    ],
+    "thumbnail": "/uploads/webdev/padipeduli-hero.png",
+    "images": [
+      "/uploads/webdev/padipeduli-hero.png"
+    ],
+    "credits": [
+      {
+        "url": "https://github.com/iFadkoko",
+        "name": "iFadkoko",
+        "role": "Full-Stack & IoT Developer"
+      }
+    ],
+    "order": 14,
+    "webMeta": {
+      "stack": [
+        "Tailwind CSS",
+        "JavaScript",
+        "REST API",
+        "MariaDB",
+        "GitHub"
+      ],
+      "repoUrl": "https://github.com/iFadkoko/PADIPEDULI",
+      "architecture": "Client & Admin UI (Laravel 12 Blade + Tailwind CSS v4 + Alpine.js + Chart.js AJAX Polling 30s) <-> Application & Auth Layer (Laravel Breeze Session Auth + Sanctum + REST Controllers: homeController, chartController, donaturController, penerimaController, pengisianController, distribusiController) <-> IoT Hardware Gateway (ESP32 RFID Reader POST /api/rfid-check -> Validasi Penerima & Hitung Durasi Servo nominal_beras * 15000 ms + php-mqtt/laravel-client) <-> Database Layer (SQLite via Eloquent ORM: tabel donaturs, penerimas, pengisians, distribusis, users).",
+      "metrics": [],
+      "highlights": [
+        "Integrasi langsung ESP32 RFID melalui endpoint REST API /api/rfid-check untuk validasi kartu penerima, pencatatan distribusi otomatis, dan kalkulasi durasi servo dispenser.",
+        "Dashboard statistik dan grafik bulanan pengisian vs distribusi berbasis Chart.js dengan pembaruan AJAX real-time setiap 30 detik tanpa reload halaman.",
+        "Manajemen CRUD terpadu untuk keanggotaan donatur (UID RFID), penerima bantuan (NIK, RFID, kuota kg), pengisian stok beras, dan log distribusi.",
+        "Dibangun dengan Laravel 12, PHP 8.2, Tailwind CSS v4, Alpine.js, SQLite, Laravel Breeze/Sanctum, serta dukungan php-mqtt/laravel-client."
+      ]
     }
   }
 ]

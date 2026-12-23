@@ -14,7 +14,7 @@ declare global {
 }
 
 const WELCOME_MESSAGE =
-  "Thank you for stopping by my website. I truly appreciate your interest and the time you've taken to visit.";
+  "Thank you for Visiting my website. I truly appreciate your interest and the time you've taken to visit.";
 
 export function WelcomeIntro() {
   const [mounted, setMounted] = useState(true);
@@ -82,9 +82,8 @@ export function WelcomeIntro() {
       aria-modal="true"
       aria-label="Welcome"
       onClick={dismiss}
-      className={`fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-black px-6 transition-opacity duration-700 ease-out ${
-        fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
-      }`}
+      className={`fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-black px-6 transition-opacity duration-700 ease-out ${fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
     >
       <BlurText
         text={WELCOME_MESSAGE}
