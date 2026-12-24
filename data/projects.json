@@ -700,37 +700,55 @@
   {
     "id": "proj-87c14397",
     "slug": "website-peminjaman-buku-with-laravel-rust",
-    "title": "Website peminjaman buku with Laravel-rust",
-    "subtitle": "",
+    "title": "Perpus.site — Sistem Peminjaman Buku (Laravel-Rust)",
+    "subtitle": "Porting Aplikasi Perpustakaan ke Rust + Inertia React 19 & Tailwind CSS 4",
     "category": "webdev",
-    "summary": "Website peminjaman buku with Laravel-rust",
-    "description": "",
+    "summary": "Implementasi ulang sistem informasi perpustakaan Politeknik Pajajaran dari Laravel PHP ke Rust (laravel-rust) dengan Inertia.js React 19, TypeScript, dan Tailwind CSS 4 untuk katalog buku, e-book, dan sirkulasi peminjaman.",
+    "description": "Perpus.site versi Rust ini adalah proyek migrasi dan perbandingan arsitektur dari aplikasi perpustakaan Politeknik Pajajaran (sebelumnya Laravel 11 PHP + Blade) ke ekosistem Rust menggunakan framework laravel-rust. Seluruh perilaku inti perpustakaan dipertahankan secara konsisten dalam bahasa Indonesia untuk dua peran utama: Mahasiswa/User dan Admin.\\n\\nPengguna dapat menjelajahi katalog buku cetak dan e-book, memfilter kategori, mengajukan peminjaman, serta memantau status pengembalian. Sementara itu, Admin mengelola inventaris buku, e-book, data anggota (NIM & prodi), persetujuan peminjaman, dan verifikasi pengembalian melalui panel khusus yang dilindungi autentikasi & role middleware di sisi server.",
     "featured": true,
     "status": "in-progress",
     "date": "2026-12-23",
-    "tags": [],
+    "tags": [
+      "Rust",
+      "Laravel-Rust",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "PostgreSQL",
+      "Redis"
+    ],
     "thumbnail": "/samples/web-portfolio-engine.svg",
     "images": [],
     "credits": [
       {
+        "url": "https://github.com/iFadkoko",
         "name": "Muhamad Fadli Firdaus",
-        "role": "Solo",
-        "url": "https://github.com/iFadkoko"
+        "role": "Solo Full-Stack Developer"
       }
     ],
     "order": 10,
     "webMeta": {
       "stack": [
-        "Laravel-Rust",
+        "Rust",
         "React",
         "TypeScript",
         "Tailwind CSS",
-        "SQLite"
+        "Vite",
+        "PostgreSQL",
+        "Redis",
+        "GitHub"
       ],
-      "repoUrl": "https://github.com/iFadkoko/Perpustsite-clone-with-laravel-rust",
-      "architecture": "",
+      "highlights": [
+        "Migrasi penuh aplikasi perpustakaan dari Laravel PHP ke Rust (laravel-rust + Tokio + mimalloc)",
+        "Frontend modern berbasis Inertia.js + React 19 + TypeScript + Tailwind CSS 4 (Vite)",
+        "Sistem sirkulasi peminjaman terstruktur (request → pinjam → kembali) lengkap dengan stok & denda",
+        "Katalog buku fisik & e-book dengan filter kategori, detail buku, serta dukungan upload cover",
+        "Autentikasi & otorisasi berbasis role (User & Admin) dengan middleware server-side dan panel manajemen lengkap"
+      ],
       "metrics": [],
-      "highlights": []
+      "architecture": "Backend dibangun dengan Rust (edition 2024, crate laravel-rust + Tokio async runtime + allocator mimalloc) yang memisahkan routes, HTTP handlers, middleware role (user/admin), models (User, Buku, Ebook, Peminjaman), migrasi SQL, dan background queue worker. Frontend menggunakan Inertia.js + React 19 + TypeScript + Tailwind CSS 4 yang dibundle dengan Vite sehingga pengalaman SPA tetap mulus tanpa perlu membangun REST client terpisah. Skema database relasional mendukung PostgreSQL/SQLite dengan foreign key dan index pada status peminjaman, kategori, ISBN, dan NIM.",
+      "repoUrl": "https://github.com/iFadkoko/Perpustsite-clone-with-laravel-rust"
     }
   },
   {
@@ -793,7 +811,7 @@
       "OpenVINO",
       "TensorRT"
     ],
-    "thumbnail": "/uploads/webdev/fireguard-ai-hero.png",
+    "thumbnail": "/uploads/webdev/1798127030370-screenshot-2026-12-24-195321.png",
     "images": [
       "/uploads/webdev/fireguard-ai-hero.png",
       "/uploads/webdev/fireguard-ai-feature-1.png",
@@ -832,25 +850,27 @@
   {
     "id": "web-handvision",
     "slug": "handvision",
-    "title": "HandVision",
-    "subtitle": "Real-Time Hand Tracking & Gesture Recognition Desktop App",
+    "title": "HandVision Studio",
+    "subtitle": "Dual-Cursor Virtual Mouse & GPU Hand Tracking Desktop Studio",
     "category": "webdev",
-    "summary": "Aplikasi desktop Windows x64 (.NET 9 WPF + Python) untuk pelacakan tangan 21-titik dan pengenalan gestur secara real-time menggunakan MediaPipe Tasks API dan OpenCV melalui komunikasi TCP socket lokal.",
-    "description": "HandVision dibangun untuk menggabungkan keandalan antarmuka desktop native Windows (.NET 9 WPF) dengan kekuatan ekosistem Computer Vision Python (OpenCV, MediaPipe Tasks API, dan NumPy) dalam satu aplikasi yang mudah dijalankan. Melalui skrip build_release.ps1, runtime Python 3.12 embeddable beserta model hand_landmarker.task dibundel langsung bersama binary WPF self-contained sehingga pengguna tidak perlu mengonfigurasi environment Python secara manual.\n\nSaat engine dijalankan, klien C# WPF meluncurkan proses Python secara latar belakang dan terhubung ke server TCP lokal (127.0.0.1:9876). Engine Python menangkap frame webcam 640x480 via DirectShow, memproses pipeline koreksi warna 5-tahap (White Balance Kelvin / Gray-World Auto WB, Brightness & Contrast, Saturation, Hue Shift, serta Gamma LUT), lalu menjalankan inferensi HandLandmarker (maksimal 2 tangan, 21 landmark per tangan) untuk mengenali 10 jenis gestur dan status jari terangkat secara real-time.\n\nFrame hasil anotasi (skeleton berwarna per jari, titik landmark, bounding box sudut-L, dan HUD) dikirim kembali ke WPF bersama payload JSON telemetri menggunakan protokol biner berheader 8-byte ([JPEG_SIZE:4][JSON_SIZE:4]) dengan opsi TCP_NODELAY agar latensi tetap rendah. Seluruh pengaturan tampilan dan koreksi warna dikendalikan dua arah secara instan lewat perintah teks TCP dari antarmuka dark-mode 0px yang dilengkapi panel kontrol kiri-kanan collapsible serta log engine real-time.",
+    "summary": "Aplikasi desktop Windows x64 (.NET 8 WPF + Python) untuk pelacakan tangan 21-titik berakselerasi GPU (RTMPose-Hand ONNX DirectML & MediaPipe WebGPU) dengan overlay vektor native WPF dan Dual-Hand Dual-Cursor Virtual Mouse.",
+    "description": "HandVision Studio v2.1 hadir untuk mengatasi keterbatasan UI dan overlay pelacakan tangan konvensional dengan menggabungkan antarmuka desktop native Windows (.NET 8 WPF) bernuansa dark obsidian (#0A0D12) dan mesin Computer Vision Python yang dibundel mandiri. Seluruh landmark 21-titik kini dirender sebagai overlay vektor tajam langsung di atas frame bersih WPF dengan tiga preset visual (Studio Cyan, Minimal Mono, dan Biometric), dilengkapi panel Color Lab 5-tahap real-time, pilihan resolusi webcam MJPG (320×240 hingga 1920×1080 FHD), serta Engine Console Drawer collapsible dengan pengelompokan noise log XNNPACK.\n\nPada sisi pemrosesan AI, modul ai_backends.py menghadirkan arsitektur Dual GPU Engine yang dapat diganti langsung saat runtime tanpa restart: RTMPose-Hand (ONNX DirectML) yang memadukan detektor multi-tangan MediaPipe dengan refiner 21-keypoint RTMPose-m 256×256, MediaPipe (WebGPU D3D12), serta fallback MediaPipe (CPU XNNPACK). Geometri jari diperbarui menggunakan perhitungan jarak radial orientation-invariant sehingga gestur tangan menghadap atas maupun bawah (Scroll Up / Scroll Down) tetap akurat, lalu dialirkan bersama frame JPEG melalui socket TCP lokal (127.0.0.1:9876, TCP_NODELAY) dengan framing biner [JPEG_SIZE:4][JSON_SIZE:4].\n\nFitur unggulan v2.1 adalah Virtual Mouse dua tangan dengan dua kursor animasi independen (Hand 1 Cyan #38BDF8 dan Hand 2 Indigo #818CF8) pada overlay full-screen click-through DPI-aware (WS_EX_TRANSPARENT | WS_EX_NOACTIVATE) yang mendukung tiga gaya reticle (Neon Reticle, Orbital Cross, Minimal Ring). Dikendalikan melalui One-Euro Filter dan Win32 SendInput, sistem mengenali lima gestur per tangan (Index Point untuk gerak, Thumb+Index untuk klik kiri & hold-to-drag default 0,75 detik dengan anti-jump damping dan opsi Sticky Drag, Thumb+Middle untuk klik kanan, serta Palm Point Up/Down untuk scroll), lengkap dengan Companion Window right-docked 360×760 (bisa diciutkan ke Mini-HUD 280×56) dan global Esc kill-switch.",
     "featured": true,
     "status": "completed",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "tags": [
-      "Python",
-      "C# .NET 9",
+      "C# .NET 8",
       "WPF",
-      "OpenCV",
+      "Python",
+      "ONNX DirectML",
       "MediaPipe",
+      "OpenCV",
       "Computer Vision"
     ],
     "thumbnail": "/uploads/webdev/handvision-hero.png",
     "images": [
-      "/uploads/webdev/handvision-hero.png"
+      "/uploads/webdev/handvision-hero.png",
+      "/uploads/webdev/handvision-feature-1.png"
     ],
     "credits": [
       {
@@ -862,23 +882,24 @@
     "order": 12,
     "webMeta": {
       "stack": [
+        "C# (.NET 8 WPF)",
         "Python",
-        "C# (.NET 9 WPF)",
-        "OpenCV",
+        "ONNX DirectML",
         "MediaPipe",
+        "OpenCV",
         "NumPy",
         "TCP Socket",
         "GitHub"
       ],
       "highlights": [
-        "Arsitektur hybrid C# (.NET 9 WPF x64) + Python yang terhubung lewat TCP socket lokal berlatensi rendah (TCP_NODELAY) dengan framing biner JPEG + JSON.",
-        "Pelacakan hingga 2 tangan (21 landmark per tangan) menggunakan MediaPipe Tasks API (HandLandmarker) lengkap dengan deteksi 10 gestur (Fist, Open Palm, Peace, Rock, Thumbs Up, dll.) dan indikator status 5 jari (T/I/M/R/P).",
-        "Pipeline koreksi warna OpenCV/NumPy 5-tahap secara real-time: White Balance Kelvin (algoritma Tanner Helland) & Gray-World Auto WB, Brightness/Contrast, Saturation, Hue Shift, serta Gamma LUT.",
-        "Kontrol interaktif dua arah dari UI WPF (toggle Landmarks, Skeleton, Bounding Box, Mirror, Confidence Threshold, dan Reset Color) tanpa perlu me-restart kamera.",
-        "Skrip build_release.ps1 otomatis memaketkan aplikasi WPF self-contained beserta Embedded Python 3.12.10 dan model hand_landmarker.task menjadi distribusi standalone siap pakai."
+        "Dual GPU AI Engine yang dapat diganti live di RTX 2060 SUPER: RTMPose-Hand (ONNX DirectML 256×256 refiner + multi-hand ROI), MediaPipe (WebGPU D3D12), dan fallback MediaPipe (CPU XNNPACK).",
+        "Dual-Hand, Dual-Cursor Virtual Mouse dengan dua kursor animasi independen (Cyan #38BDF8 & Indigo #818CF8, 3 gaya reticle) pada overlay click-through DPI-aware, One-Euro Filter, dan Win32 SendInput.",
+        "Lima gestur per tangan dengan orientasi radial: Index Point (move + anti-jump damping), Thumb+Index (klik kiri & hold-to-drag configurable 0,20–1,50s, default 0,75s + Sticky Drag), Thumb+Middle (klik kanan), dan Palm Up/Down (scroll).",
+        "Companion Window right-docked 360×760 & Mini-HUD 280×56 dengan Always-on-Top pin, pratinjau ROI safe-zone live, indikator 5 gestur, progress bar hold-drag, serta global Esc kill-switch.",
+        "Studio UI v2.1 dark obsidian (#0A0D12) dengan overlay vektor native WPF (Studio Cyan / Minimal Mono / Biometric), Color Lab 5-tahap, resolusi webcam MJPG 320×240–1920×1080 FHD, dan paket standalone build_release.ps1."
       ],
       "metrics": [],
-      "architecture": "UI Layer (C# .NET 9 WPF x64 - Dark-Mode 0px Studio UI dengan Collapsible Left Control Panel, Camera Viewport, Right Tracking Telemetry & Finger Indicators, serta Engine Log) <-> Local IPC Layer (Bidirectional TCP Socket 127.0.0.1:9876 dengan TCP_NODELAY; Binary Frame Stream [JPEG_SIZE:4][JSON_SIZE:4][JPEG][JSON] dari Python ke WPF & Newline-Delimited Control Commands dari WPF ke Python) <-> Vision Engine (Python 3.12 + OpenCV DirectShow Capture -> 5-Stage Color Correction Pipeline -> MediaPipe Tasks HandLandmarker 21-Point Inference & Gesture Classifier -> Overlay Renderer) -> Distribution (PowerShell build_release.ps1 bundling .NET 9 self-contained win-x64 + Embedded Python 3.12.10 + hand_landmarker.task).",
+      "architecture": "WPF Studio & Virtual Mouse Layer (MainWindow, native vector OverlayRenderer, VirtualMouseWindow 360×760 / Mini-HUD 280×56, VirtualCursorOverlayWindow click-through DPI-aware dual cursor, VirtualMouseEngine + OneEuroFilter + Win32 SendInput) <-> Local TCP IPC (127.0.0.1:9876, TCP_NODELAY; binary stream [JPEG_SIZE:4][JSON_SIZE:4][JPEG][JSON] & 20 newline-delimited commands termasuk SET_RESOLUTION & SET_AI_ENGINE) <-> Python Vision & Dual GPU Engine (hand_tracker.py + ai_backends.py: OpenCV DirectShow MJPG 320p–1080p -> 5-Stage Color Correction -> RTMPOSE_GPU DirectML / MEDIAPIPE_GPU WebGPU / MEDIAPIPE_CPU -> orientation-invariant 21-point geometry & pinch metrics) -> Standalone Release (build_release.ps1 bundling .NET 8 self-contained win-x64 + Embedded Python 3.12 + hand_landmarker.task).",
       "repoUrl": "https://github.com/iFadkoko/HandVision"
     }
   },
