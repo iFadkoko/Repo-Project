@@ -42,7 +42,7 @@ export default async function CadDetailPage({
   if (!exists) notFound();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0D1117]">
+    <div className="flex min-h-screen flex-col bg-[#0E0D17] text-[#E5E0EF]">
       <WorkspaceNav active="cad" />
       <main className="flex-1">
         <CadWorkspace

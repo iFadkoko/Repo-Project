@@ -4,57 +4,106 @@
 
 @layer base {
   :root {
-    --bg-canvas: #0d1117;
-    --bg-surface: #14171d;
-    --bg-inset: #161b22;
-    --border-hairline: #21262d;
-    --border-strong: #30363d;
-    --text-primary: #f0f2f5;
-    --text-secondary: #8b949e;
-    --text-muted: #6e7681;
-    --accent: #2f81f7;
-    --font-sans: var(--font-manrope), 'Manrope', system-ui, -apple-system, sans-serif;
-    --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    /* Stitch Violet-Obsidian Surface Tokens */
+    --stitch-bg: #0e0d17;
+    --stitch-surface: #14121c;
+    --stitch-surface-low: #1c1a24;
+    --stitch-surface-container: #201e29;
+    --stitch-surface-high: #2b2933;
+    --stitch-surface-highest: #36333e;
+    --stitch-outline: #938ea2;
+    --stitch-outline-variant: #484556;
+    --stitch-primary: #c9bfff;
+    --stitch-primary-container: #6d4aff;
+    --stitch-secondary: #ada0f9;
+    --stitch-secondary-container: #302174;
+    --stitch-on-surface: #e5e0ef;
+    --stitch-on-surface-variant: #c9c4d9;
+
+    /* Semantic Aliases */
+    --bg-canvas: var(--stitch-bg);
+    --bg-surface: var(--stitch-surface);
+    --bg-inset: var(--stitch-surface-low);
+    --border-hairline: rgba(72, 69, 86, 0.45);
+    --border-strong: var(--stitch-outline-variant);
+    --text-primary: var(--stitch-on-surface);
+    --text-secondary: var(--stitch-on-surface-variant);
+    --text-muted: var(--stitch-outline);
+    --accent: var(--stitch-primary);
+  }
+
+  html {
+    scrollbar-gutter: stable;
   }
 
   html,
   body {
-    font-family: var(--font-sans);
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    font-family: var(--font-sans), 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--stitch-bg);
+    color: var(--stitch-on-surface);
     overflow-x: hidden;
   }
 
   code,
   pre,
   kbd {
-    font-family: var(--font-mono);
+    font-family: var(--font-mono), 'Red Hat Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@layer components {
+  .stitch-glass {
+    background-color: rgba(32, 30, 41, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(72, 69, 86, 0.42);
+  }
+
+  .stitch-glass-strong {
+    background-color: rgba(14, 13, 23, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .stitch-surface {
+    background-color: var(--stitch-surface);
+    border: 1px solid rgba(72, 69, 86, 0.38);
+  }
+
+  .stitch-stage-bg {
+    background: linear-gradient(
+      180deg,
+      rgba(48, 33, 116, 0.35) 0%,
+      rgba(14, 13, 23, 0.92) 55%,
+      rgba(109, 74, 255, 0.22) 100%
+    );
   }
 }
 
 /* Restrained Engineering Viewport Grids */
 .cad-grid-bg {
-  background-color: #0d1117;
+  background-color: #0e0d17;
   background-image:
-    linear-gradient(to right, rgba(139, 148, 158, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 148, 158, 0.07) 1px, transparent 1px),
-    linear-gradient(to right, rgba(139, 148, 158, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 148, 158, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 191, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 191, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(201, 191, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 191, 255, 0.022) 1px, transparent 1px);
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
 }
 
 .cad-grid-subtle {
   background-image:
-    linear-gradient(to right, rgba(139, 148, 158, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 148, 158, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 191, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 191, 255, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .blueprint-grid {
-  background-color: #0d1117;
+  background-color: #0e0d17;
   background-image:
-    linear-gradient(to right, rgba(47, 129, 247, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(47, 129, 247, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(109, 74, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 74, 255, 0.09) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -75,16 +124,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d1117;
+  background: #0e0d17;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #30363d;
+  background: #2b2933;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #484f58;
+  background: #484556;
 }
 
 .scrollbar-light::-webkit-scrollbar-track {

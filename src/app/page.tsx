@@ -18,9 +18,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75 sm:mt-5 sm:text-[17px]">
-            One clean space to inspect interactive 3D SolidCraft models, read
-            web architecture notes, and browse technical PDF &amp; CSV
-            documents.
+            A clean space to keep a few small things I've learned
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">

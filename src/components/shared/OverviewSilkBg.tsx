@@ -6,7 +6,12 @@ import Silk from '@/components/shared/Silk';
 const INTRO_DONE_EVENT = 'my-repo-intro-done';
 const FALLBACK_TIMEOUT_MS = 8000;
 
-export function OverviewSilkBg() {
+interface OverviewSilkBgProps {
+  /** Extra dark scrim opacity in percent (0-100), e.g. 75 for 75% darker */
+  dim?: number;
+}
+
+export function OverviewSilkBg({ dim = 0 }: OverviewSilkBgProps) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -53,6 +58,12 @@ export function OverviewSilkBg() {
       )}
       {/* Subtle bottom-left vignette for crisp text readability */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/20" />
+      {dim > 0 && (
+        <div
+          className="pointer-events-none absolute inset-0 bg-black"
+          style={{ opacity: Math.min(1, Math.max(0, dim / 100)) }}
+        />
+      )}
     </div>
   );
 }

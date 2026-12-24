@@ -14,7 +14,7 @@ declare global {
 }
 
 const WELCOME_MESSAGE =
-  "Thank you for Visiting my website. I truly appreciate your interest and the time you've taken to visit.";
+  "Thank you for visiting my website. I truly appreciate your interest and the time you've taken to visit.";
 
 export function WelcomeIntro() {
   const [mounted, setMounted] = useState(true);

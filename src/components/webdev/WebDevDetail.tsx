@@ -32,10 +32,10 @@ interface WebDevDetailProps {
 }
 
 const STATUS_DOT: Record<ProjectItem['status'], string> = {
-  completed: 'bg-[#3FB950]',
-  'in-progress': 'bg-[#D29922]',
-  concept: 'bg-[#2F81F7]',
-  archived: 'bg-[#6E7681]',
+  completed: 'bg-[#34D399]',
+  'in-progress': 'bg-[#FBBF24]',
+  concept: 'bg-[#C9BFFF]',
+  archived: 'bg-[#938EA2]',
 };
 
 const STATUS_LABEL: Record<ProjectItem['status'], string> = {
@@ -90,23 +90,34 @@ export function WebDevDetail({
   const activeImage = mediaList[activeMediaIndex] ?? project.thumbnail;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0D1117] text-[#F0F2F5]">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#0A0814] text-[#E5E0EF]">
+      {/* Tall Static Silk Background (scrolls naturally with the full page) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/silk-bg.webp"
+          alt=""
+          className="h-full w-full object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/35 to-black/60" />
+      </div>
+
       <WorkspaceNav active="webdev" />
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-        {/* 1. Breadcrumb, Title, Meta & Action Buttons */}
+      <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 pt-[88px] pb-10 sm:px-6 sm:pt-[100px] md:pt-[108px] md:pb-14">
+        {/* 1. Back Navigation, Title, Meta & Action Pills */}
         <header>
           <Link
             href="/webdev"
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#8B949E] transition-colors hover:text-[#F0F2F5]"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12.5px] font-medium text-[#C9C4D9] transition-colors duration-150 ease-out hover:border-white/30 hover:bg-white/[0.12] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Kembali ke Web &amp; App Dev</span>
           </Link>
 
           <div className="mt-6">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] text-[#8B949E]">
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#21262D] bg-[#14171D] px-2 py-0.5 text-[11px] text-[#C9D1D9]">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] text-[#938EA2]">
+              <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[11px] text-white">
                 <span
                   className={cn(
                     'h-1.5 w-1.5 rounded-full',
@@ -115,30 +126,30 @@ export function WebDevDetail({
                 />
                 {STATUS_LABEL[project.status]}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#6E7681]">
+              <span className="inline-flex items-center gap-1.5 text-[#938EA2]">
                 <Calendar className="h-3.5 w-3.5" />
                 {formatDateID(project.date)}
               </span>
             </div>
 
-            <h1 className="mt-3 text-[28px] font-semibold leading-tight tracking-tight text-[#F0F2F5] sm:text-[32px]">
+            <h1 className="mt-3.5 font-display text-[28px] leading-[1.18] tracking-[-0.02em] text-white sm:text-[36px]">
               {project.title}
             </h1>
 
             {project.subtitle ? (
-              <p className="mt-2 text-[15px] leading-relaxed text-[#8B949E]">
+              <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-[#C9C4D9]">
                 {project.subtitle}
               </p>
             ) : null}
 
-            {(liveUrl || repoUrl) ? (
+            {liveUrl || repoUrl ? (
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 {liveUrl ? (
                   <a
                     href={liveUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#F0F2F5] px-4 py-2 text-[13px] font-medium text-[#0D1117] transition-colors hover:bg-white"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#0D1117] transition-colors duration-150 ease-out hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
                   >
                     <span>Live Preview</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -149,11 +160,11 @@ export function WebDevDetail({
                     href={repoUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 rounded-[6px] border border-[#30363D] bg-[#161B22] px-4 py-2 text-[13px] font-medium text-[#F0F2F5] transition-colors hover:border-[#8B949E]/60 hover:bg-[#1C2128]"
+                    className="inline-flex items-center gap-2 rounded-[10px] border border-white/15 bg-white/[0.08] px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors duration-150 ease-out hover:border-white/30 hover:bg-white/[0.15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
                   >
                     <TechIcon name="GitHub" size={15} />
                     <span>GitHub Repo</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#8B949E]" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#C9C4D9]" />
                   </a>
                 ) : null}
               </div>
@@ -164,21 +175,21 @@ export function WebDevDetail({
         {/* 2. Preview Showcase */}
         {activeImage ? (
           <section className="mt-8 sm:mt-10" aria-label="Preview Showcase">
-            <div className="group relative overflow-hidden rounded-[8px] border border-[#21262D] bg-[#14171D]">
+            <div className="group relative overflow-hidden rounded-[10px] border border-white/15 bg-[#14121C] p-2 sm:p-2.5">
               <button
                 type="button"
                 onClick={() => setLightboxIndex(activeMediaIndex)}
-                className="block w-full cursor-zoom-in text-left focus:outline-none"
+                className="relative block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#0E0D17] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
                 aria-label="Buka preview layar penuh"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={activeImage}
                   alt={project.title}
-                  className="max-h-[540px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+                  className="max-h-[540px] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.01]"
                 />
-                <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#0D1117]/85 px-2.5 py-1 font-mono text-[11px] text-[#F0F2F5] opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                  <Maximize2 className="h-3.5 w-3.5" />
+                <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-[6px] border border-white/20 bg-[#0E0D17]/90 px-3 py-1 font-mono text-[11px] text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                  <Maximize2 className="h-3.5 w-3.5 text-[#C9BFFF]" />
                   <span>Full Screen</span>
                 </span>
               </button>
@@ -195,10 +206,10 @@ export function WebDevDetail({
                       type="button"
                       onClick={() => setActiveMediaIndex(idx)}
                       className={cn(
-                        'relative h-16 w-28 shrink-0 overflow-hidden rounded-[6px] border bg-[#14171D] transition-all',
+                        'relative h-16 w-28 shrink-0 overflow-hidden rounded-[6px] border bg-[#14121C] transition-all duration-150',
                         isActive
-                          ? 'border-[#2F81F7] opacity-100'
-                          : 'border-[#21262D] opacity-60 hover:border-[#30363D] hover:opacity-100'
+                          ? 'border-white opacity-100'
+                          : 'border-white/15 opacity-60 hover:border-white/35 hover:opacity-100'
                       )}
                       aria-label={`Tampilkan preview ${idx + 1}`}
                     >
@@ -216,53 +227,58 @@ export function WebDevDetail({
           </section>
         ) : null}
 
-        {/* 3. Arsitektur & Tech Stack */}
-        <section className="mt-10 border-t border-[#21262D] pt-8 sm:mt-12 sm:pt-10">
-          <h2 className="text-[20px] font-semibold tracking-tight text-[#F0F2F5]">
+        {/* 3. Architecture & Official Tech Stack */}
+        <section className="mt-10 border-t border-white/10 pt-8 sm:mt-12 sm:pt-10">
+          <h2 className="font-display text-[22px] tracking-[-0.01em] text-white sm:text-[24px]">
             Arsitektur &amp; Tech Stack
           </h2>
 
-          {/* Visual Row of Official Tech Icons */}
+          {/* Official Tech Stack Row */}
           {stack.length > 0 ? (
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2">
               {stack.map((tech) => (
-                <TechBadge key={tech} name={tech} size="md" />
+                <TechBadge
+                  key={tech}
+                  name={tech}
+                  size="md"
+                  className="rounded-[6px] border-white/15 bg-white/[0.06] px-3 py-1.5 text-white hover:border-white/30"
+                />
               ))}
             </div>
           ) : null}
 
-          {/* Penjelasan Arsitektur (Editorial Blog Prose) */}
-          <div className="mt-7 space-y-5">
+          {/* Architecture & Editorial Prose */}
+          <div className="mt-7 space-y-6">
             {architecture ? (
-              <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-5">
-                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#6E7681]">
+              <div className="rounded-[10px] border border-white/12 bg-[#14121C] p-5 sm:p-6">
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C9BFFF]">
                   Pola Arsitektur
                 </div>
-                <p className="mt-2 text-[14px] font-medium leading-relaxed text-[#F0F2F5]">
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#E5E0EF]">
                   {architecture}
                 </p>
               </div>
             ) : null}
 
-            <div className="space-y-4 text-[15px] leading-[1.8] text-[#C9D1D9]">
+            <div className="space-y-4 text-[15px] leading-[1.8] text-[#E5E0EF]">
               {project.summary ? <p>{project.summary}</p> : null}
               {project.description && project.description !== project.summary ? (
-                <p className="text-[#8B949E]">{project.description}</p>
+                <p className="text-[#C9C4D9]">{project.description}</p>
               ) : null}
             </div>
 
             {highlights.length > 0 ? (
-              <div className="pt-2">
-                <h3 className="text-[14px] font-semibold text-[#F0F2F5]">
+              <div className="rounded-[10px] border border-white/12 bg-[#14121C] p-5 sm:p-6">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#938EA2]">
                   Highlight Teknis
                 </h3>
-                <ul className="mt-3 space-y-2.5">
+                <ul className="mt-3.5 space-y-2.5">
                   {highlights.map((item, idx) => (
                     <li
                       key={`${item}-${idx}`}
-                      className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[#8B949E]"
+                      className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[#C9C4D9]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3FB950]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C9BFFF]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -274,25 +290,25 @@ export function WebDevDetail({
 
         {/* 4. Credits */}
         {project.credits && project.credits.length > 0 ? (
-          <section className="mt-10 border-t border-[#21262D] pt-8 sm:mt-12">
+          <section className="mt-10 border-t border-white/10 pt-8 sm:mt-12">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#8B949E]" />
-              <h2 className="text-[16px] font-semibold tracking-tight text-[#F0F2F5]">
+              <Users className="h-4 w-4 text-[#C9BFFF]" />
+              <h2 className="font-display text-[19px] tracking-[-0.01em] text-white">
                 Credits
               </h2>
             </div>
 
-            <ul className="mt-4 divide-y divide-[#21262D] rounded-[8px] border border-[#21262D] bg-[#14171D]">
+            <ul className="mt-4 divide-y divide-white/10 rounded-[10px] border border-white/12 bg-[#14121C]">
               {project.credits.map((credit, idx) => (
                 <li
                   key={`${credit.name}-${idx}`}
-                  className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5"
                 >
                   <div>
-                    <div className="text-[14px] font-medium text-[#F0F2F5]">
+                    <div className="text-[14px] font-medium text-white">
                       {credit.name}
                     </div>
-                    <div className="text-[12px] text-[#8B949E]">
+                    <div className="text-[12px] text-[#938EA2]">
                       {credit.role}
                     </div>
                   </div>
@@ -301,7 +317,7 @@ export function WebDevDetail({
                       href={credit.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1 font-mono text-[12px] text-[#2F81F7] hover:underline"
+                      className="inline-flex items-center gap-1 rounded-[8px] border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[11.5px] text-white transition-colors hover:border-white/30 hover:bg-white/[0.12]"
                     >
                       <span>Profile</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
