@@ -484,6 +484,129 @@
     }
   },
   {
+    "id": "proj-f4ba3a83",
+    "slug": "sop-produksi-qa-teknik",
+    "title": "SOP Produksi, Dokumentasi CAD & QA Teknik",
+    "subtitle": "Standard Operating Procedure — ISO-9001:2015 (PDF 2 Halaman)",
+    "category": "admin-docs",
+    "summary": "Dokumen PDF standar operasional untuk penamaan file CAD, kontrol revisi (Rev A → C), matriks persetujuan rilis, dan checklist inspeksi QA workshop.",
+    "description": "Prosedur operasional baku resmi dalam format PDF siap cetak yang mengatur kualitas model 3D SolidCraft, toleransi ISO 2768, parameter ekspor GLB/STL, serta kriteria inspeksi dimensi sebelum masuk proses fabrikasi CNC.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-12",
+    "tags": [
+      "PDF",
+      "SOP",
+      "ISO-9001",
+      "QA Teknik",
+      "CAD Control"
+    ],
+    "thumbnail": "/samples/office-word-sop.svg",
+    "images": [
+      "/samples/office-word-sop.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Author & Mechanical QA Lead"
+      }
+    ],
+    "downloadUrl": "/docs/sop-produksi-qa-teknik.pdf",
+    "order": 7,
+    "officeMeta": {
+      "appType": "pdf",
+      "docCode": "SOP-ENG-014",
+      "version": "3.0",
+      "author": "Raka Pratama",
+      "department": "Mechanical Engineering & QA",
+      "fileUrl": "/docs/sop-produksi-qa-teknik.pdf",
+      "fileSize": "6.9 KB",
+      "pageCount": 2
+    }
+  },
+  {
+    "id": "proj-df942690",
+    "slug": "ringkasan-arsitektur-my-repo",
+    "title": "Ringkasan Arsitektur Sistem My Repo v3",
+    "subtitle": "Engineering Brief — Dual-Mode Storage & Static CDN (PDF 2 Halaman)",
+    "category": "admin-docs",
+    "summary": "Dokumen brief arsitektur teknis My Repo v3 mencakup peta 3 workspace, pola SQLite + JSON auto-sync, optimasi GLB/STL, dan pipeline zero-leak static export.",
+    "description": "Ringkasan teknis dalam format PDF yang mendokumentasikan struktur sistem My Repo v3, target performa aset 3D WebGL, serta alur build statis terverifikasi menuju Netlify CDN.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-12",
+    "tags": [
+      "PDF",
+      "Architecture",
+      "Next.js",
+      "SQLite",
+      "Engineering Brief"
+    ],
+    "thumbnail": "/samples/office-word-sop.svg",
+    "images": [
+      "/samples/office-word-sop.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "System Architect"
+      }
+    ],
+    "downloadUrl": "/docs/ringkasan-arsitektur-my-repo.pdf",
+    "order": 8,
+    "officeMeta": {
+      "appType": "pdf",
+      "docCode": "ARC-WEB-003",
+      "version": "3.0",
+      "author": "Raka Pratama",
+      "department": "Web Architecture & DevOps",
+      "fileUrl": "/docs/ringkasan-arsitektur-my-repo.pdf",
+      "fileSize": "5.5 KB",
+      "pageCount": 2
+    }
+  },
+  {
+    "id": "proj-d10866c6",
+    "slug": "rab-bom-fabrikasi-2026",
+    "title": "RAB & Bill of Materials Fabrikasi 2026",
+    "subtitle": "Master CSV Estimasi Biaya Komponen & Material (10 Baris)",
+    "category": "admin-docs",
+    "summary": "Tabel CSV terstruktur berisi 10 item komponen fabrikasi WRC Steering Wheel, Electric Guitar Body, dan Precision Spur Gear lengkap dengan material, kuantitas, harga satuan, dan status.",
+    "description": "Dataset UTF-8 CSV siap impor ke spreadsheet maupun ERP bengkel untuk memantau rincian biaya material (IDR), nomor part, dan status persetujuan pengadaan tahun 2026.",
+    "featured": true,
+    "status": "completed",
+    "date": "2026-03-11",
+    "tags": [
+      "CSV",
+      "BOM",
+      "RAB",
+      "Costing",
+      "Fabrikasi"
+    ],
+    "thumbnail": "/samples/office-excel-master.svg",
+    "images": [
+      "/samples/office-excel-master.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "Manufacturing & Cost Engineer"
+      }
+    ],
+    "downloadUrl": "/docs/rab-bom-fabrikasi-2026.csv",
+    "order": 9,
+    "officeMeta": {
+      "appType": "csv",
+      "docCode": "BOM-FAB-2026",
+      "version": "2.1",
+      "author": "Raka Pratama",
+      "department": "Production & Procurement",
+      "fileUrl": "/docs/rab-bom-fabrikasi-2026.csv",
+      "fileSize": "1.0 KB",
+      "rowCount": 10
+    }
+  },
+  {
     "id": "proj-d5f2ac26",
     "slug": "prototype-drone",
     "title": "Prototype Drone",
@@ -632,6 +755,47 @@
     }
   },
   {
+    "id": "proj-571d291e",
+    "slug": "daftar-model-cad-stl-glb",
+    "title": "Daftar Katalog Model CAD (STL & GLB)",
+    "subtitle": "Inventaris Aset 3D SolidCraft — Dimensi, Bodies & Ukuran File (CSV)",
+    "category": "admin-docs",
+    "summary": "Katalog CSV resmi berisi spesifikasi teknis seluruh model 3D di My Repo: WRC Steering Wheel, Electric Guitar Body, dan Precision Spur Gear beserta jumlah solid bodies, triangles, serta ukuran GLB & STL.",
+    "description": "Register aset 3D dalam format CSV UTF-8 sebagai acuan sinkronisasi antara repositori model public/models/ dan dokumentasi portofolio 3D Design.",
+    "featured": false,
+    "status": "completed",
+    "date": "2026-03-10",
+    "tags": [
+      "CSV",
+      "CAD Catalog",
+      "GLB",
+      "STL",
+      "SolidCraft"
+    ],
+    "thumbnail": "/samples/office-excel-master.svg",
+    "images": [
+      "/samples/office-excel-master.svg"
+    ],
+    "credits": [
+      {
+        "name": "Raka Pratama",
+        "role": "3D CAD Asset Manager"
+      }
+    ],
+    "downloadUrl": "/docs/daftar-model-cad-stl-glb.csv",
+    "order": 10,
+    "officeMeta": {
+      "appType": "csv",
+      "docCode": "CAT-CAD-003",
+      "version": "1.2",
+      "author": "Raka Pratama",
+      "department": "3D CAD Engineering",
+      "fileUrl": "/docs/daftar-model-cad-stl-glb.csv",
+      "fileSize": "0.4 KB",
+      "rowCount": 3
+    }
+  },
+  {
     "id": "web-fireguard-ai",
     "slug": "fireguard-ai",
     "title": "FireGuard AI",
@@ -760,11 +924,11 @@
       "WebGL",
       "Tailwind CSS"
     ],
-    "thumbnail": "/uploads/webdev/editorial-book-portfolio-hero.png",
+    "thumbnail": "/uploads/webdev/1798156654054-screenshot-2026-12-25-065540.png",
     "images": [
-      "/uploads/webdev/editorial-book-portfolio-hero.png",
-      "/uploads/webdev/editorial-book-portfolio-feature-1.png",
-      "/uploads/webdev/editorial-book-portfolio-feature-2.png"
+      "/uploads/webdev/book3.png",
+      "/uploads/webdev/book2.png",
+      "/uploads/webdev/book4.png"
     ],
     "credits": [
       {
@@ -785,7 +949,6 @@
         "GitHub",
         "Netlify"
       ],
-      "liveUrl": "",
       "repoUrl": "https://github.com/iFadkoko/Portofolio-book-theme",
       "architecture": "Client UI Shell (Next.js 16 Static Export + React 19 + Framer Motion + 6 Chapter Pages & Orientation/Preload Gate) -> 3D Book Engine (BookSceneWrapper SSR-disabled dynamic import -> BookScene R3F Canvas + OrbitControls + ProjectedBookBounds 2D screen-rect projection) -> Blender STL Geometry Pipeline (STLLoader memuat 5 part binary .stl dengan mergeVertices & box-projected UVs + shared MeshStandardMaterial & 6 tekstur kertas .webp) -> Adaptive GPU & Deployment (useGraphicsProfile + Drei PerformanceMonitor + visibilitychange pause -> static out/ bundle di-deploy ke Netlify dengan cache header immutable).",
       "metrics": [],
@@ -817,7 +980,7 @@
       "IoT ESP32",
       "MariaDB"
     ],
-    "thumbnail": "/uploads/webdev/padipeduli-hero.png",
+    "thumbnail": "/uploads/webdev/1798156241777-screenshot-2026-12-25-064823.png",
     "images": [
       "/uploads/webdev/padipeduli-hero.png"
     ],

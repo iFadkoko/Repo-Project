@@ -8,6 +8,8 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const docs = await getProjectsByCategory('admin-docs');
+  // Static export fails on an empty list, so fall back to a placeholder that 404s.
+  if (docs.length === 0) return [{ slug: '__empty' }];
   return docs.map((doc) => ({ slug: doc.slug }));
 }
 

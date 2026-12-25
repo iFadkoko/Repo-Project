@@ -8,6 +8,8 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const cadProjects = await getProjectsByCategory('cad');
+  // Static export fails on an empty list, so fall back to a placeholder that 404s.
+  if (cadProjects.length === 0) return [{ slug: '__empty' }];
   return cadProjects.map((project) => ({ slug: project.slug }));
 }
 

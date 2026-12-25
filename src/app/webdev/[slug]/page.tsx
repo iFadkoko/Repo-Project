@@ -12,6 +12,8 @@ export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const projects = await getProjectsByCategory('webdev');
+  // Static export fails on an empty list, so fall back to a placeholder that 404s.
+  if (projects.length === 0) return [{ slug: '__empty' }];
   return projects.map((project) => ({ slug: project.slug }));
 }
 
