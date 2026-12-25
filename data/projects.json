@@ -433,13 +433,13 @@
     "id": "web-whitelist-app",
     "slug": "whitelist-app",
     "title": "WhiteList — Productivity App",
-    "subtitle": "Cross-Platform Calendar, Tasks & Focus Mode (Android & Windows)",
+    "subtitle": "Cross-Platform Calendar, Tasks & Focus Companion (Windows & Android)",
     "category": "webdev",
-    "summary": "Aplikasi produktivitas lintas platform (Android & Windows) berbasis Flutter yang menggabungkan kalender event, manajemen tugas berprioritas, dan Focus Timer dengan sinkronisasi Supabase + penyimpanan lokal.",
-    "description": "WhiteList adalah aplikasi produktivitas cross-platform yang dibangun dengan Flutter dan Dart untuk Android serta Windows Desktop. Aplikasi ini menyatukan tiga alur kerja harian utama dalam satu antarmuka yang bersih: penjadwalan event di kalender interaktif, daftar tugas terhubung langsung ke tiap event dengan indikator prioritas, serta Focus Mode untuk mencatat durasi dan penyelesaian sesi fokus.\\n\\nUntuk keandalan penggunaan harian, WhiteList mendukung penyimpanan lokal (SharedPreferences) sekaligus sinkronisasi cloud ke Supabase (PostgreSQL) yang bisa dikonfigurasi langsung dari layar pengaturan di dalam aplikasi. Tersedia juga tema Light & Dark Mode bawaan dengan tipografi Google Fonts.",
+    "summary": "Aplikasi produktivitas lintas platform (Windows Desktop & Android) berbasis Flutter dengan sistem desain Pure Obsidian & Luminous, kalender event berwarna, manajemen tugas interaktif, Focus Timer, 4 floating Companion HUD, serta sinkronisasi offline-first ke Supabase.",
+    "description": "WhiteList hadir untuk menyatukan tiga alur produktivitas harian—penjadwalan event kalender, pengelolaan tugas berprioritas, dan pencatatan sesi fokus (Pomodoro)—ke dalam satu ruang kerja bebas distraksi yang tetap berjalan instan meskipun tanpa koneksi internet.\n\nAntarmuka aplikasi beradaptasi secara responsif pada breakpoint 600px untuk melayani dua pengalaman native sekaligus. Di Windows Desktop, pengguna mendapatkan sidebar tonal Pure Obsidian tanpa garis batas 1px (No-Line Rule), grid kalender proporsional berindikator warna event, grafik ring progres harian berdasarkan prioritas, serta empat widget Floating Companion (Focus, Tasks, Schedule, dan Quick Capture via Ctrl+Shift+K) yang dapat digeser atau di-snap ke sudut ruang kerja. Di perangkat Mobile (< 600px), tata letak beralih ke navigasi bawah ergonomis, kartu agenda berwarna solid kontras tinggi, serta mode Swipeable Card Stack untuk menyelesaikan atau menunda tugas dengan satu sapuan jari.\n\nDari sisi rekayasa, seluruh aset tipografi Space Grotesk dan Inter dibundel secara lokal agar tampilan tetap tajam dan konsisten 100% saat offline. Lapisan data menerapkan pola offline-first melalui SharedPreferences yang dipadukan dengan SyncService dua arah ke database relasional Supabase (PostgreSQL), lengkap dengan halaman konfigurasi kredensial mandiri langsung dari dalam aplikasi.",
     "featured": true,
     "status": "completed",
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "tags": [
       "Flutter",
       "Dart",
@@ -448,15 +448,17 @@
       "Android",
       "Windows"
     ],
-    "thumbnail": "/samples/web-portfolio-engine.svg",
+    "thumbnail": "/uploads/webdev/whitelist-app-hero.png",
     "images": [
-      "/samples/web-portfolio-engine.svg"
+      "/uploads/webdev/whitelist-app-hero.png",
+      "/uploads/webdev/whitelist-app-feature-1.png",
+      "/uploads/webdev/whitelist-app-mobile.png"
     ],
     "credits": [
       {
-        "url": "https://github.com/iFadkoko",
-        "name": "iFadkoko",
-        "role": "App Developer & Architecture Designer"
+        "name": "Muhamad Fadli Firdaus",
+        "role": "Cross-Platform App Developer & UI/UX Designer",
+        "url": "https://github.com/iFadkoko"
       }
     ],
     "order": 4,
@@ -468,16 +470,17 @@
         "PostgreSQL",
         "GitHub"
       ],
-      "highlights": [
-        "Cross-platform Flutter (Android & Windows Desktop) dari satu codebase Dart",
-        "Kalender interaktif (table_calendar) terintegrasi langsung dengan daftar tugas & prioritas",
-        "Focus Mode dengan pelacakan durasi sesi dan riwayat penyelesaian (focus_sessions)",
-        "Sinkronisasi cloud Supabase (PostgreSQL) + penyimpanan lokal offline-first dengan layar setup mandiri",
-        "Mendukung Light Mode dan Dark Mode secara dinamis melalui SettingsProvider"
-      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/iFadkoko/WhiteListAPP",
+      "architecture": "UI & Responsive Shell Layer (Flutter Material 3 + Pure Obsidian & Luminous No-Line Design System + Bundled Space Grotesk & Inter Fonts + Breakpoint >= 600px Desktop Sidebar / < 600px Mobile Bottom Nav + CompanionOverlayHost dengan 4 Draggable/Snappable HUD: Focus, Tasks, Schedule, Quick Capture) -> Reactive State Layer (Provider / ChangeNotifier: CalendarProvider, EventProvider, TaskProvider, FocusProvider, SettingsProvider) -> Offline-First Service & Sync Layer (EventService, TaskService, FocusService mengutamakan LocalStorageService via SharedPreferences dan disinkronkan dua arah oleh SyncService) -> Cloud Persistence Layer (SupabaseService / PostgreSQL relasional: tabel events, tasks dengan FK event_id ON DELETE CASCADE, dan focus_sessions berindeks tanggal & started_at).",
       "metrics": [],
-      "architecture": "Arsitektur berlapis Flutter (Models -> Services -> Providers -> Screens/Widgets) menggunakan Provider untuk state management reaktif. Lapisan data memisahkan LocalStorageService (shared_preferences) dan SupabaseService (supabase_flutter + PostgreSQL) yang dikoordinasikan oleh SyncService. Skema database terdiri dari 3 tabel relasional: events, tasks (FK event_id ON DELETE CASCADE), dan focus_sessions dengan index pada tanggal dan waktu mulai.",
-      "repoUrl": "https://github.com/iFadkoko/WhiteListAPP"
+      "highlights": [
+        "Satu codebase Flutter & Dart responsif untuk Windows Desktop (>= 600px) dan Android Mobile (< 600px), lengkap dengan Swipeable Task Card Stack di mobile dan panel ring progres harian di desktop.",
+        "Sistem desain Pure Obsidian & Luminous (No-Line Rule) dengan bundling lokal penuh font Space Grotesk & Inter sehingga antarmuka konsisten 100% tanpa bergantung koneksi internet.",
+        "Empat widget Floating Companion interaktif (Focus Timer, Task Deck, Schedule, dan Quick Capture via pintasan Ctrl+Shift+K) yang dapat digeser bebas dan di-snap ke empat sudut layar.",
+        "Kalender bulanan proporsional (table_calendar) dengan indikator titik warna per event yang terhubung langsung ke checklist tugas berprioritas (High, Medium, Low) dan Focus Timer.",
+        "Arsitektur offline-first (SharedPreferences) dengan sinkronisasi cloud dua arah ke Supabase (PostgreSQL) yang bisa dikonfigurasi langsung melalui layar Supabase Setup di dalam aplikasi."
+      ]
     }
   },
   {
