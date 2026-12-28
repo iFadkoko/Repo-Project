@@ -28,13 +28,18 @@ export function Footer({ profile, settings, variant = 'dark' }: FooterProps) {
       className={cn(
         'border-t no-print',
         isLight
-          ? 'border-[#E5E7EB] bg-[#FFFFFF] text-[#57606A]'
-          : 'border-[#21262D] bg-[#0D1117] text-[#6E7681]'
+          ? 'border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] text-[#737373]'
+          : 'border-[rgba(237,237,237,0.08)] bg-[#141415] text-[#85858B]'
       )}
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 font-mono text-xs sm:flex-row sm:items-center sm:justify-between lg:px-6">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-6 py-6 font-mono text-[12px] leading-4 tabular-nums sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className={cn('font-medium', isLight ? 'text-[#1F2328]' : 'text-[#8B949E]')}>
+          <span
+            className={cn(
+              'font-medium',
+              isLight ? 'text-[#171717]' : 'text-[#EDEDED]'
+            )}
+          >
             {siteName}
           </span>
           <span aria-hidden="true">·</span>
@@ -51,8 +56,8 @@ export function Footer({ profile, settings, variant = 'dark' }: FooterProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                'transition-colors',
-                isLight ? 'hover:text-[#1F2328]' : 'hover:text-[#F0F2F5]'
+                'transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                isLight ? 'hover:text-[#171717]' : 'hover:text-[#EDEDED]'
               )}
             >
               {item.label}
@@ -63,8 +68,8 @@ export function Footer({ profile, settings, variant = 'dark' }: FooterProps) {
             target="_blank"
             rel="noreferrer noopener"
             className={cn(
-              'transition-colors',
-              isLight ? 'hover:text-[#1F2328]' : 'hover:text-[#F0F2F5]'
+              'transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
+              isLight ? 'hover:text-[#171717]' : 'hover:text-[#EDEDED]'
             )}
           >
             GitHub
@@ -72,8 +77,8 @@ export function Footer({ profile, settings, variant = 'dark' }: FooterProps) {
           <a
             href={`mailto:${email}`}
             className={cn(
-              'transition-colors',
-              isLight ? 'hover:text-[#1F2328]' : 'hover:text-[#F0F2F5]'
+              'transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
+              isLight ? 'hover:text-[#171717]' : 'hover:text-[#EDEDED]'
             )}
           >
             Email

@@ -27,7 +27,7 @@ export async function generateMetadata({
 
   if (!project || project.category !== 'webdev') {
     return {
-      title: 'Web & App Dev Project Not Found',
+      title: 'Proyek Tidak Ditemukan — Web & App Dev',
     };
   }
 

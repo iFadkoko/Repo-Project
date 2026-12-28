@@ -5,7 +5,7 @@ import BlurText from '@/components/shared/BlurText';
 
 const INTRO_DONE_EVENT = 'my-repo-intro-done';
 const HOLD_AFTER_COMPLETE_MS = 1100;
-const FADE_OUT_MS = 700;
+const FADE_OUT_MS = 350;
 
 declare global {
   interface Window {
@@ -82,7 +82,7 @@ export function WelcomeIntro() {
       aria-modal="true"
       aria-label="Welcome"
       onClick={dismiss}
-      className={`fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-black px-6 transition-opacity duration-700 ease-out ${fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
+      className={`fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-black px-6 transition-opacity duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
         }`}
     >
       <BlurText

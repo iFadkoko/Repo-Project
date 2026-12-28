@@ -101,14 +101,14 @@ export function OfficeWorkspace({
 
   if (!activeProject) {
     return (
-      <div className="flex min-h-screen flex-col bg-[#F3F4F6] text-[#1F2328]">
+      <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#171717]">
         <WorkspaceNav active="admin-docs" />
         <div className="mx-auto max-w-md px-6 py-24 text-center">
-          <h1 className="text-lg font-bold text-[#1F2328]">
+          <h1 className="text-[18px] font-semibold leading-6 text-[#171717]">
             Belum ada dokumen tersedia
           </h1>
-          <p className="mt-2 text-sm text-[#656D76]">
-            Tambahkan dokumen PDF atau CSV melalui panel lokal /admin.
+          <p className="mt-2 text-[14px] leading-5 text-[#525252]">
+            Tambahkan dokumen PDF atau CSV melalui panel lokal /admin
           </p>
         </div>
       </div>
@@ -133,9 +133,9 @@ export function OfficeWorkspace({
   ].filter(Boolean);
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-white">
-      {/* Minimal Text Filter Tabs: Semua · PDF · CSV with 2px Active Underline */}
-      <div className="border-b border-[#E5E7EB] px-3 pt-2.5">
+    <div className="flex h-full flex-col bg-[#FFFFFF]">
+      {/* Filter tabs: Semua · PDF · CSV with 2px active underline */}
+      <div className="border-b border-[rgba(23,23,23,0.08)] px-4 pt-3">
         <div
           role="tablist"
           aria-label="Filter tipe dokumen"
@@ -144,7 +144,7 @@ export function OfficeWorkspace({
           {FILTER_TABS.map((tab) => {
             const isActive = docFilter === tab.id;
             const underlineColor =
-              tab.id === 'all' ? '#1F2328' : DOC_THEMES[tab.id].color;
+              tab.id === 'all' ? '#171717' : DOC_THEMES[tab.id].color;
             return (
               <button
                 key={tab.id}
@@ -153,10 +153,10 @@ export function OfficeWorkspace({
                 aria-selected={isActive}
                 onClick={() => handleFilterClick(tab.id)}
                 className={cn(
-                  'relative -mb-px border-b-2 px-0.5 pb-2 pt-1 text-[12px] transition-colors',
+                  'relative -mb-px border-b-2 px-1 pb-2 pt-1 text-[13px] leading-5 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-1',
                   isActive
-                    ? 'font-semibold text-[#1F2328]'
-                    : 'border-transparent font-medium text-[#656D76] hover:text-[#1F2328]'
+                    ? 'font-semibold text-[#171717]'
+                    : 'border-transparent font-medium text-[#525252] hover:text-[#171717]'
                 )}
                 style={
                   isActive ? { borderBottomColor: underlineColor } : undefined
@@ -169,36 +169,39 @@ export function OfficeWorkspace({
         </div>
       </div>
 
-      {/* Compact Search Input */}
-      <div className="p-3 pb-2">
+      {/* Compact search input */}
+      <div className="p-4 pb-2">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#656D76]" />
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#737373]"
+            strokeWidth={1.5}
+          />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari dokumen..."
+            placeholder="Cari dokumen"
             aria-label="Cari dokumen"
-            className="h-8 w-full rounded-[6px] border border-[#D0D7DE] bg-[#F6F8FA] pl-8 pr-7 text-[12px] text-[#1F2328] placeholder:text-[#656D76] transition-colors focus:border-[#1F2328] focus:bg-white focus:outline-none"
+            className="h-9 w-full rounded-[8px] border border-[rgba(23,23,23,0.14)] bg-[#F4F4F5] pl-9 pr-8 text-[13px] text-[#171717] placeholder:text-[#737373] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#171717] focus:bg-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/25"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#656D76] hover:text-[#1F2328]"
+              className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-[4px] text-[#737373] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               aria-label="Hapus pencarian"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
           )}
         </div>
       </div>
 
-      {/* Clean Document List Rows */}
-      <div className="scrollbar-light flex-1 space-y-0.5 overflow-y-auto px-2 pb-4">
+      {/* Document list rows */}
+      <div className="scrollbar-light flex-1 space-y-1 overflow-y-auto px-3 pb-4 pt-1">
         {filteredProjects.length === 0 ? (
-          <p className="px-3 py-8 text-center text-xs text-[#656D76]">
-            Tidak ada dokumen yang cocok.
+          <p className="px-3 py-8 text-center text-[13px] leading-5 text-[#737373]">
+            Tidak ada dokumen yang cocok
           </p>
         ) : (
           filteredProjects.map((doc) => {
@@ -210,39 +213,43 @@ export function OfficeWorkspace({
                 key={doc.id}
                 type="button"
                 onClick={() => selectDocument(doc.slug)}
+                aria-current={isSelected ? 'page' : undefined}
                 className={cn(
-                  'relative flex w-full items-start gap-2.5 rounded-[6px] px-2.5 py-2 text-left transition-colors',
-                  isSelected ? 'bg-[#F3F4F6]' : 'hover:bg-[#F6F8FA]'
+                  'relative flex w-full items-start gap-2 rounded-[8px] px-3 py-2 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]',
+                  isSelected ? 'bg-[#F4F4F5]' : 'hover:bg-[#FAFAFA]'
                 )}
               >
-                {/* 2px Left Accent Bar on Active Row */}
+                {/* 2px left accent bar on active row */}
                 {isSelected && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-full"
+                    className="absolute bottom-2 left-0 top-2 w-[2px] rounded-[2px]"
                     style={{ backgroundColor: theme.color }}
                   />
                 )}
 
-                {/* Crisp 32x24 4px-radius PDF/CSV Pill Badge */}
+                {/* Quiet semantic 4px-radius PDF/CSV tag */}
                 <span
-                  className="mt-0.5 flex h-[24px] w-[32px] shrink-0 items-center justify-center rounded-[4px] font-mono text-[10px] font-bold tracking-[0.04em] text-white"
-                  style={{ backgroundColor: theme.color }}
+                  className="mt-0.5 inline-flex h-6 min-w-[36px] shrink-0 items-center justify-center rounded-[4px] px-1.5 font-mono text-[12px] font-semibold leading-none"
+                  style={{
+                    backgroundColor: theme.colorLight,
+                    color: theme.colorText,
+                  }}
                 >
                   {theme.badgeLabel}
                 </span>
 
-                {/* Title & Mono Subtitle */}
+                {/* Title & mono subtitle */}
                 <div className="min-w-0 flex-1">
                   <div
                     className={cn(
-                      'line-clamp-2 text-[13px] leading-[1.35] text-[#1F2328]',
+                      'line-clamp-2 text-[13px] leading-5 text-[#171717]',
                       isSelected ? 'font-semibold' : 'font-medium'
                     )}
                   >
                     {doc.title}
                   </div>
-                  <div className="mt-0.5 truncate font-mono text-[11px] text-[#656D76]">
+                  <div className="mt-1 truncate font-mono text-[12px] leading-4 text-[#737373] tabular-nums">
                     {getDocumentMonoSubtitle(doc)}
                   </div>
                 </div>
@@ -255,36 +262,36 @@ export function OfficeWorkspace({
   );
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#F3F4F6] text-[#1F2328]">
-      {/* 1 NAVIGASI SAJA: Shared Top Nav */}
+    <div className="flex h-screen flex-col overflow-hidden bg-[#FAFAFA] text-[#171717]">
+      {/* Single shared top navigation */}
       <WorkspaceNav active="admin-docs" />
 
-      {/* Split Workspace Filling Remaining Viewport */}
+      {/* Split workspace filling remaining viewport */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        {/* Left 268px Clean White Sidebar */}
-        <aside className="no-print hidden w-[268px] shrink-0 border-r border-[#E5E7EB] bg-white md:block">
+        {/* Left 264px white sidebar */}
+        <aside className="no-print hidden w-[264px] shrink-0 border-r border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] md:block">
           {sidebarContent}
         </aside>
 
-        {/* Mobile Document Drawer */}
+        {/* Mobile document drawer */}
         {mobileDrawerOpen && (
           <div className="no-print fixed inset-0 z-50 flex md:hidden">
             <div
-              className="fixed inset-0 bg-black/30 backdrop-blur-[1px]"
+              className="fixed inset-0 bg-black/25"
               onClick={() => setMobileDrawerOpen(false)}
             />
-            <aside className="relative z-10 flex h-full w-[268px] max-w-[85vw] flex-col border-r border-[#E5E7EB] bg-white shadow-xl">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] px-3 py-2.5">
-                <span className="text-xs font-semibold text-[#1F2328]">
-                  Daftar Dokumen ({filteredProjects.length})
+            <aside className="relative z-10 flex h-full w-[264px] max-w-[85vw] flex-col border-r border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+              <div className="flex items-center justify-between border-b border-[rgba(23,23,23,0.08)] px-4 py-3">
+                <span className="text-[13px] font-semibold leading-5 text-[#171717] tabular-nums">
+                  Daftar dokumen ({filteredProjects.length})
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="rounded-[4px] p-1 text-[#656D76] hover:bg-[#F3F4F6] hover:text-[#1F2328]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#525252] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F4F4F5] hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                   aria-label="Tutup daftar dokumen"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </div>
               <div className="min-h-0 flex-1">{sidebarContent}</div>
@@ -292,48 +299,51 @@ export function OfficeWorkspace({
           </div>
         )}
 
-        {/* Right Spacious Fluent 2 Stage */}
-        <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#F3F4F6]">
-          {/* Clean Compact Stage Header Bar */}
-          <header className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-white px-4 py-3 sm:px-6">
-            <div className="flex min-w-0 items-center gap-2.5">
+        {/* Right document stage */}
+        <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#FAFAFA]">
+          {/* Compact stage header bar */}
+          <header className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] px-4 py-3 sm:px-6">
+            <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#D0D7DE] bg-white px-2.5 text-xs font-medium text-[#1F2328] transition-colors hover:bg-[#F3F4F6] md:hidden"
+                className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-[rgba(23,23,23,0.14)] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#171717] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] md:hidden"
               >
-                <PanelLeft className="h-3.5 w-3.5" />
+                <PanelLeft className="h-4 w-4" strokeWidth={1.5} />
                 Dokumen
               </button>
 
               <span
-                className="hidden h-[24px] w-[32px] shrink-0 items-center justify-center rounded-[4px] font-mono text-[10px] font-bold tracking-[0.04em] text-white sm:flex"
-                style={{ backgroundColor: activeTheme.color }}
+                className="hidden h-6 min-w-[36px] shrink-0 items-center justify-center rounded-[4px] px-1.5 font-mono text-[12px] font-semibold leading-none sm:inline-flex"
+                style={{
+                  backgroundColor: activeTheme.colorLight,
+                  color: activeTheme.colorText,
+                }}
               >
                 {activeTheme.badgeLabel}
               </span>
 
               <div className="min-w-0">
-                <h1 className="truncate text-[14px] font-semibold leading-tight text-[#1F2328]">
+                <h1 className="truncate text-[14px] font-semibold leading-5 text-[#171717]">
                   {activeProject.title}
                 </h1>
-                <p className="mt-0.5 truncate font-mono text-[11px] text-[#656D76]">
+                <p className="mt-0.5 truncate font-mono text-[12px] leading-4 text-[#737373] tabular-nums">
                   {stageMetaParts.join(' · ')}
                 </p>
               </div>
             </div>
 
-            {/* Direct Action Buttons */}
+            {/* Direct action buttons */}
             <div className="flex shrink-0 items-center gap-2">
               {activeDocType === 'pdf' && activeFileUrl && (
                 <a
                   href={activeFileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#D0D7DE] bg-white px-3 text-xs font-medium text-[#1F2328] transition-colors hover:bg-[#F3F4F6]"
+                  className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-[rgba(23,23,23,0.14)] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#171717] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  Buka Tab Baru
+                  <ExternalLink className="h-4 w-4" strokeWidth={1.5} />
+                  Buka tab baru
                 </a>
               )}
 
@@ -341,27 +351,27 @@ export function OfficeWorkspace({
                 <a
                   href={activeFileUrl}
                   download={downloadFilename}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                  className="inline-flex h-8 items-center gap-2 rounded-[8px] px-3 text-[13px] font-medium text-white transition-opacity duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-1"
                   style={{ backgroundColor: activeTheme.color }}
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-4 w-4" strokeWidth={1.5} />
                   {activeTheme.downloadLabel}
                 </a>
               ) : (
                 <button
                   type="button"
                   disabled
-                  className="inline-flex h-8 cursor-not-allowed items-center gap-1.5 rounded-[6px] bg-[#9CA3AF] px-3 text-xs font-medium text-white opacity-70"
+                  className="inline-flex h-8 cursor-not-allowed items-center gap-2 rounded-[8px] bg-[#737373] px-3 text-[13px] font-medium text-white opacity-50"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-4 w-4" strokeWidth={1.5} />
                   {activeTheme.downloadLabel}
                 </button>
               )}
             </div>
           </header>
 
-          {/* Native Document Viewer Container */}
-          <div className="min-h-0 flex-1 overflow-hidden p-3 sm:p-5">
+          {/* Native document viewer container */}
+          <div className="min-h-0 flex-1 overflow-hidden p-4 sm:p-6">
             {activeDocType === 'pdf' ? (
               <PdfViewer key={activeProject.id} project={activeProject} />
             ) : (

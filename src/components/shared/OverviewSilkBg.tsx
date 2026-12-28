@@ -36,7 +36,7 @@ export function OverviewSilkBg({ dim = 0 }: OverviewSilkBgProps) {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 overflow-hidden bg-[#0A0814]"
+      className="fixed inset-0 z-0 overflow-hidden bg-[#0F0F10]"
     >
       {ready && (
         <Silk

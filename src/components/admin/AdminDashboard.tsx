@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Box,
-  Code2,
   Database,
   FileText,
   FolderKanban,
@@ -30,13 +29,11 @@ import { MediaLibrary } from './MediaLibrary';
 import { ProfileSettingsEditor } from './ProfileSettingsEditor';
 import { ProjectFormModal } from './ProjectFormModal';
 import {
-  CATEGORY_BADGE_CLASSES,
   CATEGORY_SHORT_LABELS,
   formatBytes,
   isDocUrl,
   isImageUrl,
   isModelUrl,
-  STATUS_BADGE_CLASSES,
   type AdminCategory,
   type AdminTab,
   type DocOfficeMeta,
@@ -74,6 +71,29 @@ const DEFAULT_SETTINGS: SiteSettings = {
   netlifySiteUrl: '',
   footerNote: '',
   drawingStandard: 'ISO',
+};
+
+const STATUS_META: Record<string, { label: string; dotClass: string; textClass: string }> = {
+  completed: {
+    label: 'Completed',
+    dotClass: 'bg-[#4CC38A]',
+    textClass: 'text-[#4CC38A]',
+  },
+  'in-progress': {
+    label: 'In progress',
+    dotClass: 'bg-[#D29922]',
+    textClass: 'text-[#D29922]',
+  },
+  concept: {
+    label: 'Concept',
+    dotClass: 'bg-[#85858B]',
+    textClass: 'text-[#A1A1A6]',
+  },
+  archived: {
+    label: 'Archived',
+    dotClass: 'bg-[#85858B]',
+    textClass: 'text-[#85858B]',
+  },
 };
 
 function toAdminCategory(cat: string): AdminCategory {
@@ -143,7 +163,7 @@ export function AdminDashboard() {
         setExportInfo(await expRes.json());
       }
     } catch {
-      notify('Gagal memuat data dari API lokal.', 'error');
+      notify('Gagal memuat data dari API lokal', 'error');
     } finally {
       setLoading(false);
     }
@@ -230,7 +250,7 @@ export function AdminDashboard() {
         body: JSON.stringify({ featured: nextValue }),
       });
       if (!res.ok) {
-        notify('Gagal memperbarui status featured.', 'error');
+        notify('Gagal memperbarui status featured', 'error');
         return;
       }
       const updated = (await res.json()) as ProjectItem;
@@ -238,12 +258,12 @@ export function AdminDashboard() {
       void refreshExportInfo();
       notify(
         nextValue
-          ? `"${updated.title}" dijadikan Featured.`
-          : `"${updated.title}" dihapus dari Featured.`,
+          ? `"${updated.title}" dijadikan Featured`
+          : `"${updated.title}" dihapus dari Featured`,
         'success'
       );
     } catch {
-      notify('Kesalahan jaringan.', 'error');
+      notify('Kesalahan jaringan', 'error');
     }
   };
 
@@ -255,15 +275,15 @@ export function AdminDashboard() {
         method: 'DELETE',
       });
       if (!res.ok) {
-        notify('Gagal menghapus proyek.', 'error');
+        notify('Gagal menghapus proyek', 'error');
         return;
       }
       setProjects((prev) => prev.filter((p) => p.id !== deleteTarget.id));
       void refreshExportInfo();
-      notify(`Proyek "${deleteTarget.title}" dihapus.`, 'success');
+      notify(`Proyek "${deleteTarget.title}" dihapus`, 'success');
       setDeleteTarget(null);
     } catch {
-      notify('Kesalahan jaringan saat menghapus.', 'error');
+      notify('Kesalahan jaringan saat menghapus', 'error');
     } finally {
       setDeleting(false);
     }
@@ -278,33 +298,36 @@ export function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0D1117] text-[#F0F2F5]">
+    <div className="min-h-screen bg-[#141415] text-[#EDEDED]">
       {/* Local-Only Status Strip */}
-      <div className="border-b border-[#21262D] bg-[#161B22] px-4 py-2">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-[#8B949E]">
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#D29922]" />
+      <div className="border-b border-[#EDEDED]/[0.08] bg-[#0F0F10]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-6 py-2.5 text-[12px] sm:px-8 lg:px-10">
+          <div className="flex items-center gap-2 text-[#A1A1A6]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#D29922]" strokeWidth={1.5} />
             <span>
-              Local Admin Mode — Otomatis dikecualikan dari static export{' '}
-              <code className="rounded-[4px] border border-[#30363D] bg-[#0D1117] px-1 py-0.5 font-mono text-[11px] text-[#F0F2F5]">
+              Local Admin Mode — dikecualikan dari static export{' '}
+              <code className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#19191B] px-1.5 py-0.5 font-mono text-[12px] text-[#EDEDED]">
                 out/
               </code>{' '}
-              di Netlify.
+              di Netlify
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-[4px] border border-[#30363D] bg-[#0D1117] px-2 py-0.5 font-mono text-[10px] font-medium uppercase text-[#8B949E]">
+            <span className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#19191B] px-2 py-1 font-mono text-[12px] text-[#85858B]">
               Driver:{' '}
-              <span className="text-[#79C0FF]">
+              <span className="text-[#EDEDED]">
                 {exportInfo?.storageDriver ?? settings.storageDriver}
               </span>
             </span>
             <button
               type="button"
               onClick={() => void loadAll()}
-              className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#0D1117] px-2.5 py-1 text-[11px] font-medium text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-1.5 text-[12px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
             >
-              <RefreshCw className={`h-3 w-3 text-[#8B949E] ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw
+                className={`h-4 w-4 text-[#A1A1A6] ${loading ? 'animate-spin' : ''}`}
+                strokeWidth={1.5}
+              />
               Sync
             </button>
           </div>
@@ -312,27 +335,28 @@ export function AdminDashboard() {
       </div>
 
       {/* Main Content Container */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {/* Header & Primer-style Tab Bar */}
-        <div className="mb-6 border-b border-[#21262D]">
-          <div className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <main className="mx-auto w-full max-w-[1440px] px-6 py-8 sm:px-8 lg:px-10">
+        {/* Header & Tab Bar */}
+        <div className="mb-6 border-b border-[#EDEDED]/[0.08]">
+          <div className="flex flex-col gap-4 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#6E7681]">
-                LOCAL CMS · SQLITE + JSON MIRROR
+              <p className="font-mono text-[12px] text-[#85858B]">
+                Local CMS · SQLite + JSON mirror
               </p>
-              <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#F0F2F5]">
+              <h1 className="mt-1 text-[28px] font-medium leading-[1.15] text-[#EDEDED]">
                 My Repo CMS Studio
               </h1>
-              <p className="mt-0.5 text-xs text-[#8B949E]">
-                Kelola model 3D (.glb/.stl), proyek Web &amp; App Dev, dokumen PDF/CSV, dan konfigurasi deploy.
+              <p className="mt-2 text-[14px] text-[#A1A1A6]">
+                Kelola model 3D (.glb/.stl), proyek Web &amp; App Dev, dokumen PDF/CSV, dan
+                konfigurasi deploy
               </p>
             </div>
             <button
               type="button"
               onClick={() => openNewModal('cad')}
-              className="inline-flex items-center gap-1.5 self-start rounded-[6px] bg-[#2F81F7] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#388BFD] sm:self-auto"
+              className="inline-flex items-center gap-2 self-start rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[13px] font-medium text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] sm:self-auto"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-4 w-4" strokeWidth={1.5} />
               Proyek Baru
             </button>
           </div>
@@ -346,16 +370,16 @@ export function AdminDashboard() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-2 border-b-2 px-3 py-3 text-[13px] font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                     isActive
-                      ? 'border-[#2F81F7] text-[#F0F2F5]'
-                      : 'border-transparent text-[#8B949E] hover:border-[#30363D] hover:text-[#F0F2F5]'
+                      ? 'border-[#C9BFFF] text-[#EDEDED]'
+                      : 'border-transparent text-[#A1A1A6] hover:border-[#EDEDED]/[0.16] hover:text-[#EDEDED]'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  {tab.label}
+                  <Icon className="h-4 w-4" strokeWidth={1.5} />
+                  <span>{tab.label}</span>
                   {typeof tab.count === 'number' && (
-                    <span className="rounded-[4px] border border-[#21262D] bg-[#161B22] px-1.5 py-0.5 font-mono text-[10px] text-[#8B949E]">
+                    <span className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-2 py-0.5 font-mono text-[12px] tabular-nums text-[#85858B]">
                       {tab.count}
                     </span>
                   )}
@@ -365,13 +389,13 @@ export function AdminDashboard() {
           </div>
         </div>
 
-        {/* Loading skeleton */}
+        {/* Loading skeleton (calm static placeholders) */}
         {loading && projects.length === 0 ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="h-24 animate-pulse rounded-[8px] border border-[#21262D] bg-[#14171D]"
+                className="h-28 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#232325]"
               />
             ))}
           </div>
@@ -379,85 +403,75 @@ export function AdminDashboard() {
           <>
             {/* TAB 1: DASHBOARD */}
             {activeTab === 'dashboard' && (
-              <div className="space-y-5">
-                {/* Workspace KPI cards — 3 categories + Featured */}
-                <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-                  <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
-                    <div className="flex items-center justify-between text-[#8B949E]">
-                      <span className="font-mono text-[11px] uppercase">3D Design</span>
-                      <Box className="h-3.5 w-3.5 text-[#79C0FF]" />
-                    </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+              <div className="space-y-6">
+                {/* Workspace KPI cards — clean numbers only */}
+                <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                  <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-5">
+                    <p className="text-[13px] font-normal text-[#A1A1A6]">3D Design</p>
+                    <p className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#EDEDED]">
                       {counts.cad}
                     </p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">
+                    <p className="mt-2 font-mono text-[12px] tabular-nums text-[#85858B]">
                       {modelAssetsCount} model .glb/.stl lokal
                     </p>
                   </div>
-                  <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
-                    <div className="flex items-center justify-between text-[#8B949E]">
-                      <span className="font-mono text-[11px] uppercase">Web &amp; App Dev</span>
-                      <Code2 className="h-3.5 w-3.5 text-[#3FB950]" />
-                    </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+                  <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-5">
+                    <p className="text-[13px] font-normal text-[#A1A1A6]">Web &amp; App Dev</p>
+                    <p className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#EDEDED]">
                       {counts.webdev}
                     </p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">Gallery &amp; Engineering Blog</p>
+                    <p className="mt-2 font-mono text-[12px] text-[#85858B]">
+                      Gallery &amp; Engineering Blog
+                    </p>
                   </div>
-                  <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
-                    <div className="flex items-center justify-between text-[#8B949E]">
-                      <span className="font-mono text-[11px] uppercase">Dokumen</span>
-                      <FileText className="h-3.5 w-3.5 text-[#D2A8FF]" />
-                    </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+                  <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-5">
+                    <p className="text-[13px] font-normal text-[#A1A1A6]">Dokumen</p>
+                    <p className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#EDEDED]">
                       {counts['admin-docs']}
                     </p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">
+                    <p className="mt-2 font-mono text-[12px] tabular-nums text-[#85858B]">
                       {docAssetsCount} file PDF &amp; CSV lokal
                     </p>
                   </div>
-                  <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-4">
-                    <div className="flex items-center justify-between text-[#8B949E]">
-                      <span className="font-mono text-[11px] uppercase">Featured</span>
-                      <Star className="h-3.5 w-3.5 text-[#E3B341]" />
-                    </div>
-                    <p className="mt-2 font-mono text-2xl font-semibold text-[#F0F2F5]">
+                  <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-5">
+                    <p className="text-[13px] font-normal text-[#A1A1A6]">Featured</p>
+                    <p className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-[#EDEDED]">
                       {counts.featured}
                     </p>
-                    <p className="mt-1 text-[11px] text-[#6E7681]">Dari {counts.all} total proyek</p>
+                    <p className="mt-2 font-mono text-[12px] tabular-nums text-[#85858B]">
+                      Dari {counts.all} total proyek
+                    </p>
                   </div>
                 </div>
 
                 {/* Quick Actions */}
-                <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-5">
-                  <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#8B949E]">
-                    Quick Actions
-                  </h2>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-6">
+                  <h2 className="mb-4 text-[14px] font-medium text-[#EDEDED]">Quick actions</h2>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <button
                       type="button"
                       onClick={() => openNewModal('cad')}
-                      className="flex items-center gap-3 rounded-[6px] border border-[#21262D] bg-[#161B22] p-3.5 text-left transition hover:border-[#30363D] hover:bg-[#1C2128]"
+                      className="flex items-start gap-3 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[#2F81F7]/30 bg-[#2F81F7]/10 text-[#79C0FF]">
-                        <Plus className="h-4 w-4" />
-                      </div>
+                      <Plus className="mt-0.5 h-4 w-4 shrink-0 text-[#A1A1A6]" strokeWidth={1.5} />
                       <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">New 3D Design</p>
-                        <p className="text-[11px] text-[#8B949E]">GLB/STL Model, Blueprint, BOM</p>
+                        <p className="text-[13px] font-medium text-[#EDEDED]">New 3D Design</p>
+                        <p className="mt-1 text-[12px] text-[#85858B]">
+                          GLB/STL Model, Blueprint, BOM
+                        </p>
                       </div>
                     </button>
                     <button
                       type="button"
                       onClick={() => openNewModal('webdev')}
-                      className="flex items-center gap-3 rounded-[6px] border border-[#21262D] bg-[#161B22] p-3.5 text-left transition hover:border-[#30363D] hover:bg-[#1C2128]"
+                      className="flex items-start gap-3 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[#238636]/35 bg-[#238636]/15 text-[#3FB950]">
-                        <Plus className="h-4 w-4" />
-                      </div>
+                      <Plus className="mt-0.5 h-4 w-4 shrink-0 text-[#A1A1A6]" strokeWidth={1.5} />
                       <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">New Web &amp; App Dev</p>
-                        <p className="text-[11px] text-[#8B949E]">
+                        <p className="text-[13px] font-medium text-[#EDEDED]">
+                          New Web &amp; App Dev
+                        </p>
+                        <p className="mt-1 text-[12px] text-[#85858B]">
                           Screenshots/GIF, Architecture, Stack
                         </p>
                       </div>
@@ -465,14 +479,16 @@ export function AdminDashboard() {
                     <button
                       type="button"
                       onClick={() => openNewModal('admin-docs')}
-                      className="flex items-center gap-3 rounded-[6px] border border-[#21262D] bg-[#161B22] p-3.5 text-left transition hover:border-[#30363D] hover:bg-[#1C2128]"
+                      className="flex items-start gap-3 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[#8957E5]/35 bg-[#8957E5]/15 text-[#D2A8FF]">
-                        <Plus className="h-4 w-4" />
-                      </div>
+                      <Plus className="mt-0.5 h-4 w-4 shrink-0 text-[#A1A1A6]" strokeWidth={1.5} />
                       <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">New Dokumen PDF/CSV</p>
-                        <p className="text-[11px] text-[#8B949E]">Upload file .PDF atau .CSV</p>
+                        <p className="text-[13px] font-medium text-[#EDEDED]">
+                          New Dokumen PDF/CSV
+                        </p>
+                        <p className="mt-1 text-[12px] text-[#85858B]">
+                          Upload file .pdf atau .csv
+                        </p>
                       </div>
                     </button>
                   </div>
@@ -480,13 +496,15 @@ export function AdminDashboard() {
 
                 {/* Export & Storage Summary */}
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                  <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-5">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h2 className="text-sm font-semibold text-[#F0F2F5]">Ringkasan Data JSON</h2>
+                  <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-6">
+                    <div className="mb-4 flex items-center justify-between">
+                      <h2 className="text-[14px] font-medium text-[#EDEDED]">
+                        Ringkasan data JSON
+                      </h2>
                       <button
                         type="button"
                         onClick={() => setActiveTab('deploy')}
-                        className="text-xs text-[#2F81F7] hover:underline"
+                        className="text-[13px] font-medium text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                       >
                         Deploy &amp; DB →
                       </button>
@@ -495,10 +513,12 @@ export function AdminDashboard() {
                       {(exportInfo?.dataFiles ?? []).map((f) => (
                         <div
                           key={f.name}
-                          className="flex items-center justify-between rounded-[6px] border border-[#21262D] bg-[#0D1117] px-3 py-2 text-xs"
+                          className="flex items-center justify-between rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] px-4 py-2.5 text-[13px]"
                         >
-                          <span className="font-mono text-[#F0F2F5]">data/{f.name}</span>
-                          <span className="font-mono text-[#8B949E]">
+                          <span className="font-mono text-[12px] text-[#EDEDED]">
+                            data/{f.name}
+                          </span>
+                          <span className="font-mono text-[12px] tabular-nums text-[#85858B]">
                             {formatBytes(f.sizeBytes)}
                           </span>
                         </div>
@@ -506,59 +526,62 @@ export function AdminDashboard() {
                     </div>
                   </div>
 
-                  <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-5">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h2 className="text-sm font-semibold text-[#F0F2F5]">
-                        Aset Media &amp; Build Target
+                  <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-6">
+                    <div className="mb-4 flex items-center justify-between">
+                      <h2 className="text-[14px] font-medium text-[#EDEDED]">
+                        Aset media &amp; build target
                       </h2>
                       <button
                         type="button"
                         onClick={() => setActiveTab('media')}
-                        className="text-xs text-[#2F81F7] hover:underline"
+                        className="text-[13px] font-medium text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                       >
                         Media Library →
                       </button>
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
-                      <div className="rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
-                        <p className="text-[11px] text-[#8B949E]">3D Models</p>
-                        <p className="mt-1 font-mono text-base font-semibold text-[#79C0FF]">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      <div className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
+                        <p className="text-[12px] text-[#A1A1A6]">3D Models</p>
+                        <p className="mt-2 font-mono text-lg font-medium tabular-nums text-[#EDEDED]">
                           {modelAssetsCount}
                         </p>
-                        <p className="font-mono text-[10px] text-[#6E7681]">public/models</p>
+                        <p className="mt-1 font-mono text-[12px] text-[#85858B]">public/models</p>
                       </div>
-                      <div className="rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
-                        <p className="text-[11px] text-[#8B949E]">Docs</p>
-                        <p className="mt-1 font-mono text-base font-semibold text-[#D2A8FF]">
+                      <div className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
+                        <p className="text-[12px] text-[#A1A1A6]">Docs</p>
+                        <p className="mt-2 font-mono text-lg font-medium tabular-nums text-[#EDEDED]">
                           {docAssetsCount}
                         </p>
-                        <p className="font-mono text-[10px] text-[#6E7681]">public/docs</p>
+                        <p className="mt-1 font-mono text-[12px] text-[#85858B]">public/docs</p>
                       </div>
-                      <div className="rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
-                        <p className="text-[11px] text-[#8B949E]">Uploads</p>
-                        <p className="mt-1 font-mono text-base font-semibold text-[#3FB950]">
+                      <div className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
+                        <p className="text-[12px] text-[#A1A1A6]">Uploads</p>
+                        <p className="mt-2 font-mono text-lg font-medium tabular-nums text-[#EDEDED]">
                           {exportInfo?.uploads.count ?? 0}
                         </p>
-                        <p className="font-mono text-[10px] text-[#6E7681]">
+                        <p className="mt-1 font-mono text-[12px] tabular-nums text-[#85858B]">
                           {formatBytes(exportInfo?.uploads.totalBytes ?? 0)}
                         </p>
                       </div>
-                      <div className="rounded-[6px] border border-[#21262D] bg-[#0D1117] p-3">
-                        <p className="text-[11px] text-[#8B949E]">Samples</p>
-                        <p className="mt-1 font-mono text-base font-semibold text-[#F0F2F5]">
+                      <div className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
+                        <p className="text-[12px] text-[#A1A1A6]">Samples</p>
+                        <p className="mt-2 font-mono text-lg font-medium tabular-nums text-[#EDEDED]">
                           {exportInfo?.samples.count ?? 0}
                         </p>
-                        <p className="font-mono text-[10px] text-[#6E7681]">
+                        <p className="mt-1 font-mono text-[12px] tabular-nums text-[#85858B]">
                           {formatBytes(exportInfo?.samples.totalBytes ?? 0)}
                         </p>
                       </div>
                     </div>
-                    <div className="mt-3 flex items-center gap-2 rounded-[6px] border border-[#21262D] bg-[#0D1117] px-3 py-2 text-[11px] text-[#8B949E]">
-                      <UploadCloud className="h-3.5 w-3.5 shrink-0 text-[#3FB950]" />
+                    <div className="mt-4 flex items-center gap-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] px-4 py-2.5 text-[12px] text-[#A1A1A6]">
+                      <UploadCloud
+                        className="h-4 w-4 shrink-0 text-[#85858B]"
+                        strokeWidth={1.5}
+                      />
                       <span>
                         Netlify:{' '}
-                        <code className="font-mono text-[#3FB950]">npm run build:static</code> →{' '}
-                        <code className="font-mono text-[#F0F2F5]">out/</code>
+                        <code className="font-mono text-[#EDEDED]">npm run build:static</code> →{' '}
+                        <code className="font-mono text-[#EDEDED]">out/</code>
                       </span>
                     </div>
                   </div>
@@ -570,33 +593,38 @@ export function AdminDashboard() {
             {activeTab === 'projects' && (
               <div className="space-y-4">
                 {/* Filter Toolbar */}
-                <div className="flex flex-col gap-3 rounded-[8px] border border-[#21262D] bg-[#14171D] p-3.5 md:flex-row md:items-center md:justify-between">
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-col gap-4 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-4 md:flex-row md:items-center md:justify-between">
+                  <div className="flex flex-wrap gap-2">
                     {(['all', 'cad', 'webdev', 'admin-docs'] as const).map((cat) => (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => setFilterCategory(cat)}
-                        className={`rounded-[6px] border px-2.5 py-1.5 text-xs font-medium transition ${
+                        className={`inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[13px] font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                           filterCategory === cat
-                            ? 'border-[#2F81F7]/50 bg-[#2F81F7]/15 text-[#F0F2F5]'
-                            : 'border-[#21262D] bg-[#161B22] text-[#8B949E] hover:border-[#30363D] hover:text-[#F0F2F5]'
+                            ? 'border-[#C9BFFF] bg-[#232325] text-[#EDEDED]'
+                            : 'border-[#EDEDED]/[0.08] bg-[#141415] text-[#A1A1A6] hover:border-[#EDEDED]/[0.16] hover:text-[#EDEDED]'
                         }`}
                       >
-                        {cat === 'all' ? 'Semua' : CATEGORY_SHORT_LABELS[cat]} (
-                        {cat === 'all' ? counts.all : counts[cat]})
+                        <span>{cat === 'all' ? 'Semua' : CATEGORY_SHORT_LABELS[cat]}</span>
+                        <span className="font-mono text-[12px] tabular-nums text-[#85858B]">
+                          {cat === 'all' ? counts.all : counts[cat]}
+                        </span>
                       </button>
                     ))}
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <div className="relative flex-1 md:w-64">
-                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E7681]" />
+                      <Search
+                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#85858B]"
+                        strokeWidth={1.5}
+                      />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Cari judul, slug, tag..."
-                        className="w-full rounded-[6px] border border-[#30363D] bg-[#0D1117] py-1.5 pl-8 pr-3 text-xs text-[#F0F2F5] placeholder-[#6E7681] focus:border-[#2F81F7] focus:outline-none"
+                        placeholder="Cari proyek"
+                        className="w-full rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] py-2 pl-9 pr-3 text-[13px] text-[#EDEDED] placeholder-[#85858B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus:border-[#C9BFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                       />
                     </div>
                     <button
@@ -604,33 +632,33 @@ export function AdminDashboard() {
                       onClick={() =>
                         openNewModal(filterCategory === 'all' ? 'cad' : filterCategory)
                       }
-                      className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#388BFD]"
+                      className="inline-flex items-center gap-2 rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[13px] font-medium text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                     >
-                      <Plus className="h-3.5 w-3.5" />
+                      <Plus className="h-4 w-4" strokeWidth={1.5} />
                       Tambah Proyek
                     </button>
                   </div>
                 </div>
 
                 {/* Projects Table */}
-                <div className="overflow-hidden rounded-[8px] border border-[#21262D] bg-[#14171D]">
+                <div className="overflow-hidden rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B]">
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[780px] text-left text-xs">
-                      <thead className="border-b border-[#21262D] bg-[#161B22] font-mono text-[11px] uppercase tracking-wider text-[#8B949E]">
+                    <table className="w-full min-w-[780px] text-left text-[13px]">
+                      <thead className="border-b border-[#EDEDED]/[0.08] bg-[#141415] text-[12px] font-medium text-[#85858B]">
                         <tr>
                           <th className="px-4 py-3 font-medium">Proyek</th>
                           <th className="px-4 py-3 font-medium">Workspace</th>
                           <th className="px-4 py-3 font-medium">Status</th>
-                          <th className="px-4 py-3 text-center font-medium">Order</th>
+                          <th className="px-4 py-3 text-right font-medium">Order</th>
                           <th className="px-4 py-3 text-center font-medium">Featured</th>
                           <th className="px-4 py-3 text-right font-medium">Aksi</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#21262D]">
+                      <tbody className="divide-y divide-[#EDEDED]/[0.08]">
                         {filteredProjects.length === 0 ? (
                           <tr>
-                            <td colSpan={6} className="px-4 py-12 text-center text-[#8B949E]">
-                              Tidak ada proyek yang cocok dengan filter saat ini.
+                            <td colSpan={6} className="px-4 py-12 text-center text-[#85858B]">
+                              Tidak ada proyek yang cocok dengan filter
                             </td>
                           </tr>
                         ) : (
@@ -638,66 +666,69 @@ export function AdminDashboard() {
                             const cadExtended = project.cadMeta as ExtendedCadMeta | undefined;
                             const hasGlb = Boolean(cadExtended?.glbUrl);
                             const hasStl = Boolean(cadExtended?.stlUrl);
-                            const docMeta = project.officeMeta as Partial<DocOfficeMeta> | undefined;
+                            const docMeta = project.officeMeta as
+                              | Partial<DocOfficeMeta>
+                              | undefined;
                             const docType =
                               project.category === 'admin-docs'
                                 ? docMeta?.appType === 'csv'
                                   ? 'CSV'
                                   : 'PDF'
                                 : null;
+                            const statusMeta = STATUS_META[project.status] ?? STATUS_META.archived;
 
                             return (
                               <tr
                                 key={project.id}
-                                className="transition hover:bg-[#161B22]/70"
+                                className="transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325]/60"
                               >
                                 <td className="px-4 py-3">
                                   <div className="flex items-center gap-3">
-                                    <div className="flex h-11 w-15 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[#30363D] bg-[#0D1117]">
+                                    <div className="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#0F0F10]">
                                       {project.thumbnail && isImageUrl(project.thumbnail) ? (
                                         <img
                                           src={project.thumbnail}
                                           alt={project.title}
-                                          className="h-full w-full object-contain p-0.5"
+                                          className="h-full w-full object-contain p-1"
                                         />
                                       ) : hasGlb || hasStl ? (
-                                        <Box className="h-4 w-4 text-[#79C0FF]" />
+                                        <Box className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
                                       ) : docType ? (
                                         <FileText
-                                          className={`h-4 w-4 ${
-                                            docType === 'CSV'
-                                              ? 'text-[#3FB950]'
-                                              : 'text-[#60A5FA]'
-                                          }`}
+                                          className="h-4 w-4 text-[#A1A1A6]"
+                                          strokeWidth={1.5}
                                         />
                                       ) : (
-                                        <ImageIcon className="h-4 w-4 text-[#6E7681]" />
+                                        <ImageIcon
+                                          className="h-4 w-4 text-[#85858B]"
+                                          strokeWidth={1.5}
+                                        />
                                       )}
                                     </div>
                                     <div className="min-w-0">
-                                      <p className="truncate font-medium text-[#F0F2F5]">
+                                      <p className="truncate font-medium text-[#EDEDED]">
                                         {project.title}
                                       </p>
-                                      <div className="mt-0.5 flex items-center gap-1.5">
-                                        <p className="truncate font-mono text-[11px] text-[#6E7681]">
+                                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                                        <p className="truncate font-mono text-[12px] text-[#85858B]">
                                           /{project.category}/{project.slug}
                                         </p>
                                         {hasGlb && (
-                                          <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#2F81F7]/30 bg-[#2F81F7]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#79C0FF]">
+                                          <span className="inline-flex items-center rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-1.5 py-0.5 font-mono text-[12px] text-[#A1A1A6]">
                                             GLB
                                           </span>
                                         )}
                                         {hasStl && (
-                                          <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#2F81F7]/30 bg-[#2F81F7]/10 px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#79C0FF]">
+                                          <span className="inline-flex items-center rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-1.5 py-0.5 font-mono text-[12px] text-[#A1A1A6]">
                                             STL
                                           </span>
                                         )}
                                         {docType && (
                                           <span
-                                            className={`inline-flex items-center rounded-[4px] border px-1.5 py-0.5 font-mono text-[9px] font-medium ${
+                                            className={`inline-flex items-center rounded-[4px] border px-1.5 py-0.5 font-mono text-[12px] ${
                                               docType === 'CSV'
-                                                ? 'border-[#107C41]/40 bg-[#107C41]/15 text-[#3FB950]'
-                                                : 'border-[#DC2626]/40 bg-[#DC2626]/15 text-[#F87171]'
+                                                ? 'border-[#4CC38A]/30 bg-[#4CC38A]/10 text-[#4CC38A]'
+                                                : 'border-[#E5484D]/30 bg-[#E5484D]/10 text-[#E5484D]'
                                             }`}
                                           >
                                             {docType}
@@ -708,62 +739,63 @@ export function AdminDashboard() {
                                   </div>
                                 </td>
                                 <td className="px-4 py-3">
-                                  <span
-                                    className={`inline-flex rounded-[4px] border px-2 py-0.5 font-mono text-[10px] font-medium ${
-                                      CATEGORY_BADGE_CLASSES[project.category] ??
-                                      'border-[#30363D] bg-[#21262D] text-[#8B949E]'
-                                    }`}
-                                  >
+                                  <span className="inline-flex rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-2 py-0.5 font-mono text-[12px] text-[#A1A1A6]">
                                     {CATEGORY_SHORT_LABELS[project.category] ?? project.category}
                                   </span>
                                 </td>
                                 <td className="px-4 py-3">
                                   <span
-                                    className={`inline-flex rounded-[4px] border px-2 py-0.5 font-mono text-[10px] font-medium capitalize ${
-                                      STATUS_BADGE_CLASSES[project.status] ??
-                                      STATUS_BADGE_CLASSES.archived
-                                    }`}
+                                    className={`inline-flex items-center gap-2 rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#141415] px-2 py-0.5 font-mono text-[12px] ${statusMeta.textClass}`}
                                   >
-                                    {project.status}
+                                    <span
+                                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusMeta.dotClass}`}
+                                    />
+                                    {statusMeta.label}
                                   </span>
                                 </td>
-                                <td className="px-4 py-3 text-center font-mono text-[#8B949E]">
+                                <td className="px-4 py-3 text-right font-mono text-[13px] tabular-nums text-[#A1A1A6]">
                                   {project.order}
                                 </td>
                                 <td className="px-4 py-3 text-center">
                                   <button
                                     type="button"
                                     onClick={() => void handleToggleFeatured(project)}
-                                    className={`inline-flex h-7 w-7 items-center justify-center rounded-[6px] border transition ${
+                                    className={`inline-flex h-8 w-8 items-center justify-center rounded-[8px] border transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                                       project.featured
-                                        ? 'border-[#D29922]/40 bg-[#D29922]/15 text-[#E3B341]'
-                                        : 'border-[#30363D] bg-[#0D1117] text-[#6E7681] hover:text-[#F0F2F5]'
+                                        ? 'border-[#D29922]/40 bg-[#D29922]/10 text-[#D29922]'
+                                        : 'border-[#EDEDED]/[0.08] bg-[#141415] text-[#85858B] hover:border-[#EDEDED]/[0.16] hover:text-[#EDEDED]'
                                     }`}
                                     title="Toggle featured"
+                                    aria-label="Toggle featured"
                                   >
                                     <Star
-                                      className="h-3.5 w-3.5"
+                                      className="h-4 w-4"
+                                      strokeWidth={1.5}
                                       fill={project.featured ? 'currentColor' : 'none'}
                                     />
                                   </button>
                                 </td>
                                 <td className="px-4 py-3 text-right">
-                                  <div className="inline-flex items-center gap-1.5">
+                                  <div className="inline-flex items-center gap-2">
                                     <button
                                       type="button"
                                       onClick={() => openEditModal(project)}
-                                      className="inline-flex items-center gap-1 rounded-[6px] border border-[#30363D] bg-[#161B22] px-2.5 py-1.5 text-[11px] font-medium text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                                      className="inline-flex items-center gap-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-1.5 text-[12px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                                     >
-                                      <Pencil className="h-3 w-3 text-[#8B949E]" />
+                                      <Pencil
+                                        className="h-4 w-4 text-[#A1A1A6]"
+                                        strokeWidth={1.5}
+                                      />
                                       Edit
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => setDeleteTarget(project)}
-                                      className="inline-flex items-center gap-1 rounded-[6px] border border-[#F85149]/30 bg-[#F85149]/10 px-2 py-1.5 text-[11px] font-medium text-[#F85149] transition hover:bg-[#F85149]/20"
+                                      className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 text-[#E5484D] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                                       title="Hapus proyek"
+                                      aria-label="Hapus proyek"
                                     >
-                                      <Trash2 className="h-3 w-3" />
+                                      <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                                     </button>
                                   </div>
                                 </td>
@@ -841,22 +873,22 @@ export function AdminDashboard() {
 
       {/* Delete Confirmation Dialog */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-[8px] border border-[#30363D] bg-[#14171D] p-5 shadow-2xl">
-            <div className="mb-3 flex items-center gap-2.5 text-[#F85149]">
-              <AlertTriangle className="h-4 w-4" />
-              <h3 className="text-sm font-semibold text-[#F0F2F5]">Hapus Proyek?</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F0F10]/80 p-4">
+          <div className="w-full max-w-md rounded-[16px] border border-[#EDEDED]/[0.16] bg-[#19191B] p-6">
+            <div className="mb-3 flex items-center gap-2 text-[#E5484D]">
+              <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+              <h3 className="text-[15px] font-medium text-[#EDEDED]">Hapus proyek?</h3>
             </div>
-            <p className="text-xs leading-relaxed text-[#8B949E]">
+            <p className="text-[13px] leading-relaxed text-[#A1A1A6]">
               Anda yakin ingin menghapus{' '}
-              <span className="font-semibold text-[#F0F2F5]">{deleteTarget.title}</span>? Data akan
+              <span className="font-medium text-[#EDEDED]">{deleteTarget.title}</span>? Data akan
               dihapus dari penyimpanan aktif secara permanen.
             </p>
-            <div className="mt-5 flex justify-end gap-2">
+            <div className="mt-6 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="rounded-[6px] border border-[#30363D] bg-[#161B22] px-3 py-1.5 text-xs font-medium text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-4 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
               >
                 Batal
               </button>
@@ -864,9 +896,9 @@ export function AdminDashboard() {
                 type="button"
                 disabled={deleting}
                 onClick={() => void handleConfirmDelete()}
-                className="rounded-[6px] bg-[#DA3633] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#F85149] disabled:opacity-50"
+                className="rounded-[8px] bg-[#E5484D] px-4 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] disabled:opacity-50"
               >
-                {deleting ? 'Menghapus...' : 'Ya, Hapus'}
+                {deleting ? 'Menghapus' : 'Ya, Hapus'}
               </button>
             </div>
           </div>
@@ -876,10 +908,10 @@ export function AdminDashboard() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-[60] rounded-[6px] border px-3.5 py-2 text-xs font-medium shadow-xl ${
+          className={`fixed bottom-6 right-6 z-[60] rounded-[8px] border bg-[#19191B] px-4 py-3 text-[13px] font-medium ${
             toast.type === 'success'
-              ? 'border-[#238636]/50 bg-[#0D1117] text-[#3FB950]'
-              : 'border-[#F85149]/50 bg-[#0D1117] text-[#F85149]'
+              ? 'border-[#4CC38A]/40 text-[#4CC38A]'
+              : 'border-[#E5484D]/40 text-[#E5484D]'
           }`}
         >
           {toast.message}

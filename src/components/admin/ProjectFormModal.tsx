@@ -170,7 +170,7 @@ export function ProjectFormModal({
   const [cadTreeJson, setCadTreeJson] = useState('');
   const [cadRevJson, setCadRevJson] = useState('');
 
-  // Web & App Dev Meta (simplified)
+  // Web & App Dev Meta
   const [webMeta, setWebMeta] = useState<WebMeta>(DEFAULT_WEB_META);
   const [webStackText, setWebStackText] = useState('');
   const [webHighlightsText, setWebHighlightsText] = useState('');
@@ -288,7 +288,7 @@ export function ProjectFormModal({
       const res = await fetch('/api/upload', { method: 'POST', body: formData });
       const data = await res.json();
       if (!res.ok) {
-        onNotify(data.error || 'Gagal mengunggah gambar.', 'error');
+        onNotify(data.error || 'Gagal mengunggah gambar', 'error');
         return;
       }
       setThumbnail(data.url);
@@ -298,7 +298,7 @@ export function ProjectFormModal({
       onNotify(`Berhasil upload: ${data.url}`, 'success');
       await onAssetUploaded();
     } catch {
-      onNotify('Kesalahan jaringan saat upload.', 'error');
+      onNotify('Kesalahan jaringan saat upload', 'error');
     } finally {
       setUploadingQuick(false);
       if (quickFileRef.current) quickFileRef.current.value = '';
@@ -315,7 +315,7 @@ export function ProjectFormModal({
       const res = await fetch('/api/upload', { method: 'POST', body: formData });
       const data = await res.json();
       if (!res.ok) {
-        onNotify(data.error || 'Gagal mengunggah model 3D.', 'error');
+        onNotify(data.error || 'Gagal mengunggah model 3D', 'error');
         return;
       }
       const formattedSize = typeof data.size === 'number' ? formatBytes(data.size) : undefined;
@@ -331,7 +331,7 @@ export function ProjectFormModal({
       onNotify(`Model 3D diunggah: ${data.url}`, 'success');
       await onAssetUploaded();
     } catch {
-      onNotify('Kesalahan jaringan saat upload model 3D.', 'error');
+      onNotify('Kesalahan jaringan saat upload model 3D', 'error');
     } finally {
       setUploadingModel(false);
       if (modelFileRef.current) modelFileRef.current.value = '';
@@ -348,7 +348,7 @@ export function ProjectFormModal({
       const res = await fetch('/api/upload', { method: 'POST', body: formData });
       const data = await res.json();
       if (!res.ok) {
-        onNotify(data.error || 'Gagal mengunggah dokumen PDF/CSV.', 'error');
+        onNotify(data.error || 'Gagal mengunggah dokumen PDF/CSV', 'error');
         return;
       }
       const formattedSize = typeof data.size === 'number' ? formatBytes(data.size) : '';
@@ -360,7 +360,7 @@ export function ProjectFormModal({
       onNotify(`Dokumen ${nextAppType.toUpperCase()} diunggah: ${data.url}`, 'success');
       await onAssetUploaded();
     } catch {
-      onNotify('Kesalahan jaringan saat upload dokumen.', 'error');
+      onNotify('Kesalahan jaringan saat upload dokumen', 'error');
     } finally {
       setUploadingDoc(false);
       if (docFileRef.current) docFileRef.current.value = '';
@@ -371,7 +371,7 @@ export function ProjectFormModal({
     e.preventDefault();
     if (!title.trim()) {
       setSection('base');
-      onNotify('Judul proyek wajib diisi.', 'error');
+      onNotify('Judul proyek wajib diisi', 'error');
       return;
     }
 
@@ -476,18 +476,18 @@ export function ProjectFormModal({
       });
       const data = await res.json();
       if (!res.ok) {
-        onNotify(data.error || 'Gagal menyimpan proyek.', 'error');
+        onNotify(data.error || 'Gagal menyimpan proyek', 'error');
         return;
       }
 
       onSaved(data as ProjectItem, isNew);
       onNotify(
-        isNew ? `Proyek "${data.title}" berhasil dibuat.` : `Proyek "${data.title}" diperbarui.`,
+        isNew ? `Proyek "${data.title}" berhasil dibuat` : `Proyek "${data.title}" diperbarui`,
         'success'
       );
       onClose();
     } catch {
-      onNotify('Terjadi kesalahan jaringan saat menyimpan proyek.', 'error');
+      onNotify('Kesalahan jaringan saat menyimpan proyek', 'error');
     } finally {
       setSaving(false);
     }
@@ -497,37 +497,42 @@ export function ProjectFormModal({
   const docAssets = assets.filter((a) => a.source === 'docs' || isDocUrl(a.url));
 
   const inputClass =
-    'w-full rounded-[6px] border border-[#30363D] bg-[#0D1117] px-3 py-2 text-xs text-[#F0F2F5] placeholder-[#6E7681] focus:border-[#2F81F7] focus:outline-none';
-  const labelClass = 'mb-1 block text-[11px] font-medium text-[#8B949E]';
+    'w-full rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-2 text-[13px] text-[#EDEDED] placeholder-[#85858B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus:border-[#C9BFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]';
+  const labelClass = 'mb-1.5 block text-[12px] font-medium text-[#A1A1A6]';
+  const secondaryBtnClass =
+    'inline-flex items-center gap-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]';
+  const primaryBtnClass =
+    'inline-flex items-center gap-2 rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[13px] font-medium text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] disabled:opacity-50';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[8px] border border-[#30363D] bg-[#14171D] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F0F10]/80 p-4">
+      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[16px] border border-[#EDEDED]/[0.16] bg-[#19191B]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#21262D] bg-[#161B22] px-5 py-3.5">
+        <div className="flex items-center justify-between border-b border-[#EDEDED]/[0.08] bg-[#141415] px-6 py-4">
           <div>
-            <h2 className="text-sm font-semibold text-[#F0F2F5]">
-              {editingProject ? `Edit Proyek: ${editingProject.title}` : 'Buat Proyek Baru'}
+            <h2 className="text-[15px] font-medium text-[#EDEDED]">
+              {editingProject ? `Edit proyek: ${editingProject.title}` : 'Buat proyek baru'}
             </h2>
-            <p className="mt-0.5 font-mono text-[11px] text-[#8B949E]">
+            <p className="mt-1 font-mono text-[12px] text-[#85858B]">
               Workspace:{' '}
-              <span className="text-[#79C0FF]">{CATEGORY_LABELS[category] ?? category}</span>
+              <span className="text-[#EDEDED]">{CATEGORY_LABELS[category] ?? category}</span>
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-[6px] p-1.5 text-[#8B949E] transition hover:bg-[#21262D] hover:text-[#F0F2F5]"
+            aria-label="Tutup modal"
+            className="rounded-[8px] p-2 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Section Tabs */}
-        <div className="flex gap-1 border-b border-[#21262D] bg-[#0D1117] px-5">
+        <div className="flex gap-1 border-b border-[#EDEDED]/[0.08] bg-[#0F0F10] px-6">
           {[
-            { id: 'base' as const, label: '1. Info Dasar', icon: Layers },
-            { id: 'media' as const, label: '2. Media & Credits', icon: ImageIcon },
+            { id: 'base' as const, label: '1. Info dasar', icon: Layers },
+            { id: 'media' as const, label: '2. Media & credits', icon: ImageIcon },
             {
               id: 'meta' as const,
               label: `3. Metadata ${
@@ -546,13 +551,13 @@ export function ProjectFormModal({
                 key={tab.id}
                 type="button"
                 onClick={() => setSection(tab.id)}
-                className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-medium transition ${
+                className={`-mb-px inline-flex items-center gap-2 border-b-2 px-3 py-3 text-[13px] font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                   section === tab.id
-                    ? 'border-[#2F81F7] text-[#F0F2F5]'
-                    : 'border-transparent text-[#8B949E] hover:text-[#F0F2F5]'
+                    ? 'border-[#C9BFFF] text-[#EDEDED]'
+                    : 'border-transparent text-[#A1A1A6] hover:text-[#EDEDED]'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-4 w-4" strokeWidth={1.5} />
                 {tab.label}
               </button>
             );
@@ -561,17 +566,17 @@ export function ProjectFormModal({
 
         {/* Body */}
         <form onSubmit={handleSubmit} className="flex flex-1 flex-col overflow-hidden">
-          <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+          <div className="flex-1 space-y-4 overflow-y-auto px-6 py-5">
             {section === 'base' && (
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className={labelClass}>Judul Proyek *</label>
+                  <label className={labelClass}>Judul proyek *</label>
                   <input
                     type="text"
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Contoh: WRC Steering Wheel"
+                    placeholder="WRC Steering Wheel"
                     className={inputClass}
                   />
                 </div>
@@ -588,16 +593,16 @@ export function ProjectFormModal({
                     <button
                       type="button"
                       onClick={() => setSlug(slugify(title))}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-[6px] border border-[#30363D] bg-[#161B22] px-2.5 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                      className={`${secondaryBtnClass} shrink-0`}
                       title="Generate slug dari judul"
                     >
-                      <Wand2 className="h-3.5 w-3.5 text-[#79C0FF]" />
+                      <Wand2 className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
                       Auto
                     </button>
                   </div>
                 </div>
                 <div>
-                  <label className={labelClass}>Workspace Kategori *</label>
+                  <label className={labelClass}>Workspace kategori *</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as AdminCategory)}
@@ -614,7 +619,7 @@ export function ProjectFormModal({
                     type="text"
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
-                    placeholder="Ringkasan teknis singkat satu baris"
+                    placeholder="Ringkasan teknis singkat"
                     className={inputClass}
                   />
                 </div>
@@ -625,10 +630,10 @@ export function ProjectFormModal({
                     onChange={(e) => setStatus(e.target.value as ProjectStatus)}
                     className={inputClass}
                   >
-                    <option value="completed">completed</option>
-                    <option value="in-progress">in-progress</option>
-                    <option value="concept">concept</option>
-                    <option value="archived">archived</option>
+                    <option value="completed">Completed</option>
+                    <option value="in-progress">In progress</option>
+                    <option value="concept">Concept</option>
+                    <option value="archived">Archived</option>
                   </select>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -638,16 +643,16 @@ export function ProjectFormModal({
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className={inputClass}
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Urutan (Order)</label>
+                    <label className={labelClass}>Urutan (order)</label>
                     <input
                       type="number"
                       value={order}
                       onChange={(e) => setOrder(Number(e.target.value))}
-                      className={inputClass}
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </div>
                 </div>
@@ -657,22 +662,22 @@ export function ProjectFormModal({
                     rows={2}
                     value={summary}
                     onChange={(e) => setSummary(e.target.value)}
-                    placeholder="Ringkasan pendek untuk kartu preview..."
+                    placeholder="Ringkasan singkat untuk kartu preview"
                     className={inputClass}
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className={labelClass}>Description (Lengkap)</label>
+                  <label className={labelClass}>Description</label>
                   <textarea
                     rows={4}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Penjelasan lengkap tentang arsitektur, proses desain, atau hasil..."
+                    placeholder="Penjelasan arsitektur, proses desain, atau hasil"
                     className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className={labelClass}>Tags (pisahkan dengan koma)</label>
+                  <label className={labelClass}>Tags (pisahkan koma)</label>
                   <input
                     type="text"
                     value={tagsText}
@@ -692,14 +697,14 @@ export function ProjectFormModal({
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] border border-[#21262D] bg-[#0D1117] px-3 py-2 text-xs text-[#F0F2F5]">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] px-4 py-2.5 text-[13px] text-[#EDEDED]">
                     <input
                       type="checkbox"
                       checked={featured}
                       onChange={(e) => setFeatured(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded-[4px] border-[#30363D] bg-[#161B22] accent-[#2F81F7]"
+                      className="h-4 w-4 rounded-[4px] border-[#EDEDED]/[0.16] bg-[#232325] accent-[#C9BFFF]"
                     />
-                    Tandai sebagai Featured Project (tampil di halaman Hub /)
+                    Tandai sebagai Featured Project (tampil di halaman Hub)
                   </label>
                 </div>
               </div>
@@ -708,8 +713,8 @@ export function ProjectFormModal({
             {section === 'media' && (
               <div className="space-y-4">
                 {/* Thumbnail + Picker + Quick Upload */}
-                <div className="rounded-[8px] border border-[#21262D] bg-[#0D1117] p-4">
-                  <label className={labelClass}>Thumbnail Utama / Preview Screenshot / GIF</label>
+                <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
+                  <label className={labelClass}>Thumbnail utama / preview</label>
                   <div className="flex flex-wrap gap-2">
                     <input
                       type="text"
@@ -723,19 +728,19 @@ export function ProjectFormModal({
                       onClick={() =>
                         setShowPicker((prev) => (prev === 'thumbnail' ? null : 'thumbnail'))
                       }
-                      className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#161B22] px-3 py-2 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                      className={secondaryBtnClass}
                     >
-                      <FolderOpen className="h-3.5 w-3.5 text-[#8B949E]" />
-                      Pilih Aset
+                      <FolderOpen className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                      Pilih aset
                     </button>
                     <button
                       type="button"
                       disabled={uploadingQuick}
                       onClick={() => quickFileRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
+                      className={primaryBtnClass}
                     >
-                      <Upload className="h-3.5 w-3.5" />
-                      {uploadingQuick ? 'Uploading...' : 'Upload'}
+                      <Upload className="h-4 w-4" strokeWidth={1.5} />
+                      {uploadingQuick ? 'Uploading' : 'Upload'}
                     </button>
                     <input
                       ref={quickFileRef}
@@ -747,7 +752,7 @@ export function ProjectFormModal({
                   </div>
 
                   {thumbnail && isImageUrl(thumbnail) && (
-                    <div className="mt-3 flex h-36 items-center justify-center overflow-hidden rounded-[6px] border border-[#21262D] bg-[#161B22]">
+                    <div className="mt-3 flex h-36 items-center justify-center overflow-hidden rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#0F0F10]">
                       <img
                         src={thumbnail}
                         alt="Thumbnail preview"
@@ -757,7 +762,7 @@ export function ProjectFormModal({
                   )}
 
                   {showPicker === 'thumbnail' && (
-                    <div className="mt-3 grid max-h-48 grid-cols-3 gap-2 overflow-y-auto rounded-[6px] border border-[#30363D] bg-[#14171D] p-2 sm:grid-cols-5">
+                    <div className="mt-3 grid max-h-48 grid-cols-3 gap-2 overflow-y-auto rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-2 sm:grid-cols-5">
                       {assets
                         .filter((a) => isImageUrl(a.url))
                         .map((a) => (
@@ -768,14 +773,14 @@ export function ProjectFormModal({
                               setThumbnail(a.url);
                               setShowPicker(null);
                             }}
-                            className={`overflow-hidden rounded-[6px] border p-1 text-left transition ${
+                            className={`overflow-hidden rounded-[8px] border p-1.5 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                               thumbnail === a.url
-                                ? 'border-[#2F81F7] bg-[#2F81F7]/15'
-                                : 'border-[#21262D] hover:border-[#30363D]'
+                                ? 'border-[#C9BFFF] bg-[#232325]'
+                                : 'border-[#EDEDED]/[0.08] bg-[#141415] hover:border-[#EDEDED]/[0.16]'
                             }`}
                           >
                             <img src={a.url} alt={a.name} className="h-14 w-full object-contain" />
-                            <p className="mt-1 truncate text-[9px] text-[#8B949E]">{a.name}</p>
+                            <p className="mt-1 truncate text-[12px] text-[#A1A1A6]">{a.name}</p>
                           </button>
                         ))}
                     </div>
@@ -785,7 +790,7 @@ export function ProjectFormModal({
                 {/* Additional Images / Screenshots / GIFs */}
                 <div>
                   <label className={labelClass}>
-                    Screenshots / GIFs Tambahan (satu URL per baris)
+                    Screenshots / GIF tambahan (satu URL per baris)
                   </label>
                   <textarea
                     rows={3}
@@ -797,24 +802,24 @@ export function ProjectFormModal({
                 </div>
 
                 {/* Credits */}
-                <div className="space-y-2.5 rounded-[8px] border border-[#21262D] bg-[#0D1117] p-4">
+                <div className="space-y-3 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-[#F0F2F5]">
-                      Credits / Kontributor
+                    <label className="text-[13px] font-medium text-[#EDEDED]">
+                      Credits / kontributor
                     </label>
                     <button
                       type="button"
                       onClick={() =>
                         setCredits((prev) => [...prev, { name: '', role: '', url: '' }])
                       }
-                      className="inline-flex items-center gap-1 rounded-[6px] border border-[#30363D] bg-[#161B22] px-2.5 py-1 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                      className={secondaryBtnClass}
                     >
-                      <Plus className="h-3.5 w-3.5 text-[#8B949E]" />
+                      <Plus className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
                       Tambah
                     </button>
                   </div>
                   {credits.length === 0 ? (
-                    <p className="text-xs text-[#6E7681]">Belum ada credit ditambahkan.</p>
+                    <p className="text-[13px] text-[#85858B]">Belum ada credit ditambahkan</p>
                   ) : (
                     credits.map((c, idx) => (
                       <div key={idx} className="grid grid-cols-1 gap-2 sm:grid-cols-12">
@@ -860,9 +865,10 @@ export function ProjectFormModal({
                         <button
                           type="button"
                           onClick={() => setCredits((prev) => prev.filter((_, i) => i !== idx))}
-                          className="flex items-center justify-center rounded-[6px] border border-[#F85149]/30 bg-[#F85149]/10 text-[#F85149] transition hover:bg-[#F85149]/20 sm:col-span-1"
+                          aria-label="Hapus credit"
+                          className="flex items-center justify-center rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 py-2 text-[#E5484D] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] sm:col-span-1"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                         </button>
                       </div>
                     ))
@@ -875,35 +881,35 @@ export function ProjectFormModal({
             {section === 'meta' && category === 'cad' && (
               <div className="space-y-4">
                 {/* 3D .GLB + .STL Model Section */}
-                <div className="space-y-3 rounded-[8px] border border-[#30363D] bg-[#0D1117] p-4">
+                <div className="space-y-4 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Box className="h-4 w-4 text-[#79C0FF]" />
+                      <Box className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
                       <div>
-                        <p className="text-xs font-semibold text-[#F0F2F5]">
-                          3D Model (.GLB / .STL) — Three.js Viewport
+                        <p className="text-[13px] font-medium text-[#EDEDED]">
+                          3D Model (.glb / .stl) — Three.js viewport
                         </p>
-                        <p className="font-mono text-[10px] text-[#6E7681]">
-                          Disimpan di public/models/ (maks. 50 MB)
+                        <p className="font-mono text-[12px] text-[#85858B]">
+                          Disimpan di public/models/ (maks 50 MB)
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       {cadMeta.glbUrl && (
-                        <span className="rounded-[4px] border border-[#238636]/35 bg-[#238636]/15 px-2 py-0.5 font-mono text-[10px] text-[#3FB950]">
-                          GLB Terhubung
+                        <span className="rounded-[4px] border border-[#4CC38A]/30 bg-[#4CC38A]/10 px-2 py-0.5 font-mono text-[12px] text-[#4CC38A]">
+                          GLB terhubung
                         </span>
                       )}
                       {cadMeta.stlUrl && (
-                        <span className="rounded-[4px] border border-[#2F81F7]/35 bg-[#2F81F7]/15 px-2 py-0.5 font-mono text-[10px] text-[#79C0FF]">
-                          STL Terhubung
+                        <span className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-2 py-0.5 font-mono text-[12px] text-[#EDEDED]">
+                          STL terhubung
                         </span>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <label className={labelClass}>GLB Color URL (cadMeta.glbUrl — berwarna)</label>
+                    <label className={labelClass}>GLB Color URL (cadMeta.glbUrl)</label>
                     <input
                       type="text"
                       value={cadMeta.glbUrl || ''}
@@ -928,19 +934,19 @@ export function ProjectFormModal({
                         onClick={() =>
                           setShowPicker((prev) => (prev === 'model' ? null : 'model'))
                         }
-                        className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#161B22] px-3 py-2 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                        className={secondaryBtnClass}
                       >
-                        <FolderOpen className="h-3.5 w-3.5 text-[#8B949E]" />
-                        Pilih Model ({modelAssets.length})
+                        <FolderOpen className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                        Pilih model ({modelAssets.length})
                       </button>
                       <button
                         type="button"
                         disabled={uploadingModel}
                         onClick={() => modelFileRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
+                        className={primaryBtnClass}
                       >
-                        <Upload className="h-3.5 w-3.5" />
-                        {uploadingModel ? 'Uploading...' : 'Upload .GLB / .STL'}
+                        <Upload className="h-4 w-4" strokeWidth={1.5} />
+                        {uploadingModel ? 'Uploading' : 'Upload .glb / .stl'}
                       </button>
                       <input
                         ref={modelFileRef}
@@ -953,14 +959,13 @@ export function ProjectFormModal({
                   </div>
 
                   {showPicker === 'model' && (
-                    <div className="space-y-1.5 rounded-[6px] border border-[#30363D] bg-[#14171D] p-2">
+                    <div className="space-y-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-2">
                       {modelAssets.length === 0 ? (
-                        <p className="py-3 text-center text-xs text-[#6E7681]">
-                          Belum ada file .glb/.stl di public/models/. Klik &quot;Upload .GLB /
-                          .STL&quot; untuk menambahkan.
+                        <p className="py-4 text-center text-[13px] text-[#85858B]">
+                          Belum ada file .glb/.stl di public/models/
                         </p>
                       ) : (
-                        <div className="grid max-h-44 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
+                        <div className="grid max-h-44 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
                           {modelAssets.map((a) => {
                             const isGlb = /\.(glb|gltf)$/i.test(a.url);
                             const isSelected = isGlb
@@ -979,21 +984,21 @@ export function ProjectFormModal({
                                   if (!downloadUrl.trim()) setDownloadUrl(a.url);
                                   setShowPicker(null);
                                 }}
-                                className={`flex items-center justify-between gap-2 rounded-[6px] border px-2.5 py-2 text-left transition ${
+                                className={`flex items-center justify-between gap-2 rounded-[8px] border px-3 py-2 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                                   isSelected
-                                    ? 'border-[#2F81F7] bg-[#2F81F7]/15'
-                                    : 'border-[#21262D] bg-[#0D1117] hover:border-[#30363D]'
+                                    ? 'border-[#C9BFFF] bg-[#232325]'
+                                    : 'border-[#EDEDED]/[0.08] bg-[#141415] hover:border-[#EDEDED]/[0.16]'
                                 }`}
                               >
                                 <div className="min-w-0">
-                                  <p className="truncate font-mono text-xs text-[#F0F2F5]">
+                                  <p className="truncate font-mono text-[12px] text-[#EDEDED]">
                                     {a.name}
                                   </p>
-                                  <p className="truncate font-mono text-[10px] text-[#6E7681]">
+                                  <p className="truncate font-mono text-[12px] text-[#85858B]">
                                     {a.url}
                                   </p>
                                 </div>
-                                <span className="shrink-0 font-mono text-[10px] text-[#8B949E]">
+                                <span className="shrink-0 font-mono text-[12px] tabular-nums text-[#A1A1A6]">
                                   {formatBytes(a.size)}
                                 </span>
                               </button>
@@ -1006,17 +1011,17 @@ export function ProjectFormModal({
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div>
-                      <label className={labelClass}>Model Size (opsional)</label>
+                      <label className={labelClass}>Model size (opsional)</label>
                       <input
                         type="text"
                         value={cadMeta.modelSize || ''}
                         onChange={(e) => setCadMeta({ ...cadMeta, modelSize: e.target.value })}
-                        placeholder="Contoh: 3.87 MB"
-                        className={`${inputClass} font-mono`}
+                        placeholder="3.87 MB"
+                        className={`${inputClass} font-mono tabular-nums`}
                       />
                     </div>
                     <div>
-                      <label className={labelClass}>Triangle Count (opsional)</label>
+                      <label className={labelClass}>Triangle count (opsional)</label>
                       <input
                         type="number"
                         min={0}
@@ -1027,12 +1032,12 @@ export function ProjectFormModal({
                             triangleCount: e.target.value ? Number(e.target.value) : undefined,
                           })
                         }
-                        placeholder="Contoh: 79342"
-                        className={`${inputClass} font-mono`}
+                        placeholder="79342"
+                        className={`${inputClass} font-mono tabular-nums`}
                       />
                     </div>
                     <div>
-                      <label className={labelClass}>Body Count (opsional)</label>
+                      <label className={labelClass}>Body count (opsional)</label>
                       <input
                         type="number"
                         min={0}
@@ -1043,15 +1048,15 @@ export function ProjectFormModal({
                             bodyCount: e.target.value ? Number(e.target.value) : undefined,
                           })
                         }
-                        placeholder="Contoh: 1"
-                        className={`${inputClass} font-mono`}
+                        placeholder="1"
+                        className={`${inputClass} font-mono tabular-nums`}
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Standard CAD Engineering Metadata */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div>
                     <label className={labelClass}>Software</label>
                     <input
@@ -1061,7 +1066,7 @@ export function ProjectFormModal({
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Drawing Number</label>
+                    <label className={labelClass}>Drawing number</label>
                     <input
                       value={cadMeta.drawingNumber}
                       onChange={(e) => setCadMeta({ ...cadMeta, drawingNumber: e.target.value })}
@@ -1109,7 +1114,7 @@ export function ProjectFormModal({
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Software Theme</label>
+                    <label className={labelClass}>Software theme</label>
                     <select
                       value={cadMeta.softwareTheme}
                       onChange={(e) =>
@@ -1134,63 +1139,62 @@ export function ProjectFormModal({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                   <div>
                     <label className={labelClass}>Dimensions (JSON array)</label>
                     <textarea
                       rows={5}
                       value={cadDimensionsJson}
                       onChange={(e) => setCadDimensionsJson(e.target.value)}
-                      className={`${inputClass} font-mono text-[11px]`}
+                      className={`${inputClass} font-mono text-[12px]`}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Feature Tree (JSON array)</label>
+                    <label className={labelClass}>Feature tree (JSON array)</label>
                     <textarea
                       rows={5}
                       value={cadTreeJson}
                       onChange={(e) => setCadTreeJson(e.target.value)}
-                      className={`${inputClass} font-mono text-[11px]`}
+                      className={`${inputClass} font-mono text-[12px]`}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>BOM Rows (JSON array)</label>
+                    <label className={labelClass}>BOM rows (JSON array)</label>
                     <textarea
                       rows={5}
                       value={cadBomJson}
                       onChange={(e) => setCadBomJson(e.target.value)}
-                      className={`${inputClass} font-mono text-[11px]`}
+                      className={`${inputClass} font-mono text-[12px]`}
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>Revision History (JSON array)</label>
+                    <label className={labelClass}>Revision history (JSON array)</label>
                     <textarea
                       rows={5}
                       value={cadRevJson}
                       onChange={(e) => setCadRevJson(e.target.value)}
-                      className={`${inputClass} font-mono text-[11px]`}
+                      className={`${inputClass} font-mono text-[12px]`}
                     />
                   </div>
                 </div>
               </div>
             )}
 
-            {/* WEB & APP DEV METADATA (SIMPLIFIED v3) */}
+            {/* WEB & APP DEV METADATA */}
             {section === 'meta' && category === 'webdev' && (
               <div className="space-y-4">
-                <div className="rounded-[8px] border border-[#21262D] bg-[#0D1117] px-3.5 py-2.5 text-[11px] text-[#8B949E]">
+                <div className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] px-4 py-3 text-[13px] text-[#A1A1A6]">
                   Screenshot utama, GIF demo, dan Credits proyek diatur di tab{' '}
                   <button
                     type="button"
                     onClick={() => setSection('media')}
-                    className="font-medium text-[#79C0FF] hover:underline"
+                    className="font-medium text-[#EDEDED] underline underline-offset-2 transition-colors duration-150 hover:text-[#C9BFFF]"
                   >
-                    2. Media &amp; Credits
+                    2. Media &amp; credits
                   </button>
-                  .
                 </div>
 
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label className={labelClass}>Live URL</label>
                     <input
@@ -1202,7 +1206,7 @@ export function ProjectFormModal({
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>GitHub Repo URL</label>
+                    <label className={labelClass}>GitHub repo URL</label>
                     <input
                       type="url"
                       value={webMeta.repoUrl || ''}
@@ -1212,9 +1216,7 @@ export function ProjectFormModal({
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>
-                      Tech Stack (pisahkan koma — ikon otomatis tampil)
-                    </label>
+                    <label className={labelClass}>Tech stack (pisahkan koma)</label>
                     <input
                       type="text"
                       value={webStackText}
@@ -1224,17 +1226,17 @@ export function ProjectFormModal({
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Penjelasan Arsitektur</label>
+                    <label className={labelClass}>Penjelasan arsitektur</label>
                     <textarea
                       rows={5}
                       value={webMeta.architecture}
                       onChange={(e) => setWebMeta({ ...webMeta, architecture: e.target.value })}
-                      placeholder="Jelaskan arsitektur aplikasi, alur data, dan keputusan teknis utama..."
+                      placeholder="Arsitektur aplikasi, alur data, dan keputusan teknis utama"
                       className={inputClass}
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Key Highlights (satu poin per baris)</label>
+                    <label className={labelClass}>Key highlights (satu poin per baris)</label>
                     <textarea
                       rows={4}
                       value={webHighlightsText}
@@ -1247,45 +1249,55 @@ export function ProjectFormModal({
               </div>
             )}
 
-            {/* DOKUMEN PDF / CSV METADATA (CLEAN v3) */}
+            {/* DOKUMEN PDF / CSV METADATA */}
             {section === 'meta' && category === 'admin-docs' && (
               <div className="space-y-4">
                 {/* PDF / CSV Type Selector */}
-                <div className="rounded-[8px] border border-[#30363D] bg-[#0D1117] p-4 space-y-4">
+                <div className="space-y-4 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
                   <div>
-                    <label className={labelClass}>Tipe Dokumen *</label>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <label className={labelClass}>Tipe dokumen *</label>
+                    <div className="grid grid-cols-2 gap-3">
                       <button
                         type="button"
                         onClick={() => setDocAppType('pdf')}
-                        className={`flex items-center gap-2.5 rounded-[6px] border px-3.5 py-2.5 text-left transition ${
+                        className={`flex items-center gap-3 rounded-[8px] border px-4 py-3 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                           docAppType === 'pdf'
-                            ? 'border-[#DC2626] bg-[#DC2626]/15 text-[#F0F2F5]'
-                            : 'border-[#21262D] bg-[#161B22] text-[#8B949E] hover:border-[#30363D] hover:text-[#F0F2F5]'
+                            ? 'border-[#E5484D]/50 bg-[#E5484D]/10 text-[#EDEDED]'
+                            : 'border-[#EDEDED]/[0.08] bg-[#19191B] text-[#A1A1A6] hover:border-[#EDEDED]/[0.16] hover:text-[#EDEDED]'
                         }`}
                       >
-                        <FileText className="h-4 w-4 shrink-0 text-[#F87171]" />
+                        <FileText
+                          className={`h-4 w-4 shrink-0 ${
+                            docAppType === 'pdf' ? 'text-[#E5484D]' : 'text-[#A1A1A6]'
+                          }`}
+                          strokeWidth={1.5}
+                        />
                         <div>
-                          <p className="text-xs font-semibold">PDF Document</p>
-                          <p className="font-mono text-[10px] text-[#8B949E]">
-                            Native PDF Viewer (.pdf)
+                          <p className="text-[13px] font-medium">PDF Document</p>
+                          <p className="font-mono text-[12px] text-[#85858B]">
+                            Native PDF viewer (.pdf)
                           </p>
                         </div>
                       </button>
                       <button
                         type="button"
                         onClick={() => setDocAppType('csv')}
-                        className={`flex items-center gap-2.5 rounded-[6px] border px-3.5 py-2.5 text-left transition ${
+                        className={`flex items-center gap-3 rounded-[8px] border px-4 py-3 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                           docAppType === 'csv'
-                            ? 'border-[#107C41] bg-[#107C41]/15 text-[#F0F2F5]'
-                            : 'border-[#21262D] bg-[#161B22] text-[#8B949E] hover:border-[#30363D] hover:text-[#F0F2F5]'
+                            ? 'border-[#4CC38A]/50 bg-[#4CC38A]/10 text-[#EDEDED]'
+                            : 'border-[#EDEDED]/[0.08] bg-[#19191B] text-[#A1A1A6] hover:border-[#EDEDED]/[0.16] hover:text-[#EDEDED]'
                         }`}
                       >
-                        <FileSpreadsheet className="h-4 w-4 shrink-0 text-[#3FB950]" />
+                        <FileSpreadsheet
+                          className={`h-4 w-4 shrink-0 ${
+                            docAppType === 'csv' ? 'text-[#4CC38A]' : 'text-[#A1A1A6]'
+                          }`}
+                          strokeWidth={1.5}
+                        />
                         <div>
-                          <p className="text-xs font-semibold">CSV Spreadsheet</p>
-                          <p className="font-mono text-[10px] text-[#8B949E]">
-                            Interactive Table Viewer (.csv)
+                          <p className="text-[13px] font-medium">CSV Spreadsheet</p>
+                          <p className="font-mono text-[12px] text-[#85858B]">
+                            Interactive table viewer (.csv)
                           </p>
                         </div>
                       </button>
@@ -1294,19 +1306,19 @@ export function ProjectFormModal({
 
                   {/* Document File URL + Picker + Upload */}
                   <div>
-                    <div className="mb-1 flex items-center justify-between">
-                      <label className="text-[11px] font-medium text-[#8B949E]">
-                        Document File URL (officeMeta.fileUrl)
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label className="text-[12px] font-medium text-[#A1A1A6]">
+                        Document file URL (officeMeta.fileUrl)
                       </label>
                       {docFileUrl && (
                         <span
-                          className={`rounded-[4px] border px-1.5 py-0.5 font-mono text-[10px] ${
+                          className={`rounded-[4px] border px-2 py-0.5 font-mono text-[12px] tabular-nums ${
                             docAppType === 'csv'
-                              ? 'border-[#107C41]/40 bg-[#107C41]/15 text-[#3FB950]'
-                              : 'border-[#DC2626]/40 bg-[#DC2626]/15 text-[#F87171]'
+                              ? 'border-[#4CC38A]/30 bg-[#4CC38A]/10 text-[#4CC38A]'
+                              : 'border-[#E5484D]/30 bg-[#E5484D]/10 text-[#E5484D]'
                           }`}
                         >
-                          {docAppType.toUpperCase()} Terhubung
+                          {docAppType.toUpperCase()} terhubung
                           {docFileSize ? ` · ${docFileSize}` : ''}
                         </span>
                       )}
@@ -1321,25 +1333,25 @@ export function ProjectFormModal({
                           if (isCsvUrl(nextUrl)) setDocAppType('csv');
                           else if (/\.pdf(\?.*)?$/i.test(nextUrl)) setDocAppType('pdf');
                         }}
-                        placeholder="/docs/sop-engineering.pdf atau /docs/bom-register.csv"
+                        placeholder="/docs/sop-engineering.pdf"
                         className={`${inputClass} flex-1 font-mono`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPicker((prev) => (prev === 'doc' ? null : 'doc'))}
-                        className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#161B22] px-3 py-2 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+                        className={secondaryBtnClass}
                       >
-                        <FolderOpen className="h-3.5 w-3.5 text-[#8B949E]" />
-                        Pilih File ({docAssets.length})
+                        <FolderOpen className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                        Pilih file ({docAssets.length})
                       </button>
                       <button
                         type="button"
                         disabled={uploadingDoc}
                         onClick={() => docFileRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
+                        className={primaryBtnClass}
                       >
-                        <Upload className="h-3.5 w-3.5" />
-                        {uploadingDoc ? 'Uploading...' : 'Upload .PDF / .CSV'}
+                        <Upload className="h-4 w-4" strokeWidth={1.5} />
+                        {uploadingDoc ? 'Uploading' : 'Upload .pdf / .csv'}
                       </button>
                       <input
                         ref={docFileRef}
@@ -1349,21 +1361,19 @@ export function ProjectFormModal({
                         onChange={(e) => void handleDocUpload(e.target.files?.[0])}
                       />
                     </div>
-                    <p className="mt-1 font-mono text-[10px] text-[#6E7681]">
-                      Disimpan otomatis ke public/docs/ (maks. 20 MB) &amp; mengisi downloadUrl +
-                      fileSize.
+                    <p className="mt-1.5 font-mono text-[12px] text-[#85858B]">
+                      Disimpan ke public/docs/ (maks 20 MB) dan otomatis mengisi downloadUrl
                     </p>
                   </div>
 
                   {showPicker === 'doc' && (
-                    <div className="space-y-1.5 rounded-[6px] border border-[#30363D] bg-[#14171D] p-2">
+                    <div className="space-y-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-2">
                       {docAssets.length === 0 ? (
-                        <p className="py-3 text-center text-xs text-[#6E7681]">
-                          Belum ada file .pdf / .csv di public/docs/. Klik &quot;Upload .PDF /
-                          .CSV&quot; untuk menambahkan.
+                        <p className="py-4 text-center text-[13px] text-[#85858B]">
+                          Belum ada file .pdf / .csv di public/docs/
                         </p>
                       ) : (
-                        <div className="grid max-h-44 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
+                        <div className="grid max-h-44 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
                           {docAssets.map((a) => {
                             const isCsv = isCsvUrl(a.url);
                             return (
@@ -1377,25 +1387,25 @@ export function ProjectFormModal({
                                   setDownloadUrl(a.url);
                                   setShowPicker(null);
                                 }}
-                                className={`flex items-center justify-between gap-2 rounded-[6px] border px-2.5 py-2 text-left transition ${
+                                className={`flex items-center justify-between gap-2 rounded-[8px] border px-3 py-2 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                                   docFileUrl === a.url
-                                    ? 'border-[#2F81F7] bg-[#2F81F7]/15'
-                                    : 'border-[#21262D] bg-[#0D1117] hover:border-[#30363D]'
+                                    ? 'border-[#C9BFFF] bg-[#232325]'
+                                    : 'border-[#EDEDED]/[0.08] bg-[#141415] hover:border-[#EDEDED]/[0.16]'
                                 }`}
                               >
                                 <div className="min-w-0">
-                                  <p className="truncate font-mono text-xs text-[#F0F2F5]">
+                                  <p className="truncate font-mono text-[12px] text-[#EDEDED]">
                                     {a.name}
                                   </p>
-                                  <p className="truncate font-mono text-[10px] text-[#6E7681]">
+                                  <p className="truncate font-mono text-[12px] text-[#85858B]">
                                     {a.url}
                                   </p>
                                 </div>
                                 <span
-                                  className={`shrink-0 rounded-[4px] px-1.5 py-0.5 font-mono text-[10px] font-medium ${
+                                  className={`shrink-0 rounded-[4px] border px-2 py-0.5 font-mono text-[12px] tabular-nums ${
                                     isCsv
-                                      ? 'bg-[#107C41]/15 text-[#3FB950]'
-                                      : 'bg-[#DC2626]/15 text-[#F87171]'
+                                      ? 'border-[#4CC38A]/30 bg-[#4CC38A]/10 text-[#4CC38A]'
+                                      : 'border-[#E5484D]/30 bg-[#E5484D]/10 text-[#E5484D]'
                                   }`}
                                 >
                                   {isCsv ? 'CSV' : 'PDF'} · {formatBytes(a.size)}
@@ -1410,9 +1420,9 @@ export function ProjectFormModal({
                 </div>
 
                 {/* Document Metadata Fields */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className={labelClass}>Kode Dokumen (docCode)</label>
+                    <label className={labelClass}>Kode dokumen (docCode)</label>
                     <input
                       value={docCode}
                       onChange={(e) => setDocCode(e.target.value)}
@@ -1448,12 +1458,12 @@ export function ProjectFormModal({
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={labelClass}>Ukuran File (fileSize — otomatis saat upload)</label>
+                    <label className={labelClass}>Ukuran file (fileSize)</label>
                     <input
                       value={docFileSize}
                       onChange={(e) => setDocFileSize(e.target.value)}
-                      placeholder="Contoh: 1.24 MB"
-                      className={`${inputClass} font-mono`}
+                      placeholder="1.24 MB"
+                      className={`${inputClass} font-mono tabular-nums`}
                     />
                   </div>
                 </div>
@@ -1462,21 +1472,13 @@ export function ProjectFormModal({
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-end gap-2.5 border-t border-[#21262D] bg-[#161B22] px-5 py-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-[6px] border border-[#30363D] bg-[#0D1117] px-3.5 py-1.5 text-xs font-medium text-[#F0F2F5] transition hover:border-[#8B949E]/40"
-            >
+          <div className="flex items-center justify-end gap-2 border-t border-[#EDEDED]/[0.08] bg-[#141415] px-6 py-4">
+            <button type="button" onClick={onClose} className={secondaryBtnClass}>
               Batal
             </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
-            >
-              <Save className="h-3.5 w-3.5" />
-              {saving ? 'Menyimpan...' : editingProject ? 'Simpan Perubahan' : 'Buat Proyek'}
+            <button type="submit" disabled={saving} className={primaryBtnClass}>
+              <Save className="h-4 w-4" strokeWidth={1.5} />
+              {saving ? 'Menyimpan' : editingProject ? 'Simpan Perubahan' : 'Buat Proyek'}
             </button>
           </div>
         </form>

@@ -21,25 +21,23 @@ export default async function WebDevPage() {
 
   if (projects.length === 0) {
     return (
-      <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#0E0D17] text-[#E5E0EF]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_-10%,rgba(109,74,255,0.14),transparent_65%),radial-gradient(ellipse_60%_45%_at_90%_85%,rgba(201,191,255,0.06),transparent_60%)]"
-        />
+      <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#141415] text-[#EDEDED]">
         <WorkspaceNav active="webdev" />
         <main className="relative z-10 flex flex-1 items-center justify-center p-6">
-          <div className="max-w-md rounded-[16px] border border-[#484556]/35 bg-[#1C1A24]/75 p-8 text-center backdrop-blur-md">
-            <Code2 className="mx-auto mb-3 h-7 w-7 text-[#C9BFFF]" />
-            <h1 className="font-display text-[20px] text-[#E5E0EF]">
+          <div className="max-w-md rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] p-8 text-center">
+            <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#232325] text-[#A1A1A6]">
+              <Code2 className="h-4 w-4" strokeWidth={1.5} />
+            </div>
+            <h1 className="font-sans text-[20px] font-medium leading-[1.3] text-[#EDEDED]">
               Belum ada proyek Web &amp; App Dev
             </h1>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-[#C9C4D9]">
+            <p className="mt-2 text-[14px] leading-[20px] text-[#A1A1A6]">
               Tambahkan proyek kategori pengembangan website melalui panel lokal /admin untuk
               menampilkannya di sini.
             </p>
             <Link
               href="/"
-              className="mt-6 inline-flex items-center rounded-full bg-white px-5 py-2 text-[13px] font-medium text-[#0E0D17] transition-opacity duration-150 hover:opacity-90"
+              className="mt-6 inline-flex h-10 items-center justify-center rounded-[8px] bg-[#EDEDED] px-4 text-[13px] font-semibold text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
             >
               Kembali ke Overview
             </Link>

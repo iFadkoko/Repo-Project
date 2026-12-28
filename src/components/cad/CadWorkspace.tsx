@@ -133,13 +133,15 @@ export function CadWorkspace({
 
   if (!activeProject) {
     return (
-      <div className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center bg-[#0E0D17] p-8 text-center">
-        <Box className="h-8 w-8 text-[#938EA2]" />
-        <h2 className="mt-3 font-display text-[20px] text-[#E5E0EF]">
+      <div className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center bg-[#141415] p-8 text-center">
+        <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]">
+          <Box className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+        </div>
+        <h2 className="mt-4 font-sans text-[20px] font-medium leading-7 text-[#EDEDED]">
           No 3D CAD models yet
         </h2>
-        <p className="mt-1 text-[13px] text-[#C9C4D9]">
-          Add GLB, STL, or engineering drawings in data/projects.json.
+        <p className="mt-1 text-[14px] leading-5 text-[#A1A1A6]">
+          Add GLB, STL, or engineering drawings in data/projects.json
         </p>
       </div>
     );
@@ -156,8 +158,8 @@ export function CadWorkspace({
   const toolLabel = getToolLabel(cadMeta.software);
   const bodyCountLabel =
     typeof cadMeta.bodyCount === 'number'
-      ? `${cadMeta.bodyCount} ${cadMeta.bodyCount === 1 ? 'BODY' : 'BODIES'}`
-      : 'SOLID MESH';
+      ? `${cadMeta.bodyCount} ${cadMeta.bodyCount === 1 ? 'body' : 'bodies'}`
+      : 'Solid mesh';
   const hasDrawingSheet =
     Boolean(cadMeta.blueprintSvg) ||
     cadMeta.bomRows.length > 0 ||
@@ -167,12 +169,12 @@ export function CadWorkspace({
     <div
       ref={stageRef}
       className={cn(
-        'relative flex flex-col overflow-hidden bg-[#0E0D17] text-[#E5E0EF]',
+        'relative flex flex-col overflow-hidden bg-[#141415] text-[#EDEDED]',
         isFullscreen ? 'h-screen w-screen' : 'min-h-screen lg:h-screen'
       )}
     >
       {/* UPPER / FULL-BLEED 3D VIEWPORT STAGE */}
-      <div className="relative flex-1 min-h-[380px] sm:min-h-[460px] lg:min-h-0">
+      <div className="relative min-h-[380px] flex-1 sm:min-h-[460px] lg:min-h-0">
         {has3dModel && activeModelUrl ? (
           <StlViewport
             stlUrl={activeModelUrl}
@@ -191,20 +193,25 @@ export function CadWorkspace({
             className="absolute inset-0"
           />
         ) : (
-          /* 2D Blueprint Fallback styled in Stitch violet-obsidian */
-          <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#302174]/30 via-[#0E0D17] to-[#14121C]">
-            <div className="flex h-full w-full items-center justify-center overflow-auto p-14 sm:p-20">
+          /* 2D Blueprint Fallback on Matte Graphite Stage */
+          <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#18181A_0%,#141415_70%)]">
+            <div className="flex h-full w-full items-center justify-center overflow-auto p-12 sm:p-16">
               {cadMeta.blueprintSvg ? (
                 <img
                   src={cadMeta.blueprintSvg}
                   alt={activeProject.title}
-                  className="max-h-full max-w-full rounded-2xl border border-[#484556]/45 bg-[#14121C] object-contain shadow-xl transition-transform duration-150"
+                  className="max-h-full max-w-full rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] object-contain transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{ transform: `scale(${blueprintZoom / 100})` }}
                 />
               ) : (
-                <div className="flex flex-col items-center gap-2 text-[#938EA2]">
-                  <Box className="h-8 w-8" />
-                  <span className="font-mono text-[12px]">
+                <div className="flex flex-col items-center gap-3 text-[#85858B]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]">
+                    <Box
+                      className="h-4 w-4 text-[#A1A1A6]"
+                      strokeWidth={1.5}
+                    />
+                  </div>
+                  <span className="font-mono text-[12px] leading-4">
                     No 3D preview or blueprint available
                   </span>
                 </div>
@@ -214,18 +221,18 @@ export function CadWorkspace({
         )}
 
         {/* FLOATING UI OVERLAY (pointer-events-none wrapper so WebGL orbit stays seamless) */}
-        <div className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-4 pt-[78px] sm:px-8 lg:px-10 lg:pb-7 lg:pt-[84px]">
+        <div className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 pb-6 pt-20 sm:px-8 lg:px-10">
           {/* TOP ROW: Model Title + Clickable ISO X Y Z Cube & Fullscreen */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="pointer-events-auto min-w-0 flex flex-col gap-0.5">
-              <h1 className="truncate font-display text-[22px] leading-tight tracking-[-0.02em] text-[#E5E0EF] sm:text-[28px] lg:text-[32px]">
+          <div className="flex items-start justify-between gap-4">
+            <div className="pointer-events-auto flex min-w-0 flex-col gap-1">
+              <h1 className="truncate font-sans text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EDEDED] sm:text-[28px] lg:text-[32px]">
                 {activeProject.title}
               </h1>
-              <p className="truncate font-mono text-[11px] uppercase tracking-[0.04em] text-[#938EA2] sm:text-[12px]">
+              <p className="truncate font-mono text-[12px] leading-4 tracking-normal tabular-nums text-[#85858B]">
                 {has3dModel
                   ? `${activeFormat.toUpperCase()} · ${bodyCountLabel}`
-                  : `2D BLUEPRINT · ${cadMeta.drawingNumber}`}
-                <span className="hidden sm:inline"> · DRAG TO ORBIT</span>
+                  : `2D blueprint · ${cadMeta.drawingNumber}`}
+                <span className="hidden sm:inline"> · Drag to orbit</span>
               </p>
             </div>
 
@@ -234,10 +241,13 @@ export function CadWorkspace({
                 <button
                   type="button"
                   onClick={() => setSheetOpen(true)}
-                  className="hidden items-center gap-1.5 rounded-full border border-[#484556]/45 bg-[#201E29]/75 px-3.5 py-2 text-[12px] font-medium text-[#E5E0EF] backdrop-blur-md transition-colors hover:bg-[#2B2933] sm:inline-flex"
+                  className="hidden items-center gap-2 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 px-3 py-2 text-[12px] font-medium leading-4 text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] sm:inline-flex"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#C9BFFF]" />
-                  <span>Drawing Sheet</span>
+                  <FileText
+                    className="h-4 w-4 text-[#A1A1A6]"
+                    strokeWidth={1.5}
+                  />
+                  <span>Drawing sheet</span>
                 </button>
               )}
 
@@ -248,11 +258,11 @@ export function CadWorkspace({
                   onClick={handleResetView}
                   title="Reset camera to ISO view"
                   aria-label="Reset camera to ISO view"
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-[#484556]/45 bg-[#201E29]/75 px-3 py-1.5 font-mono text-[11px] font-medium text-[#E5E0EF] backdrop-blur-md transition-colors hover:border-[#C9BFFF]/60 hover:bg-[#2B2933]"
+                  className="group inline-flex items-center gap-2 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 px-3 py-2 font-mono text-[12px] font-medium leading-4 tabular-nums text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                 >
                   <svg
                     viewBox="0 0 28 24"
-                    className="h-4 w-5 shrink-0"
+                    className="h-4 w-4 shrink-0"
                     fill="none"
                     aria-hidden="true"
                   >
@@ -262,7 +272,7 @@ export function CadWorkspace({
                       x2="14"
                       y2="4"
                       stroke="#C9BFFF"
-                      strokeWidth="1.6"
+                      strokeWidth="1.5"
                       strokeLinecap="round"
                     />
                     <line
@@ -270,8 +280,8 @@ export function CadWorkspace({
                       y1="14"
                       x2="22"
                       y2="19"
-                      stroke="#F87171"
-                      strokeWidth="1.6"
+                      stroke="#E5484D"
+                      strokeWidth="1.5"
                       strokeLinecap="round"
                     />
                     <line
@@ -279,20 +289,18 @@ export function CadWorkspace({
                       y1="14"
                       x2="6"
                       y2="19"
-                      stroke="#34D399"
-                      strokeWidth="1.6"
+                      stroke="#4CC38A"
+                      strokeWidth="1.5"
                       strokeLinecap="round"
                     />
-                    <circle cx="14" cy="14" r="1.5" fill="#E5E0EF" />
+                    <circle cx="14" cy="14" r="1.5" fill="#EDEDED" />
                   </svg>
-                  <span className="tracking-[0.06em] text-[#E5E0EF]">ISO</span>
-                  <span className="hidden text-[10px] text-[#938EA2] sm:inline">
-                    XYZ
-                  </span>
+                  <span>ISO</span>
+                  <span className="hidden text-[#85858B] sm:inline">XYZ</span>
                 </button>
               )}
 
-              {/* Fullscreen Pill Button */}
+              {/* Fullscreen Button */}
               <button
                 type="button"
                 onClick={handleToggleFullscreen}
@@ -302,15 +310,21 @@ export function CadWorkspace({
                     : 'Enter fullscreen 3D view'
                 }
                 aria-pressed={isFullscreen}
-                className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-[#484556]/45 bg-[#201E29]/75 text-[12px] font-medium text-[#E5E0EF] backdrop-blur-md transition-colors hover:bg-[#2B2933] sm:h-auto sm:w-auto sm:px-3.5 sm:py-2"
+                className="inline-flex h-8 w-8 items-center justify-center gap-2 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 text-[12px] font-medium leading-4 text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] sm:h-auto sm:w-auto sm:px-3 sm:py-2"
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#C9BFFF]" />
+                  <Minimize2
+                    className="h-4 w-4 text-[#A1A1A6]"
+                    strokeWidth={1.5}
+                  />
                 ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#C9BFFF]" />
+                  <Maximize2
+                    className="h-4 w-4 text-[#A1A1A6]"
+                    strokeWidth={1.5}
+                  />
                 )}
                 <span className="hidden sm:inline">
-                  {isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+                  {isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
                 </span>
               </button>
             </div>
@@ -320,8 +334,8 @@ export function CadWorkspace({
           {!isFullscreen && (
             <div className="relative hidden flex-1 items-center lg:flex">
               <aside
-                aria-label="3D Models"
-                className="pointer-events-auto flex max-h-[calc(100vh-280px)] w-[236px] flex-col gap-1 overflow-y-auto rounded-2xl border border-[#484556]/35 bg-[#201E29]/70 p-2 shadow-xl shadow-black/25 backdrop-blur-md"
+                aria-label="3D models"
+                className="pointer-events-auto flex max-h-[calc(100vh-280px)] w-[240px] flex-col gap-1 overflow-y-auto rounded-[16px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-2"
               >
                 {orderedProjects.map((project) => {
                   const isActive = project.slug === activeProject.slug;
@@ -333,7 +347,7 @@ export function CadWorkspace({
                       ? 'GLB'
                       : meta?.stlUrl
                       ? 'STL'
-                      : `2D · REV ${meta?.revision ?? 'A'}`;
+                      : `2D · Rev ${meta?.revision ?? 'A'}`;
 
                   return (
                     <button
@@ -342,24 +356,24 @@ export function CadWorkspace({
                       onClick={() => handleSelectProject(project)}
                       aria-current={isActive ? 'page' : undefined}
                       className={cn(
-                        'flex w-full flex-col gap-0.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-150',
+                        'flex w-full flex-col gap-1 rounded-[8px] border px-3 py-2 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                         isActive
-                          ? 'border-[#C9BFFF]/45 bg-[#2B2933]/90'
-                          : 'border-transparent hover:bg-[#2B2933]/50'
+                          ? 'border-[#C9BFFF]/60 bg-[#232325]'
+                          : 'border-transparent hover:bg-[#232325]/60'
                       )}
                     >
                       <span
                         className={cn(
-                          'truncate text-[14px] font-semibold leading-snug',
-                          isActive ? 'text-[#E5E0EF]' : 'text-[#C9C4D9]'
+                          'truncate font-sans text-[14px] font-medium leading-5',
+                          isActive ? 'text-[#EDEDED]' : 'text-[#A1A1A6]'
                         )}
                       >
                         {project.title}
                       </span>
                       <span
                         className={cn(
-                          'truncate font-mono text-[11px]',
-                          isActive ? 'text-[#C9BFFF]' : 'text-[#938EA2]'
+                          'truncate font-mono text-[12px] leading-4 tabular-nums',
+                          isActive ? 'text-[#A1A1A6]' : 'text-[#85858B]'
                         )}
                       >
                         {formatTag}
@@ -373,33 +387,33 @@ export function CadWorkspace({
 
           {/* BOTTOM ROW: XYZ Origin Triad + Desktop (or Fullscreen) Floating Dock */}
           <div className="flex items-end justify-between gap-4">
-            {/* Compact SolidWorks-style XYZ Origin Triad */}
-            <div className="pointer-events-none flex select-none items-center gap-2 opacity-85">
+            {/* Compact XYZ Origin Triad */}
+            <div className="pointer-events-none flex select-none items-center gap-2">
               <svg
-                width="26"
-                height="26"
+                width="24"
+                height="24"
                 viewBox="0 0 28 28"
                 fill="none"
                 aria-hidden="true"
               >
                 <path
                   d="M10 18V5M10 18L22 21M10 18L3 24"
-                  stroke="#C9BFFF"
+                  stroke="#A1A1A6"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
-                <circle cx="10" cy="18" r="2" fill="#C9BFFF" />
+                <circle cx="10" cy="18" r="2" fill="#EDEDED" />
               </svg>
               <div className="flex flex-col">
-                <span className="font-mono text-[11px] font-medium text-[#C9BFFF]">
+                <span className="font-mono text-[12px] font-medium leading-4 tabular-nums text-[#EDEDED]">
                   XYZ
                 </span>
-                <span className="hidden font-mono text-[10px] text-[#938EA2] xl:inline">
+                <span className="hidden font-mono text-[12px] leading-4 tabular-nums text-[#85858B] xl:inline">
                   {toolLabel}
                   {typeof cadMeta.triangleCount === 'number'
-                    ? ` · ${cadMeta.triangleCount.toLocaleString('en-US')} TRIS`
+                    ? ` · ${cadMeta.triangleCount.toLocaleString('en-US')} tris`
                     : ''}{' '}
-                  · MM
+                  · mm
                 </span>
               </div>
             </div>
@@ -407,7 +421,7 @@ export function CadWorkspace({
             {/* Desktop Floating Controls Dock (also visible in fullscreen on any screen) */}
             <div
               className={cn(
-                'pointer-events-auto items-center justify-center gap-2.5',
+                'pointer-events-auto items-center justify-center gap-3',
                 isFullscreen ? 'flex flex-wrap' : 'hidden lg:flex'
               )}
             >
@@ -416,7 +430,7 @@ export function CadWorkspace({
                 <div
                   role="tablist"
                   aria-label="Model format"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#484556]/45 bg-[#201E29]/80 p-1 backdrop-blur-md"
+                  className="inline-flex items-center gap-1 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-1"
                 >
                   <button
                     type="button"
@@ -424,10 +438,10 @@ export function CadWorkspace({
                     aria-selected={activeFormat === 'glb'}
                     onClick={() => setModelFormat('glb')}
                     className={cn(
-                      'rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors',
+                      'rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                       activeFormat === 'glb'
-                        ? 'bg-white text-[#0E0D17]'
-                        : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                        ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                        : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
                     )}
                   >
                     GLB Color
@@ -438,10 +452,10 @@ export function CadWorkspace({
                     aria-selected={activeFormat === 'stl'}
                     onClick={() => setModelFormat('stl')}
                     className={cn(
-                      'rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors',
+                      'rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                       activeFormat === 'stl'
-                        ? 'bg-white text-[#0E0D17]'
-                        : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                        ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                        : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
                     )}
                   >
                     STL Mesh
@@ -454,27 +468,20 @@ export function CadWorkspace({
                 <div
                   role="toolbar"
                   aria-label="Viewport shading and helpers"
-                  className="inline-flex items-center gap-1 rounded-full border border-[#484556]/45 bg-[#201E29]/80 p-1 backdrop-blur-md"
+                  className="inline-flex items-center gap-1 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-1"
                 >
                   <button
                     type="button"
                     onClick={() => setRenderMode('shaded')}
                     aria-pressed={renderMode === 'shaded'}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors',
+                      'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                       renderMode === 'shaded'
-                        ? 'bg-[#36333E] text-[#E5E0EF]'
-                        : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                        ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                        : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
                     )}
                   >
-                    <Box
-                      className={cn(
-                        'h-3.5 w-3.5',
-                        renderMode === 'shaded'
-                          ? 'text-[#C9BFFF]'
-                          : 'text-current'
-                      )}
-                    />
+                    <Box className="h-4 w-4 text-current" strokeWidth={1.5} />
                     <span>Shaded</span>
                   </button>
                   <button
@@ -482,19 +489,15 @@ export function CadWorkspace({
                     onClick={() => setRenderMode('wireframe')}
                     aria-pressed={renderMode === 'wireframe'}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors',
+                      'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                       renderMode === 'wireframe'
-                        ? 'bg-[#36333E] text-[#E5E0EF]'
-                        : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                        ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                        : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
                     )}
                   >
                     <Waypoints
-                      className={cn(
-                        'h-3.5 w-3.5',
-                        renderMode === 'wireframe'
-                          ? 'text-[#C9BFFF]'
-                          : 'text-current'
-                      )}
+                      className="h-4 w-4 text-current"
+                      strokeWidth={1.5}
                     />
                     <span>Wireframe</span>
                   </button>
@@ -503,42 +506,44 @@ export function CadWorkspace({
                     onClick={() => setShowGrid((prev) => !prev)}
                     aria-pressed={showGrid}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors',
+                      'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                       showGrid
-                        ? 'bg-[#36333E]/70 text-[#E5E0EF]'
-                        : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                        ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                        : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
                     )}
                   >
                     <Grid3x3
-                      className={cn(
-                        'h-3.5 w-3.5',
-                        showGrid ? 'text-[#C9BFFF]' : 'text-current'
-                      )}
+                      className="h-4 w-4 text-current"
+                      strokeWidth={1.5}
                     />
                     <span>Grid</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleResetView}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium text-[#C9C4D9] transition-colors hover:text-[#E5E0EF]"
+                    className="inline-flex items-center gap-2 rounded-[8px] border border-transparent px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325]/60 hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Reset View</span>
+                    <RotateCcw
+                      className="h-4 w-4 text-current"
+                      strokeWidth={1.5}
+                    />
+                    <span>Reset view</span>
                   </button>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1 rounded-full border border-[#484556]/45 bg-[#201E29]/80 p-1 backdrop-blur-md">
+                <div className="inline-flex items-center gap-1 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-1">
                   <button
                     type="button"
                     onClick={() =>
                       setBlueprintZoom((z) => Math.max(60, z - 20))
                     }
-                    className="rounded-full p-1.5 text-[#C9C4D9] hover:text-[#E5E0EF]"
-                    title="Zoom Out"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+                    title="Zoom out"
+                    aria-label="Zoom out"
                   >
-                    <ZoomOut className="h-3.5 w-3.5" />
+                    <ZoomOut className="h-4 w-4" strokeWidth={1.5} />
                   </button>
-                  <span className="min-w-[44px] text-center font-mono text-[11px] text-[#E5E0EF]">
+                  <span className="min-w-[48px] text-center font-mono text-[12px] leading-4 tabular-nums text-[#EDEDED]">
                     {blueprintZoom}%
                   </span>
                   <button
@@ -546,34 +551,35 @@ export function CadWorkspace({
                     onClick={() =>
                       setBlueprintZoom((z) => Math.min(200, z + 20))
                     }
-                    className="rounded-full p-1.5 text-[#C9C4D9] hover:text-[#E5E0EF]"
-                    title="Zoom In"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+                    title="Zoom in"
+                    aria-label="Zoom in"
                   >
-                    <ZoomIn className="h-3.5 w-3.5" />
+                    <ZoomIn className="h-4 w-4" strokeWidth={1.5} />
                   </button>
                   <button
                     type="button"
                     onClick={() => setBlueprintZoom(100)}
-                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium text-[#C9C4D9] hover:text-[#E5E0EF]"
+                    className="inline-flex items-center gap-2 rounded-[8px] px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
+                    <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
                     <span>Reset</span>
                   </button>
                 </div>
               )}
 
-              {/* Primary White Pill Download CTA */}
+              {/* Primary Download CTA */}
               {downloadHref && (
                 <a
                   href={downloadHref}
                   download
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2 text-[12px] font-medium text-[#0E0D17] transition-opacity duration-150 hover:opacity-90"
+                  className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[12px] font-medium leading-4 text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                 >
-                  <Download className="h-3.5 w-3.5" />
+                  <Download className="h-4 w-4" strokeWidth={1.5} />
                   <span>
                     {has3dModel
                       ? `Download .${activeFormat.toUpperCase()}`
-                      : 'Download Blueprint'}
+                      : 'Download blueprint'}
                   </span>
                 </a>
               )}
@@ -585,14 +591,14 @@ export function CadWorkspace({
         </div>
       </div>
 
-      {/* MOBILE BOTTOM FROSTED CONTROL SHEET (Matches 3DDesignViewerMobile.html) */}
+      {/* MOBILE BOTTOM CONTROL SHEET */}
       {!isFullscreen && (
         <section
           aria-label="3D model controls"
-          className="relative z-20 flex w-full flex-col gap-3.5 rounded-t-2xl border-t border-[#E5E0EF]/15 bg-[#14121C]/90 px-4 pb-5 pt-4 backdrop-blur-xl lg:hidden"
+          className="relative z-20 flex w-full flex-col gap-3 rounded-t-[16px] border-t border-[rgba(237,237,237,0.08)] bg-[#19191B] px-4 pb-6 pt-4 lg:hidden"
         >
           {/* 2-Column Model Picker Grid */}
-          <div className="grid max-h-[168px] grid-cols-2 gap-2 overflow-y-auto pr-0.5">
+          <div className="grid max-h-[168px] grid-cols-2 gap-2 overflow-y-auto pr-1">
             {orderedProjects.map((project) => {
               const isActive = project.slug === activeProject.slug;
               const meta = project.cadMeta;
@@ -603,7 +609,7 @@ export function CadWorkspace({
                   ? 'GLB'
                   : meta?.stlUrl
                   ? 'STL'
-                  : `2D · REV ${meta?.revision ?? 'A'}`;
+                  : `2D · Rev ${meta?.revision ?? 'A'}`;
 
               return (
                 <button
@@ -612,24 +618,24 @@ export function CadWorkspace({
                   onClick={() => handleSelectProject(project)}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'flex flex-col gap-0.5 rounded-xl border px-3.5 py-2.5 text-left backdrop-blur-md transition-colors',
+                    'flex flex-col gap-1 rounded-[8px] border px-3 py-2 text-left transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                     isActive
-                      ? 'border-[#C9BFFF]/55 bg-[#E5E0EF]/10'
-                      : 'border-[#E5E0EF]/12 bg-[#E5E0EF]/5 hover:bg-[#E5E0EF]/10'
+                      ? 'border-[#C9BFFF]/60 bg-[#232325]'
+                      : 'border-[rgba(237,237,237,0.08)] bg-[#141415] hover:bg-[#232325]/60'
                   )}
                 >
                   <span
                     className={cn(
-                      'truncate text-[14px] font-semibold leading-snug',
-                      isActive ? 'text-[#E5E0EF]' : 'text-[#C9C4D9]'
+                      'truncate font-sans text-[14px] font-medium leading-5',
+                      isActive ? 'text-[#EDEDED]' : 'text-[#A1A1A6]'
                     )}
                   >
                     {project.title}
                   </span>
                   <span
                     className={cn(
-                      'truncate font-mono text-[11px]',
-                      isActive ? 'text-[#C9BFFF]' : 'text-[#938EA2]'
+                      'truncate font-mono text-[12px] leading-4 tabular-nums',
+                      isActive ? 'text-[#A1A1A6]' : 'text-[#85858B]'
                     )}
                   >
                     {formatTag}
@@ -639,13 +645,13 @@ export function CadWorkspace({
             })}
           </div>
 
-          {/* Mobile Controls Row: Format Pill + Shading/Grid/Reset Pills */}
+          {/* Mobile Controls Row: Format Switcher + Shading/Grid/Reset */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             {hasGlb && hasStl && (
               <div
                 role="tablist"
                 aria-label="Model format"
-                className="inline-flex items-center gap-1 rounded-full border border-[#E5E0EF]/15 bg-[#E5E0EF]/5 p-1 backdrop-blur-md"
+                className="inline-flex items-center gap-1 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#141415] p-1"
               >
                 <button
                   type="button"
@@ -653,10 +659,10 @@ export function CadWorkspace({
                   aria-selected={activeFormat === 'glb'}
                   onClick={() => setModelFormat('glb')}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
+                    'rounded-[8px] border px-3 py-1 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                     activeFormat === 'glb'
-                      ? 'bg-white text-[#0E0D17]'
-                      : 'text-[#C9C4D9]'
+                      ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                      : 'border-transparent text-[#A1A1A6]'
                   )}
                 >
                   GLB
@@ -667,10 +673,10 @@ export function CadWorkspace({
                   aria-selected={activeFormat === 'stl'}
                   onClick={() => setModelFormat('stl')}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
+                    'rounded-[8px] border px-3 py-1 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                     activeFormat === 'stl'
-                      ? 'bg-white text-[#0E0D17]'
-                      : 'text-[#C9C4D9]'
+                      ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                      : 'border-transparent text-[#A1A1A6]'
                   )}
                 >
                   STL
@@ -682,17 +688,17 @@ export function CadWorkspace({
               <div
                 role="toolbar"
                 aria-label="Viewport controls"
-                className="inline-flex items-center gap-1 rounded-full border border-[#E5E0EF]/15 bg-[#E5E0EF]/5 p-1 backdrop-blur-md"
+                className="inline-flex items-center gap-1 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#141415] p-1"
               >
                 <button
                   type="button"
                   onClick={() => setRenderMode('shaded')}
                   aria-pressed={renderMode === 'shaded'}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
+                    'rounded-[8px] border px-3 py-1 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                     renderMode === 'shaded'
-                      ? 'bg-[#E5E0EF]/15 text-[#E5E0EF]'
-                      : 'text-[#C9C4D9]'
+                      ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                      : 'border-transparent text-[#A1A1A6]'
                   )}
                 >
                   Shaded
@@ -702,10 +708,10 @@ export function CadWorkspace({
                   onClick={() => setRenderMode('wireframe')}
                   aria-pressed={renderMode === 'wireframe'}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
+                    'rounded-[8px] border px-3 py-1 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                     renderMode === 'wireframe'
-                      ? 'bg-[#E5E0EF]/15 text-[#E5E0EF]'
-                      : 'text-[#C9C4D9]'
+                      ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                      : 'border-transparent text-[#A1A1A6]'
                   )}
                 >
                   Wire
@@ -716,39 +722,42 @@ export function CadWorkspace({
                   aria-label="Toggle grid"
                   aria-pressed={showGrid}
                   className={cn(
-                    'inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors',
+                    'inline-flex h-8 w-8 items-center justify-center rounded-[8px] border transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                     showGrid
-                      ? 'bg-[#E5E0EF]/15 text-[#C9BFFF]'
-                      : 'text-[#C9C4D9]'
+                      ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                      : 'border-transparent text-[#A1A1A6]'
                   )}
                 >
-                  <Grid3x3 className="h-3.5 w-3.5" />
+                  <Grid3x3 className="h-4 w-4 text-current" strokeWidth={1.5} />
                 </button>
                 <button
                   type="button"
                   onClick={handleResetView}
                   aria-label="Reset view"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#C9C4D9] hover:text-[#E5E0EF]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-transparent text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
+                  <RotateCcw
+                    className="h-4 w-4 text-current"
+                    strokeWidth={1.5}
+                  />
                 </button>
               </div>
             )}
           </div>
 
-          {/* Mobile Primary Full-Width White CTA + Optional Drawing Sheet */}
+          {/* Mobile Primary Full-Width CTA + Optional Drawing Sheet */}
           <div className="flex items-center gap-2">
             {downloadHref && (
               <a
                 href={downloadHref}
                 download
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-[14px] font-medium text-[#0E0D17] transition-opacity hover:opacity-90"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-[8px] bg-[#EDEDED] px-4 py-3 text-[14px] font-medium leading-5 text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-4 w-4" strokeWidth={1.5} />
                 <span>
                   {has3dModel
                     ? `Download .${activeFormat.toUpperCase()}`
-                    : 'Download Blueprint'}
+                    : 'Download blueprint'}
                 </span>
               </a>
             )}
@@ -756,10 +765,13 @@ export function CadWorkspace({
               <button
                 type="button"
                 onClick={() => setSheetOpen(true)}
-                aria-label="Open Drawing Sheet"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#484556]/50 bg-[#201E29]/80 px-3.5 py-2.5 text-[13px] font-medium text-[#E5E0EF] backdrop-blur-md"
+                aria-label="Open drawing sheet"
+                className="inline-flex items-center justify-center gap-2 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#232325] px-4 py-3 text-[14px] font-medium leading-5 text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
               >
-                <FileText className="h-4 w-4 text-[#C9BFFF]" />
+                <FileText
+                  className="h-4 w-4 text-[#A1A1A6]"
+                  strokeWidth={1.5}
+                />
                 <span className="hidden xs:inline">Sheet</span>
               </button>
             )}
@@ -767,66 +779,66 @@ export function CadWorkspace({
         </section>
       )}
 
-      {/* OPTIONAL DRAWING SHEET MODAL (Violet-Obsidian Glass Theme) */}
+      {/* DRAWING SHEET MODAL */}
       {sheetOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E0D17]/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F0F10]/80 p-4 transition-opacity duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           role="dialog"
           aria-modal="true"
-          aria-label={`Drawing Sheet — ${activeProject.title}`}
+          aria-label={`Drawing sheet — ${activeProject.title}`}
           onClick={() => setSheetOpen(false)}
         >
           <div
-            className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#484556]/55 bg-[#14121C]/95 shadow-2xl backdrop-blur-xl"
+            className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-[16px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[#484556]/35 px-5 py-4">
+            <div className="flex items-center justify-between gap-4 border-b border-[rgba(237,237,237,0.08)] px-6 py-4">
               <div className="min-w-0">
-                <h2 className="truncate font-display text-[18px] text-[#E5E0EF]">
-                  Drawing Sheet &amp; BOM — {activeProject.title}
+                <h2 className="truncate font-sans text-[18px] font-medium leading-6 text-[#EDEDED]">
+                  Drawing sheet &amp; BOM — {activeProject.title}
                 </h2>
-                <p className="mt-0.5 font-mono text-[11px] text-[#938EA2]">
-                  {cadMeta.drawingNumber} · {cadMeta.software} · REV{' '}
+                <p className="mt-1 font-mono text-[12px] leading-4 tabular-nums text-[#85858B]">
+                  {cadMeta.drawingNumber} · {cadMeta.software} · Rev{' '}
                   {cadMeta.revision}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSheetOpen(false)}
-                aria-label="Close Drawing Sheet"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#484556]/45 bg-[#201E29]/70 text-[#C9C4D9] transition-colors hover:bg-[#2B2933] hover:text-[#E5E0EF]"
+                aria-label="Close drawing sheet"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#232325] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 space-y-5 overflow-y-auto p-5">
+            <div className="flex-1 space-y-6 overflow-y-auto p-6">
               {/* Summary */}
-              <p className="text-[14px] leading-relaxed text-[#C9C4D9]">
+              <p className="text-[14px] leading-6 text-[#A1A1A6]">
                 {activeProject.description || activeProject.summary}
               </p>
 
               {/* Key Dimensions Grid */}
               {cadMeta.dimensions.length > 0 && (
                 <div>
-                  <div className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#938EA2]">
-                    KEY DIMENSIONS
+                  <div className="mb-2 font-mono text-[12px] font-medium leading-4 text-[#85858B]">
+                    Key dimensions
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {cadMeta.dimensions.map((dim, idx) => (
                       <div
                         key={`${dim.label}-${idx}`}
-                        className="rounded-xl border border-[#484556]/40 bg-[#1C1A24] px-3.5 py-2.5"
+                        className="rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#141415] px-4 py-3"
                       >
-                        <div className="text-[11px] text-[#938EA2]">
+                        <div className="text-[12px] leading-4 text-[#85858B]">
                           {dim.label}
                         </div>
-                        <div className="mt-0.5 font-mono text-[13px] font-medium text-[#E5E0EF]">
+                        <div className="mt-1 font-mono text-[14px] font-medium leading-5 tabular-nums text-[#EDEDED]">
                           {dim.value}{' '}
                           {dim.unit && (
-                            <span className="text-[11px] font-normal text-[#938EA2]">
+                            <span className="text-[12px] font-normal text-[#85858B]">
                               {dim.unit}
                             </span>
                           )}
@@ -840,36 +852,36 @@ export function CadWorkspace({
               {/* BOM Table */}
               {cadMeta.bomRows.length > 0 && (
                 <div>
-                  <div className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#938EA2]">
-                    BILL OF MATERIALS (BOM)
+                  <div className="mb-2 font-mono text-[12px] font-medium leading-4 text-[#85858B]">
+                    Bill of materials (BOM)
                   </div>
-                  <div className="overflow-x-auto rounded-xl border border-[#484556]/40">
-                    <table className="w-full border-collapse text-left text-[12px]">
+                  <div className="overflow-x-auto rounded-[12px] border border-[rgba(237,237,237,0.08)]">
+                    <table className="w-full border-collapse text-left text-[13px] leading-5">
                       <thead>
-                        <tr className="border-b border-[#484556]/35 bg-[#201E29] font-mono text-[10px] uppercase tracking-wider text-[#938EA2]">
-                          <th className="px-3.5 py-2.5">No</th>
-                          <th className="px-3.5 py-2.5">Part Number</th>
-                          <th className="px-3.5 py-2.5">Description</th>
-                          <th className="px-3.5 py-2.5">Material</th>
-                          <th className="px-3.5 py-2.5 text-right">Qty</th>
+                        <tr className="border-b border-[rgba(237,237,237,0.08)] bg-[#232325] font-mono text-[12px] font-medium leading-4 text-[#85858B]">
+                          <th className="px-4 py-3 text-right">No</th>
+                          <th className="px-4 py-3">Part number</th>
+                          <th className="px-4 py-3">Description</th>
+                          <th className="px-4 py-3">Material</th>
+                          <th className="px-4 py-3 text-right">Qty</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#484556]/25 bg-[#0E0D17]">
+                      <tbody className="divide-y divide-[rgba(237,237,237,0.08)] bg-[#0F0F10]">
                         {cadMeta.bomRows.map((row) => (
                           <tr key={`${row.itemNo}-${row.partNumber}`}>
-                            <td className="px-3.5 py-2.5 font-mono text-[#938EA2]">
+                            <td className="px-4 py-3 text-right font-mono tabular-nums text-[#85858B]">
                               {row.itemNo}
                             </td>
-                            <td className="px-3.5 py-2.5 font-mono text-[#C9BFFF]">
+                            <td className="px-4 py-3 font-mono tabular-nums text-[#EDEDED]">
                               {row.partNumber}
                             </td>
-                            <td className="px-3.5 py-2.5 text-[#E5E0EF]">
+                            <td className="px-4 py-3 text-[#EDEDED]">
                               {row.description}
                             </td>
-                            <td className="px-3.5 py-2.5 text-[#C9C4D9]">
+                            <td className="px-4 py-3 text-[#A1A1A6]">
                               {row.material}
                             </td>
-                            <td className="px-3.5 py-2.5 text-right font-mono text-[#E5E0EF]">
+                            <td className="px-4 py-3 text-right font-mono tabular-nums text-[#EDEDED]">
                               {row.qty}
                             </td>
                           </tr>

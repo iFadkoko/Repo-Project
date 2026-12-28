@@ -54,24 +54,29 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
   return (
     <header
       className={cn(
-        'z-40 h-[64px] transition-colors duration-150 no-print',
+        'z-40 h-16 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] no-print',
         isLight
-          ? 'sticky top-0 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 text-[#1F2328] backdrop-blur-md'
-          : 'fixed inset-x-0 top-0 border-b border-transparent bg-transparent text-white'
+          ? 'sticky top-0 border-b border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] text-[#171717]'
+          : 'fixed inset-x-0 top-0 border-b border-transparent bg-transparent text-[#EDEDED]'
       )}
     >
-      <div className="mx-auto grid h-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 md:grid-cols-[1fr_auto_1fr] lg:px-10">
+      <div className="mx-auto grid h-full w-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-6 sm:px-8 md:grid-cols-[1fr_auto_1fr] lg:px-10">
         {/* Left: Brand Identity (identical across all pages) */}
         <div className="flex items-center">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+            className={cn(
+              'inline-flex items-center gap-2 whitespace-nowrap rounded-[8px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+              isLight
+                ? 'focus-visible:outline-[#171717]'
+                : 'focus-visible:outline-[#C9BFFF]'
+            )}
           >
             <span
               className={cn(
-                'text-[15px] font-semibold tracking-tight',
-                isLight ? 'text-[#1F2328]' : 'text-white'
+                'text-[16px] font-semibold leading-none tracking-normal',
+                isLight ? 'text-[#171717]' : 'text-[#EDEDED]'
               )}
             >
               iFad-DeV / My Repo
@@ -82,7 +87,7 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
         {/* Center: Primary 4 Links (identical position & spacing on every page) */}
         <nav
           aria-label="Primary"
-          className="hidden items-center justify-center gap-7 md:flex"
+          className="hidden items-center justify-center gap-8 md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = current === item.id;
@@ -92,22 +97,22 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'relative py-1 text-[14px] font-medium transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]',
+                  'relative rounded-[4px] py-1 text-[14px] font-medium leading-5 tracking-normal transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
                   isLight
                     ? isActive
-                      ? 'text-[#1F2328]'
-                      : 'text-[#57606A] hover:text-[#1F2328]'
+                      ? 'text-[#171717] focus-visible:outline-[#171717]'
+                      : 'text-[#525252] hover:text-[#171717] focus-visible:outline-[#171717]'
                     : isActive
-                      ? 'text-white'
-                      : 'text-white/75 hover:text-white'
+                      ? 'text-[#EDEDED] focus-visible:outline-[#C9BFFF]'
+                      : 'text-[#A1A1A6] hover:text-[#EDEDED] focus-visible:outline-[#C9BFFF]'
                 )}
               >
                 <span>{item.label}</span>
                 {isActive && (
                   <span
                     className={cn(
-                      'absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full',
-                      isLight ? 'bg-[#DC2626]' : 'bg-[#C9BFFF]'
+                      'absolute inset-x-0 -bottom-0.5 h-[2px]',
+                      isLight ? 'bg-[#171717]' : 'bg-[#C9BFFF]'
                     )}
                     aria-hidden="true"
                   />
@@ -118,36 +123,28 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
         </nav>
 
         {/* Right: Actions & Mobile Toggle */}
-        <div className="flex items-center justify-end gap-2.5">
+        <div className="flex items-center justify-end gap-2">
           {showAdmin && (
             <Link
               href="/admin"
               className={cn(
-                'hidden items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-150 sm:inline-flex',
+                'hidden items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 tracking-normal transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex',
                 isLight
-                  ? 'border-[#E5E7EB] bg-[#F6F8FA] text-[#1F2328] hover:border-[#D0D7DE] hover:bg-[#EFF2F5]'
+                  ? 'border-[rgba(23,23,23,0.08)] bg-[#F4F4F5] text-[#171717] hover:border-[rgba(23,23,23,0.14)] hover:bg-[#EAEAEF] focus-visible:outline-[#171717]'
                   : current === 'admin'
-                    ? 'border-[#C9BFFF]/60 bg-[#6D4AFF]/25 text-[#C9BFFF] backdrop-blur-md'
-                    : 'border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
+                    ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED] focus-visible:outline-[#C9BFFF]'
+                    : 'border-[rgba(237,237,237,0.12)] bg-[#19191B] text-[#EDEDED] hover:border-[rgba(237,237,237,0.2)] hover:bg-[#232325] focus-visible:outline-[#C9BFFF]'
               )}
               title="Local Admin CMS"
             >
               <ShieldCheck
                 className={cn(
-                  'h-3.5 w-3.5',
-                  isLight ? 'text-[#57606A]' : 'text-[#C9BFFF]'
+                  'h-4 w-4 shrink-0',
+                  isLight ? 'text-[#525252]' : 'text-[#A1A1A6]'
                 )}
+                strokeWidth={1.5}
               />
               <span>Admin</span>
-            </Link>
-          )}
-
-          {transparent && (
-            <Link
-              href="/cad"
-              className="hidden items-center justify-center rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold text-[#0E0D17] transition-opacity duration-150 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF] md:inline-flex"
-            >
-              Get started
             </Link>
           )}
 
@@ -155,15 +152,19 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             className={cn(
-              'inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-150 md:hidden',
+              'inline-flex h-10 w-10 items-center justify-center rounded-[8px] border transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden',
               isLight
-                ? 'border-[#E5E7EB] bg-[#F6F8FA] text-[#1F2328] hover:bg-[#EFF2F5]'
-                : 'border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
+                ? 'border-[rgba(23,23,23,0.08)] bg-[#F4F4F5] text-[#171717] hover:bg-[#EAEAEF] focus-visible:outline-[#171717]'
+                : 'border-[rgba(237,237,237,0.12)] bg-[#19191B] text-[#EDEDED] hover:border-[rgba(237,237,237,0.2)] hover:bg-[#232325] focus-visible:outline-[#C9BFFF]'
             )}
             aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" strokeWidth={1.5} />
+            ) : (
+              <Menu className="h-4 w-4" strokeWidth={1.5} />
+            )}
           </button>
         </div>
       </div>
@@ -171,7 +172,7 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
       {/* Mobile Drawer */}
       {mobileOpen && (
         isLight ? (
-          <div className="border-b border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 md:hidden">
+          <div className="border-b border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] px-6 py-4 md:hidden">
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = current === item.id;
@@ -179,17 +180,21 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                   <Link
                     key={item.id}
                     href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      'flex items-center justify-between rounded-[6px] px-3 py-2 text-[13px] font-medium transition-colors',
+                      'flex items-center justify-between rounded-[8px] px-3 py-2 text-[14px] font-medium leading-5 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
                       isActive
-                        ? 'bg-[#F6F8FA] text-[#1F2328]'
-                        : 'text-[#57606A] hover:bg-[#F6F8FA] hover:text-[#1F2328]'
+                        ? 'bg-[#F4F4F5] text-[#171717]'
+                        : 'text-[#525252] hover:bg-[#F4F4F5] hover:text-[#171717]'
                     )}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#2F81F7]" />
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-[#171717]"
+                        aria-hidden="true"
+                      />
                     )}
                   </Link>
                 );
@@ -198,19 +203,19 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                 <Link
                   href="/admin"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-1 flex items-center gap-2 rounded-[6px] border border-[#E5E7EB] bg-[#F6F8FA] px-3 py-2 font-mono text-xs font-medium text-[#1F2328]"
+                  className="mt-2 flex items-center gap-2 rounded-[8px] border border-[rgba(23,23,23,0.08)] bg-[#F4F4F5] px-3 py-2 font-mono text-[12px] font-medium leading-4 text-[#171717] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(23,23,23,0.14)]"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#2F81F7]" />
+                  <ShieldCheck className="h-4 w-4 text-[#525252]" strokeWidth={1.5} />
                   <span>Admin CMS</span>
                 </Link>
               )}
             </nav>
           </div>
         ) : (
-          <div className="px-4 pt-2 md:hidden">
+          <div className="px-6 pt-2 md:hidden">
             <nav
               aria-label="Mobile Navigation"
-              className="flex flex-col gap-1 rounded-[16px] border border-[#484556]/50 bg-[#201E29]/95 p-3 shadow-2xl backdrop-blur-xl"
+              className="flex flex-col gap-1 rounded-[16px] border border-[rgba(237,237,237,0.12)] bg-[#19191B] p-2 shadow-panel"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = current === item.id;
@@ -221,15 +226,18 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      'flex items-center justify-between rounded-[12px] px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-150',
+                      'flex items-center justify-between rounded-[8px] px-3 py-2 text-[14px] font-medium leading-5 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
                       isActive
-                        ? 'bg-[#36333E] text-[#E5E0EF]'
-                        : 'text-[#C9C4D9] hover:bg-[#2B2933]/70 hover:text-[#E5E0EF]'
+                        ? 'bg-[#232325] text-[#EDEDED]'
+                        : 'text-[#A1A1A6] hover:bg-[#232325] hover:text-[#EDEDED]'
                     )}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#C9BFFF]" />
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-[#C9BFFF]"
+                        aria-hidden="true"
+                      />
                     )}
                   </Link>
                 );
@@ -238,14 +246,9 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                 <Link
                   href="/admin"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-1.5 flex items-center gap-2 rounded-[12px] border border-[#484556]/50 bg-[#14121C]/75 px-3.5 py-2.5 text-[13px] font-medium text-[#E5E0EF] transition-colors hover:border-[#C9BFFF]/40"
+                  className="mt-1 flex items-center gap-2 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#141415] px-3 py-2 font-mono text-[12px] font-medium leading-4 text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)]"
                 >
-                  <ShieldCheck
-                    className={cn(
-                      'h-3.5 w-3.5',
-                      isLight ? 'text-[#57606A]' : 'text-[#C9BFFF]'
-                    )}
-                  />
+                  <ShieldCheck className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
                   <span>Admin CMS</span>
                 </Link>
               )}

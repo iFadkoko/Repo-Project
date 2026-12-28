@@ -38,6 +38,13 @@ const UPLOAD_CATEGORIES = [
 
 type SourceFilter = 'all' | 'models' | 'docs' | 'uploads' | 'samples';
 
+const SOURCE_LABELS: Record<MediaAsset['source'], string> = {
+  models: 'Models',
+  docs: 'Docs',
+  uploads: 'Uploads',
+  samples: 'Samples',
+};
+
 export function MediaLibrary({
   assets,
   onRefresh,
@@ -88,7 +95,7 @@ export function MediaLibrary({
           await onRefresh();
         }
       } catch {
-        onNotify('Terjadi kesalahan jaringan saat mengunggah file.', 'error');
+        onNotify('Kesalahan jaringan saat mengunggah file', 'error');
       } finally {
         setUploading(false);
         if (fileInputRef.current) fileInputRef.current.value = '';
@@ -104,7 +111,7 @@ export function MediaLibrary({
       onNotify(`Path disalin: ${url}`, 'success');
       setTimeout(() => setCopiedUrl((prev) => (prev === url ? null : prev)), 2000);
     } catch {
-      onNotify('Gagal menyalin ke clipboard.', 'error');
+      onNotify('Gagal menyalin ke clipboard', 'error');
     }
   };
 
@@ -124,36 +131,35 @@ export function MediaLibrary({
   );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Upload Dropzone */}
-      <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-semibold text-[#F0F2F5]">
-              Upload Media, Dokumen (PDF/CSV) &amp; Model 3D (.GLB / .STL)
+            <h2 className="text-sm font-medium text-[#EDEDED]">
+              Upload media, dokumen (PDF/CSV) &amp; model 3D (.glb / .stl)
             </h2>
-            <p className="mt-0.5 text-xs text-[#8B949E]">
+            <p className="mt-1 text-[13px] text-[#A1A1A6]">
               Model{' '}
-              <code className="rounded-[4px] bg-[#161B22] px-1 py-0.5 font-mono text-[11px] text-[#79C0FF]">
+              <code className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-1.5 py-0.5 font-mono text-[12px] text-[#EDEDED]">
                 .glb / .stl
               </code>{' '}
-              → <code className="font-mono text-[11px] text-[#F0F2F5]">public/models/</code> (≤50 MB).{' '}
-              Dokumen{' '}
-              <code className="rounded-[4px] bg-[#161B22] px-1 py-0.5 font-mono text-[11px] text-[#D2A8FF]">
+              ke <code className="font-mono text-[12px] text-[#EDEDED]">public/models/</code> (maks 50 MB), dokumen{' '}
+              <code className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-1.5 py-0.5 font-mono text-[12px] text-[#EDEDED]">
                 .pdf / .csv
               </code>{' '}
-              → <code className="font-mono text-[11px] text-[#F0F2F5]">public/docs/</code> (≤20 MB).
+              ke <code className="font-mono text-[12px] text-[#EDEDED]">public/docs/</code> (maks 20 MB)
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-xs font-medium text-[#8B949E]" htmlFor="upload-category">
-              Folder Media:
+            <label className="text-[13px] font-normal text-[#A1A1A6]" htmlFor="upload-category">
+              Folder media
             </label>
             <select
               id="upload-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="rounded-[6px] border border-[#30363D] bg-[#161B22] px-2.5 py-1.5 text-xs text-[#F0F2F5] focus:border-[#2F81F7] focus:outline-none"
+              className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-2 text-[13px] text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus-visible:border-[#C9BFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
             >
               {UPLOAD_CATEGORIES.map((c) => (
                 <option key={c.value} value={c.value}>
@@ -176,10 +182,18 @@ export function MediaLibrary({
             void handleUploadFiles(e.dataTransfer.files);
           }}
           onClick={() => fileInputRef.current?.click()}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-[8px] border border-dashed px-6 py-9 text-center transition ${
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              fileInputRef.current?.click();
+            }
+          }}
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-[8px] border border-dashed px-6 py-10 text-center transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
             isDragging
-              ? 'border-[#2F81F7] bg-[#2F81F7]/10'
-              : 'border-[#30363D] bg-[#0D1117] hover:border-[#8B949E]/50 hover:bg-[#161B22]/60'
+              ? 'border-[#C9BFFF] bg-[#232325]'
+              : 'border-[#EDEDED]/[0.16] bg-[#141415] hover:border-[#EDEDED]/[0.24] hover:bg-[#19191B]'
           }`}
         >
           <input
@@ -190,75 +204,76 @@ export function MediaLibrary({
             onChange={(e) => void handleUploadFiles(e.target.files)}
             className="hidden"
           />
-          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#30363D] bg-[#161B22] text-[#2F81F7]">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] text-[#A1A1A6]">
             {uploading ? (
-              <RefreshCw className="h-4 w-4 animate-spin" />
+              <RefreshCw className="h-4 w-4 animate-spin" strokeWidth={1.5} />
             ) : (
-              <Upload className="h-4 w-4" />
+              <Upload className="h-4 w-4" strokeWidth={1.5} />
             )}
           </div>
-          <p className="text-sm font-medium text-[#F0F2F5]">
-            {uploading
-              ? 'Mengunggah file...'
-              : 'Seret & lepas file di sini, atau klik untuk memilih'}
+          <p className="text-sm font-medium text-[#EDEDED]">
+            {uploading ? 'Mengunggah file' : 'Seret file ke sini atau klik untuk memilih'}
           </p>
-          <p className="mt-1 font-mono text-[11px] text-[#8B949E]">
-            3D GLB/STL (≤50 MB) · PDF/CSV Docs (≤20 MB) · PNG, JPG, WEBP, SVG, GIF (≤10 MB)
+          <p className="mt-1 font-mono text-[12px] text-[#85858B]">
+            3D GLB/STL (≤50 MB) · PDF/CSV (≤20 MB) · PNG, JPG, WEBP, SVG, GIF (≤10 MB)
           </p>
         </div>
       </div>
 
       {/* Asset Browser */}
-      <div className="rounded-[8px] border border-[#21262D] bg-[#14171D] p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <FolderOpen className="h-4 w-4 text-[#8B949E]" />
-            <h3 className="text-sm font-semibold text-[#F0F2F5]">Pustaka Aset</h3>
-            <span className="rounded-[4px] border border-[#21262D] bg-[#161B22] px-1.5 py-0.5 font-mono text-[11px] text-[#8B949E]">
+            <FolderOpen className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+            <h3 className="text-sm font-medium text-[#EDEDED]">Pustaka aset</h3>
+            <span className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-2 py-0.5 font-mono text-[12px] tabular-nums text-[#A1A1A6]">
               {filteredAssets.length}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                { id: 'all', label: `Semua (${sourceCounts.all})` },
-                { id: 'models', label: `3D Models (${sourceCounts.models})` },
-                { id: 'docs', label: `Docs (PDF/CSV) (${sourceCounts.docs})` },
-                { id: 'uploads', label: `Uploads (${sourceCounts.uploads})` },
-                { id: 'samples', label: `Samples (${sourceCounts.samples})` },
+                { id: 'all', label: 'Semua', count: sourceCounts.all },
+                { id: 'models', label: '3D Models', count: sourceCounts.models },
+                { id: 'docs', label: 'Docs', count: sourceCounts.docs },
+                { id: 'uploads', label: 'Uploads', count: sourceCounts.uploads },
+                { id: 'samples', label: 'Samples', count: sourceCounts.samples },
               ] as const
             ).map((src) => (
               <button
                 key={src.id}
                 type="button"
                 onClick={() => setFilterSource(src.id)}
-                className={`rounded-[6px] border px-2.5 py-1 text-xs font-medium transition ${
+                className={`inline-flex items-center gap-2 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                   filterSource === src.id
-                    ? 'border-[#2F81F7]/50 bg-[#2F81F7]/15 text-[#F0F2F5]'
-                    : 'border-[#21262D] bg-[#161B22] text-[#8B949E] hover:border-[#30363D] hover:text-[#F0F2F5]'
+                    ? 'border-[#C9BFFF] bg-[#232325] text-[#EDEDED]'
+                    : 'border-[#EDEDED]/[0.08] bg-[#141415] text-[#A1A1A6] hover:border-[#EDEDED]/[0.16] hover:text-[#EDEDED]'
                 }`}
               >
-                {src.label}
+                <span>{src.label}</span>
+                <span className="font-mono text-[12px] tabular-nums text-[#85858B]">
+                  {src.count}
+                </span>
               </button>
             ))}
             <button
               type="button"
               onClick={() => void onRefresh()}
-              className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#30363D] bg-[#161B22] px-2.5 py-1 text-xs text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-1.5 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
             >
-              <RefreshCw className="h-3.5 w-3.5 text-[#8B949E]" />
+              <RefreshCw className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
               Refresh
             </button>
           </div>
         </div>
 
         {filteredAssets.length === 0 ? (
-          <div className="rounded-[8px] border border-[#21262D] bg-[#0D1117] py-12 text-center">
-            <ImageIcon className="mx-auto mb-2 h-7 w-7 text-[#6E7681]" />
-            <p className="text-xs text-[#8B949E]">Belum ada aset di kategori ini.</p>
+          <div className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] py-12 text-center">
+            <ImageIcon className="mx-auto mb-2 h-4 w-4 text-[#85858B]" strokeWidth={1.5} />
+            <p className="text-[13px] text-[#85858B]">Belum ada aset di kategori ini</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredAssets.map((asset) => {
               const isImg = isImageUrl(asset.url);
               const isModel = isModelUrl(asset.url);
@@ -270,9 +285,9 @@ export function MediaLibrary({
               return (
                 <div
                   key={asset.url}
-                  className="group overflow-hidden rounded-[8px] border border-[#21262D] bg-[#0D1117] transition hover:border-[#30363D]"
+                  className="overflow-hidden rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16]"
                 >
-                  <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-[#21262D] bg-[#161B22]/60">
+                  <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-[#EDEDED]/[0.08] bg-[#0F0F10]">
                     {isImg ? (
                       <img
                         src={asset.url}
@@ -280,76 +295,69 @@ export function MediaLibrary({
                         className="h-full w-full object-contain p-2"
                       />
                     ) : isModel ? (
-                      <div className="flex flex-col items-center gap-2 text-[#79C0FF]">
-                        <Box className="h-9 w-9" />
-                        <span className="rounded-[4px] border border-[#2F81F7]/30 bg-[#2F81F7]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase">
+                      <div className="flex flex-col items-center gap-2">
+                        <Box className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                        <span className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-2 py-0.5 font-mono text-[12px] text-[#A1A1A6]">
                           3D {extLabel}
                         </span>
                       </div>
                     ) : isPdf ? (
-                      <div className="flex flex-col items-center gap-2 text-[#F87171]">
-                        <FileText className="h-9 w-9 text-[#DC2626]" />
-                        <span className="rounded-[4px] border border-[#DC2626]/40 bg-[#DC2626]/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#F87171]">
+                      <div className="flex flex-col items-center gap-2">
+                        <FileText className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                        <span className="rounded-[4px] border border-[#E5484D]/30 bg-[#E5484D]/10 px-2 py-0.5 font-mono text-[12px] text-[#E5484D]">
                           PDF
                         </span>
                       </div>
                     ) : isCsv ? (
-                      <div className="flex flex-col items-center gap-2 text-[#3FB950]">
-                        <FileSpreadsheet className="h-9 w-9 text-[#107C41]" />
-                        <span className="rounded-[4px] border border-[#107C41]/40 bg-[#107C41]/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#3FB950]">
+                      <div className="flex flex-col items-center gap-2">
+                        <FileSpreadsheet className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                        <span className="rounded-[4px] border border-[#4CC38A]/30 bg-[#4CC38A]/10 px-2 py-0.5 font-mono text-[12px] text-[#4CC38A]">
                           CSV
                         </span>
                       </div>
                     ) : (
-                      <div className="flex flex-col items-center gap-2 text-[#8B949E]">
-                        <FileCode2 className="h-9 w-9 text-[#8B949E]" />
-                        <span className="rounded-[4px] border border-[#30363D] bg-[#161B22] px-2 py-0.5 font-mono text-[10px] uppercase">
+                      <div className="flex flex-col items-center gap-2">
+                        <FileCode2 className="h-4 w-4 text-[#85858B]" strokeWidth={1.5} />
+                        <span className="rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#232325] px-2 py-0.5 font-mono text-[12px] text-[#A1A1A6]">
                           {extLabel}
                         </span>
                       </div>
                     )}
-                    <span
-                      className={`absolute left-2 top-2 rounded-[4px] border px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
-                        asset.source === 'models'
-                          ? 'border-[#2F81F7]/35 bg-[#2F81F7]/15 text-[#79C0FF]'
-                          : asset.source === 'docs'
-                          ? 'border-[#8957E5]/35 bg-[#8957E5]/15 text-[#D2A8FF]'
-                          : asset.source === 'uploads'
-                          ? 'border-[#238636]/35 bg-[#238636]/15 text-[#3FB950]'
-                          : 'border-[#30363D] bg-[#161B22] text-[#8B949E]'
-                      }`}
-                    >
-                      {asset.source}
+                    <span className="absolute left-2 top-2 rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#19191B] px-2 py-0.5 font-mono text-[12px] text-[#A1A1A6]">
+                      {SOURCE_LABELS[asset.source]}
                     </span>
                   </div>
 
-                  <div className="space-y-2.5 p-3">
+                  <div className="space-y-3 p-4">
                     <div>
-                      <p className="truncate text-xs font-medium text-[#F0F2F5]" title={asset.name}>
+                      <p
+                        className="truncate text-[13px] font-medium text-[#EDEDED]"
+                        title={asset.name}
+                      >
                         {asset.name}
                       </p>
                       <p
-                        className="mt-0.5 truncate font-mono text-[10px] text-[#6E7681]"
+                        className="mt-1 truncate font-mono text-[12px] tabular-nums text-[#85858B]"
                         title={asset.url}
                       >
                         {asset.folder} · {formatBytes(asset.size)}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => void handleCopy(asset.url)}
-                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-xs font-medium transition ${
+                        className={`inline-flex flex-1 items-center justify-center gap-2 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] ${
                           isCopied
-                            ? 'border-[#238636]/40 bg-[#238636]/15 text-[#3FB950]'
-                            : 'border-[#30363D] bg-[#161B22] text-[#F0F2F5] hover:border-[#8B949E]/40'
+                            ? 'border-[#4CC38A]/30 bg-[#4CC38A]/10 text-[#4CC38A]'
+                            : 'border-[#EDEDED]/[0.08] bg-[#232325] text-[#EDEDED] hover:border-[#EDEDED]/[0.16]'
                         }`}
                       >
                         {isCopied ? (
-                          <Check className="h-3.5 w-3.5" />
+                          <Check className="h-4 w-4" strokeWidth={1.5} />
                         ) : (
-                          <Copy className="h-3.5 w-3.5 text-[#8B949E]" />
+                          <Copy className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
                         )}
                         {isCopied ? 'Disalin' : 'Copy URL'}
                       </button>
@@ -357,7 +365,7 @@ export function MediaLibrary({
                         <button
                           type="button"
                           onClick={() => onSelectUrl(asset.url)}
-                          className="rounded-[6px] bg-[#2F81F7] px-2.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#388BFD]"
+                          className="rounded-[8px] bg-[#EDEDED] px-3 py-1.5 text-[13px] font-medium text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                         >
                           Pilih
                         </button>

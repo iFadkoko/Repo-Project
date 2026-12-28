@@ -170,12 +170,14 @@ export function CsvViewer({ project }: CsvViewerProps) {
 
   const [filterQuery, setFilterQuery] = useState('');
   const [sortState, setSortState] = useState<SortState | null>(null);
+  const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (!fileUrl) {
       setIsLoading(false);
       setErrorMessage(null);
       setCsvData({ headers: [], rows: [] });
+      setSelectedRowIndex(null);
       return;
     }
 
@@ -184,6 +186,7 @@ export function CsvViewer({ project }: CsvViewerProps) {
     setErrorMessage(null);
     setFilterQuery('');
     setSortState(null);
+    setSelectedRowIndex(null);
 
     fetch(fileUrl, { signal: controller.signal })
       .then((res) => {
@@ -199,13 +202,28 @@ export function CsvViewer({ project }: CsvViewerProps) {
       .catch((err: unknown) => {
         if (controller.signal.aborted) return;
         setErrorMessage(
-          err instanceof Error ? err.message : 'Gagal membaca file CSV.'
+          err instanceof Error ? err.message : 'Gagal membaca file CSV'
         );
         setIsLoading(false);
       });
 
     return () => controller.abort();
   }, [fileUrl, reloadToken]);
+
+  // Detect predominantly numeric columns for consistent right alignment
+  const numericColumns = useMemo(() => {
+    return csvData.headers.map((_, colIdx) => {
+      let nonEmpty = 0;
+      let numericCount = 0;
+      for (const row of csvData.rows) {
+        const val = (row[colIdx] ?? '').trim();
+        if (!val) continue;
+        nonEmpty += 1;
+        if (isNumericDisplay(val)) numericCount += 1;
+      }
+      return nonEmpty > 0 && numericCount / nonEmpty >= 0.8;
+    });
+  }, [csvData.headers, csvData.rows]);
 
   const processedRows = useMemo(() => {
     const q = filterQuery.trim().toLowerCase();
@@ -256,18 +274,37 @@ export function CsvViewer({ project }: CsvViewerProps) {
     });
   };
 
+  const handleRowKeyDown = (
+    e: React.KeyboardEvent<HTMLTableRowElement>,
+    originalIndex: number
+  ) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setSelectedRowIndex((prev) =>
+        prev === originalIndex ? null : originalIndex
+      );
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = e.currentTarget.nextElementSibling as HTMLElement | null;
+      next?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prev = e.currentTarget.previousElementSibling as HTMLElement | null;
+      prev?.focus();
+    }
+  };
+
   if (!fileUrl) {
     return (
-      <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[6px] border border-[#D0D7DE] bg-white p-8 text-center shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-[6px] bg-[#E8F5EE] text-[#107C41]">
-          <Table2 className="h-6 w-6" />
+      <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[12px] border border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] p-8 text-center shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-[8px] bg-[rgba(16,124,65,0.08)] text-[#107C41]">
+          <Table2 className="h-5 w-5" strokeWidth={1.5} />
         </div>
-        <h2 className="text-sm font-semibold text-[#1F2328]">
+        <h2 className="text-[14px] font-semibold leading-5 text-[#171717]">
           File CSV belum terlampir
         </h2>
-        <p className="mt-1 max-w-sm text-xs text-[#656D76]">
-          Dokumen ini belum memiliki tautan file CSV. Unggah file `.csv` melalui
-          panel admin untuk melihat tabel data interaktif.
+        <p className="mt-1 max-w-sm text-[13px] leading-5 text-[#525252]">
+          Unggah file CSV melalui panel admin untuk melihat tabel data interaktif
         </p>
       </div>
     );
@@ -278,47 +315,55 @@ export function CsvViewer({ project }: CsvViewerProps) {
   const totalCols = csvData.headers.length;
 
   return (
-    <div className="flex h-full min-h-[520px] flex-col overflow-hidden rounded-[6px] border border-[#D0D7DE] border-t-2 border-t-[#107C41] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.05)]">
-      {/* Compact Spreadsheet Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E5E7EB] bg-[#F8FAF9] px-3.5 py-2.5">
-        {/* Search Filter Input */}
+    <div className="flex h-full min-h-[520px] flex-col overflow-hidden rounded-[12px] border border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+      {/* Crisp 3px green top accent bar (matching PdfViewer geometry) */}
+      <div className="h-[3px] w-full shrink-0 bg-[#107C41]" />
+
+      {/* Compact spreadsheet toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] px-4 py-2">
+        {/* Search filter input */}
         <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#656D76]" />
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#737373]"
+            strokeWidth={1.5}
+          />
           <input
             type="text"
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
-            placeholder="Filter baris di tabel..."
+            placeholder="Filter baris"
             aria-label="Filter baris tabel CSV"
-            className="h-8 w-full rounded-[6px] border border-[#D0D7DE] bg-white pl-8 pr-7 text-xs text-[#1F2328] placeholder:text-[#656D76] transition-colors focus:border-[#107C41] focus:outline-none"
+            className="h-8 w-full rounded-[8px] border border-[rgba(23,23,23,0.14)] bg-[#F4F4F5] pl-9 pr-8 text-[13px] text-[#171717] placeholder:text-[#737373] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#107C41] focus:bg-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#107C41]/25"
           />
           {filterQuery && (
             <button
               type="button"
               onClick={() => setFilterQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#656D76] hover:text-[#1F2328]"
+              className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-[4px] text-[#737373] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               aria-label="Hapus filter"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
           )}
         </div>
 
-        {/* Row/Column Count Badge & Sort Status */}
+        {/* Row/column count tag & sort status */}
         <div className="flex flex-wrap items-center gap-2">
           {sortState && (
             <button
               type="button"
               onClick={() => setSortState(null)}
-              className="inline-flex h-6 items-center gap-1 rounded-[4px] border border-[#A6D9BC] bg-[#E8F5EE] px-2 font-mono text-[11px] font-medium text-[#0B5D30] transition-colors hover:bg-[#D7EFE1]"
+              className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-[rgba(16,124,65,0.24)] bg-[rgba(16,124,65,0.08)] px-3 font-mono text-[12px] font-medium text-[#0B5D30] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[rgba(16,124,65,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               title="Reset urutan kolom"
             >
-              Urut: {csvData.headers[sortState.columnIndex]} (
-              {sortState.direction === 'asc' ? 'A-Z' : 'Z-A'})
-              <X className="h-3 w-3" />
+              <span>
+                Urut: {csvData.headers[sortState.columnIndex]} (
+                {sortState.direction === 'asc' ? 'A-Z' : 'Z-A'})
+              </span>
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
           )}
-          <span className="inline-flex h-6 items-center rounded-[4px] border border-[#D0D7DE] bg-white px-2.5 font-mono text-[11px] font-medium text-[#1F2328]">
+          <span className="inline-flex h-7 items-center rounded-[4px] border border-[rgba(23,23,23,0.08)] bg-[#F4F4F5] px-2 font-mono text-[12px] font-medium leading-4 text-[#525252] tabular-nums">
             {filterQuery.trim()
               ? `${visibleRows} / ${totalRows} baris · ${totalCols} kolom`
               : `${totalRows} baris · ${totalCols} kolom`}
@@ -326,63 +371,67 @@ export function CsvViewer({ project }: CsvViewerProps) {
         </div>
       </div>
 
-      {/* Table Body / States */}
+      {/* Table body / states */}
       {isLoading ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 p-8">
-          <Loader2 className="h-5 w-5 animate-spin text-[#107C41]" />
-          <span className="font-mono text-xs text-[#656D76]">
-            Memuat & mem-parsing data CSV...
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8">
+          <Loader2
+            className="h-4 w-4 animate-spin text-[#107C41]"
+            strokeWidth={1.5}
+          />
+          <span className="font-mono text-[12px] leading-4 text-[#525252]">
+            Memuat data CSV...
           </span>
         </div>
       ) : errorMessage ? (
         <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[6px] bg-[#FEF2F2] text-[#DC2626]">
-            <AlertCircle className="h-5 w-5" />
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-[8px] bg-[rgba(220,38,38,0.08)] text-[#DC2626]">
+            <AlertCircle className="h-4 w-4" strokeWidth={1.5} />
           </div>
-          <h3 className="text-sm font-semibold text-[#1F2328]">
+          <h3 className="text-[14px] font-semibold leading-5 text-[#171717]">
             Gagal memuat tabel CSV
           </h3>
-          <p className="mt-1 max-w-md font-mono text-xs text-[#656D76]">
+          <p className="mt-1 max-w-md font-mono text-[12px] leading-4 text-[#525252]">
             {errorMessage}
           </p>
           <div className="mt-4 flex items-center gap-2">
             <button
               type="button"
               onClick={() => setReloadToken((n) => n + 1)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#D0D7DE] bg-white px-3 text-xs font-medium text-[#1F2328] transition-colors hover:bg-[#F3F4F6]"
+              className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-[rgba(23,23,23,0.14)] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#171717] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F4F4F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Coba Lagi
+              <RefreshCw className="h-4 w-4" strokeWidth={1.5} />
+              Coba lagi
             </button>
             <a
               href={fileUrl}
               download={filename}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[6px] bg-[#107C41] px-3 text-xs font-medium text-white transition-colors hover:bg-[#0B5D30]"
+              className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-[#107C41] px-3 text-[13px] font-medium text-white transition-opacity duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-1"
             >
-              <Download className="h-3.5 w-3.5" />
-              Unduh .CSV
+              <Download className="h-4 w-4" strokeWidth={1.5} />
+              Unduh CSV
             </a>
           </div>
         </div>
       ) : totalCols === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-          <p className="text-xs text-[#656D76]">File CSV kosong.</p>
+          <p className="text-[13px] leading-5 text-[#737373]">File CSV kosong</p>
         </div>
       ) : (
         <div className="scrollbar-light min-h-0 flex-1 overflow-auto">
-          <table className="w-full min-w-max border-collapse text-left text-[12.5px]">
+          <table className="w-full min-w-max border-collapse text-left text-[13px] leading-5">
             <thead>
-              <tr className="bg-[#F0F7F3]">
-                {/* Sticky Row Number Header */}
+              <tr className="bg-[#F4F4F5]">
+                {/* Sticky row number header */}
                 <th
                   scope="col"
-                  className="sticky left-0 top-0 z-20 w-11 border-b-2 border-r border-b-[#107C41] border-r-[#D0D7DE] bg-[#E8F5EE] px-2.5 py-2.5 text-center font-mono text-[11px] font-semibold text-[#0B5D30]"
+                  className="sticky left-0 top-0 z-20 w-12 border-b-2 border-r border-b-[#107C41] border-r-[rgba(23,23,23,0.14)] bg-[#F4F4F5] px-3 py-2 text-right font-mono text-[12px] font-semibold text-[#525252] tabular-nums"
                 >
                   #
                 </th>
                 {csvData.headers.map((header, colIdx) => {
                   const isSorted = sortState?.columnIndex === colIdx;
                   const sortDir = isSorted ? sortState.direction : null;
+                  const isNumCol = numericColumns[colIdx];
                   return (
                     <th
                       key={`${header}-${colIdx}`}
@@ -394,24 +443,34 @@ export function CsvViewer({ project }: CsvViewerProps) {
                             ? 'descending'
                             : 'none'
                       }
-                      className="sticky top-0 z-10 border-b-2 border-r border-b-[#107C41] border-r-[#D0D7DE] bg-[#F0F7F3] p-0 last:border-r-0"
+                      className="sticky top-0 z-10 border-b-2 border-r border-b-[#107C41] border-r-[rgba(23,23,23,0.08)] bg-[#F4F4F5] p-0 last:border-r-0"
                     >
                       <button
                         type="button"
                         onClick={() => handleSortToggle(colIdx)}
                         className={cn(
-                          'flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-[12px] font-semibold transition-colors hover:bg-[#E2F2E9]',
-                          isSorted ? 'text-[#0B5D30]' : 'text-[#1F2328]'
+                          'flex w-full items-center gap-2 px-3 py-2 text-[12px] font-semibold leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[rgba(23,23,23,0.05)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]',
+                          isNumCol ? 'justify-end text-right' : 'justify-between text-left',
+                          isSorted ? 'text-[#0B5D30]' : 'text-[#171717]'
                         )}
                       >
                         <span className="whitespace-nowrap">{header}</span>
                         <span className="shrink-0">
                           {sortDir === 'asc' ? (
-                            <ArrowUp className="h-3.5 w-3.5 text-[#107C41]" />
+                            <ArrowUp
+                              className="h-4 w-4 text-[#107C41]"
+                              strokeWidth={1.5}
+                            />
                           ) : sortDir === 'desc' ? (
-                            <ArrowDown className="h-3.5 w-3.5 text-[#107C41]" />
+                            <ArrowDown
+                              className="h-4 w-4 text-[#107C41]"
+                              strokeWidth={1.5}
+                            />
                           ) : (
-                            <ArrowUpDown className="h-3 w-3 text-[#8C959F]" />
+                            <ArrowUpDown
+                              className="h-4 w-4 text-[#737373]"
+                              strokeWidth={1.5}
+                            />
                           )}
                         </span>
                       </button>
@@ -425,43 +484,70 @@ export function CsvViewer({ project }: CsvViewerProps) {
                 <tr>
                   <td
                     colSpan={totalCols + 1}
-                    className="px-4 py-12 text-center text-xs text-[#656D76]"
+                    className="px-4 py-12 text-center text-[13px] leading-5 text-[#737373]"
                   >
-                    Tidak ada baris yang cocok dengan kata kunci &ldquo;
-                    {filterQuery}&rdquo;.
+                    Tidak ada baris yang cocok untuk &ldquo;{filterQuery}&rdquo;
                   </td>
                 </tr>
               ) : (
-                processedRows.map((entry, displayIdx) => (
-                  <tr
-                    key={entry.originalIndex}
-                    className={cn(
-                      'border-b border-[#E5E7EB] transition-colors hover:bg-[#F3FAF6]',
-                      displayIdx % 2 === 1 ? 'bg-[#FAFBFC]' : 'bg-white'
-                    )}
-                  >
-                    {/* Sticky Row Number Cell */}
-                    <td className="sticky left-0 z-10 border-r border-[#E5E7EB] bg-[#F6F8FA] px-2.5 py-2 text-center font-mono text-[11px] text-[#656D76] tabular-nums">
-                      {displayIdx + 1}
-                    </td>
-                    {entry.cells.map((cell, colIdx) => {
-                      const numeric = isNumericDisplay(cell);
-                      return (
-                        <td
-                          key={colIdx}
-                          className={cn(
-                            'max-w-[340px] whitespace-pre-wrap break-words border-r border-[#EEF1F4] px-3 py-2 text-[#1F2328] last:border-r-0',
-                            numeric && 'font-mono text-[12px] tabular-nums'
-                          )}
-                        >
-                          {cell || (
-                            <span className="text-[#9CA3AF]">—</span>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))
+                processedRows.map((entry, displayIdx) => {
+                  const isSelected = selectedRowIndex === entry.originalIndex;
+                  return (
+                    <tr
+                      key={entry.originalIndex}
+                      tabIndex={0}
+                      aria-selected={isSelected}
+                      onClick={() =>
+                        setSelectedRowIndex((prev) =>
+                          prev === entry.originalIndex
+                            ? null
+                            : entry.originalIndex
+                        )
+                      }
+                      onKeyDown={(e) =>
+                        handleRowKeyDown(e, entry.originalIndex)
+                      }
+                      className={cn(
+                        'cursor-pointer border-b border-[rgba(23,23,23,0.08)] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB]',
+                        isSelected
+                          ? 'bg-[rgba(16,124,65,0.08)] hover:bg-[rgba(16,124,65,0.12)]'
+                          : displayIdx % 2 === 1
+                            ? 'bg-[#FAFAFA] hover:bg-[#F4F4F5]'
+                            : 'bg-[#FFFFFF] hover:bg-[#F4F4F5]'
+                      )}
+                    >
+                      {/* Sticky row number cell */}
+                      <td
+                        className={cn(
+                          'sticky left-0 z-10 border-r border-[rgba(23,23,23,0.08)] px-3 py-2 text-right font-mono text-[12px] leading-4 tabular-nums transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                          isSelected
+                            ? 'bg-[#E9F4EE] font-semibold text-[#0B5D30] shadow-[inset_2px_0_0_#107C41]'
+                            : 'bg-[#F4F4F5] text-[#737373]'
+                        )}
+                      >
+                        {displayIdx + 1}
+                      </td>
+                      {entry.cells.map((cell, colIdx) => {
+                        const numeric =
+                          numericColumns[colIdx] || isNumericDisplay(cell);
+                        return (
+                          <td
+                            key={colIdx}
+                            className={cn(
+                              'max-w-[340px] whitespace-pre-wrap break-words border-r border-[rgba(23,23,23,0.06)] px-3 py-2 text-[#171717] last:border-r-0',
+                              numeric &&
+                                'text-right font-mono text-[12px] leading-4 tabular-nums'
+                            )}
+                          >
+                            {cell || (
+                              <span className="text-[#737373]">—</span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>

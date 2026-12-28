@@ -4,12 +4,8 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
-  Calendar,
-  CheckCircle2,
   Maximize2,
-  Users,
 } from 'lucide-react';
 import { WorkspaceNav } from '@/components/shared/WorkspaceNav';
 import { Footer } from '@/components/shared/Footer';
@@ -32,10 +28,10 @@ interface WebDevDetailProps {
 }
 
 const STATUS_DOT: Record<ProjectItem['status'], string> = {
-  completed: 'bg-[#34D399]',
-  'in-progress': 'bg-[#FBBF24]',
-  concept: 'bg-[#C9BFFF]',
-  archived: 'bg-[#938EA2]',
+  completed: 'bg-[#4CC38A]',
+  'in-progress': 'bg-[#D29922]',
+  concept: 'bg-[#A1A1A6]',
+  archived: 'bg-[#85858B]',
 };
 
 const STATUS_LABEL: Record<ProjectItem['status'], string> = {
@@ -44,6 +40,27 @@ const STATUS_LABEL: Record<ProjectItem['status'], string> = {
   concept: 'Concept',
   archived: 'Archived',
 };
+
+function formatScreenLabel(src: string, idx: number, total: number): string {
+  const filename = src.split('/').pop() ?? '';
+  const cleaned = filename
+    .replace(/\.[^/.]+$/, '')
+    .replace(/^\d+-/, '')
+    .replace(/[-_]+/g, ' ')
+    .trim();
+  if (!cleaned || cleaned.length > 36) {
+    return total > 1 ? `Preview ${idx + 1}` : 'Preview utama';
+  }
+  return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function splitHighlight(text: string): { heading?: string; body: string } {
+  const sepMatch = text.match(/^([^:—–]{3,48})\s*[:—–]\s+(.+)$/);
+  if (sepMatch) {
+    return { heading: sepMatch[1].trim(), body: sepMatch[2].trim() };
+  }
+  return { body: text };
+}
 
 export function WebDevDetail({
   project,
@@ -69,28 +86,40 @@ export function WebDevDetail({
   const repoUrl = project.webMeta?.repoUrl;
   const architecture = project.webMeta?.architecture;
 
-  const lightboxItems: LightboxItem[] = useMemo(
+  const mediaScreens = useMemo(
     () =>
       mediaList.map((src, idx) => ({
+        src,
+        indexLabel: String(idx + 1).padStart(2, '0'),
+        label: formatScreenLabel(src, idx, mediaList.length),
+      })),
+    [mediaList]
+  );
+
+  const lightboxItems: LightboxItem[] = useMemo(
+    () =>
+      mediaScreens.map((screen, idx) => ({
         id: `${project.id}-media-${idx}`,
         title:
-          mediaList.length > 1
-            ? `${project.title} — Preview ${idx + 1}`
+          mediaScreens.length > 1
+            ? `${project.title} — ${screen.label}`
             : project.title,
         subtitle: project.subtitle,
-        image: src,
+        image: screen.src,
         description: project.summary,
         categoryLabel: 'Web & App Dev',
         tags: stack,
         credits: project.credits,
       })),
-    [mediaList, project, stack]
+    [mediaScreens, project, stack]
   );
 
-  const activeImage = mediaList[activeMediaIndex] ?? project.thumbnail;
+  const activeScreen = mediaScreens[activeMediaIndex] ?? mediaScreens[0];
+  const hasMultipleScreens = mediaScreens.length > 1;
+  const headerSubtitle = project.subtitle || project.summary;
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#0A0814] text-[#E5E0EF]">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#141415] text-[#EDEDED]">
       {/* Tall Static Silk Background (scrolls naturally with the full page) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,60 +128,62 @@ export function WebDevDetail({
           alt=""
           className="h-full w-full object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/35 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0F0F10]/30 via-[#0F0F10]/55 to-[#141415]/90" />
       </div>
 
       <WorkspaceNav active="webdev" />
 
-      <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 pt-[88px] pb-10 sm:px-6 sm:pt-[100px] md:pt-[108px] md:pb-14">
-        {/* 1. Back Navigation, Title, Meta & Action Pills */}
-        <header>
+      <main className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-5 px-6 pt-[76px] pb-12 sm:px-8 sm:pt-[84px] lg:gap-6 lg:px-10">
+        {/* 1. Full-Width Editorial Header */}
+        <header className="flex flex-col gap-2.5 border-b border-[rgba(237,237,237,0.08)] pb-5">
           <Link
             href="/webdev"
-            className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12.5px] font-medium text-[#C9C4D9] transition-colors duration-150 ease-out hover:border-white/30 hover:bg-white/[0.12] hover:text-white"
+            className="inline-flex items-center gap-1.5 self-start text-[12px] leading-[18px] font-medium text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#C9BFFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Web &amp; App Dev</span>
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Web &amp; App Dev</span>
           </Link>
 
-          <div className="mt-6">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] text-[#938EA2]">
-              <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[11px] text-white">
-                <span
-                  className={cn(
-                    'h-1.5 w-1.5 rounded-full',
-                    STATUS_DOT[project.status]
-                  )}
-                />
-                {STATUS_LABEL[project.status]}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#938EA2]">
-                <Calendar className="h-3.5 w-3.5" />
-                {formatDateID(project.date)}
-              </span>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] leading-[14px] text-[#A1A1A6]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      'h-1.5 w-1.5 rounded-full',
+                      STATUS_DOT[project.status]
+                    )}
+                  />
+                  <span>{STATUS_LABEL[project.status]}</span>
+                </span>
+                <span className="text-[#85858B]">·</span>
+                <time className="tabular-nums text-[#A1A1A6]">
+                  {formatDateID(project.date)}
+                </time>
+              </div>
+
+              <h1 className="font-sans text-[22px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EDEDED] sm:text-[26px]">
+                {project.title}
+              </h1>
+
+              {headerSubtitle ? (
+                <p className="max-w-2xl text-[13px] leading-[1.5] text-[#A1A1A6]">
+                  {headerSubtitle}
+                </p>
+              ) : null}
             </div>
 
-            <h1 className="mt-3.5 font-display text-[28px] leading-[1.18] tracking-[-0.02em] text-white sm:text-[36px]">
-              {project.title}
-            </h1>
-
-            {project.subtitle ? (
-              <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-[#C9C4D9]">
-                {project.subtitle}
-              </p>
-            ) : null}
-
             {liveUrl || repoUrl ? (
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
                 {liveUrl ? (
                   <a
                     href={liveUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#0D1117] transition-colors duration-150 ease-out hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-[#EDEDED] px-3.5 text-[12px] font-semibold text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
                   >
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>Live Preview</span>
-                    <ArrowUpRight className="h-4 w-4" />
                   </a>
                 ) : null}
                 {repoUrl ? (
@@ -160,11 +191,10 @@ export function WebDevDetail({
                     href={repoUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 rounded-[10px] border border-white/15 bg-white/[0.08] px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors duration-150 ease-out hover:border-white/30 hover:bg-white/[0.15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] px-3.5 text-[12px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
                   >
-                    <TechIcon name="GitHub" size={15} />
+                    <TechIcon name="GitHub" size={14} />
                     <span>GitHub Repo</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#C9C4D9]" />
                   </a>
                 ) : null}
               </div>
@@ -172,52 +202,76 @@ export function WebDevDetail({
           </div>
         </header>
 
-        {/* 2. Preview Showcase */}
-        {activeImage ? (
-          <section className="mt-8 sm:mt-10" aria-label="Preview Showcase">
-            <div className="group relative overflow-hidden rounded-[10px] border border-white/15 bg-[#14121C] p-2 sm:p-2.5">
+        {/* 2. Full-Width Fitted 16:9 Hero Media Stage + Full-Fit Thumbnail Rail */}
+        {activeScreen ? (
+          <section
+            aria-label="Pratinjau proyek"
+            className="grid w-full grid-cols-1 items-start gap-3 lg:grid-cols-12"
+          >
+            <div
+              className={cn(
+                'relative aspect-[16/9] overflow-hidden rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#0F0F10]',
+                hasMultipleScreens ? 'lg:col-span-9' : 'lg:col-span-12'
+              )}
+            >
               <button
                 type="button"
                 onClick={() => setLightboxIndex(activeMediaIndex)}
-                className="relative block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-white/[0.08] bg-[#0E0D17] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+                className="flex h-full w-full cursor-zoom-in items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
                 aria-label="Buka preview layar penuh"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={activeImage}
+                  src={activeScreen.src}
                   alt={project.title}
-                  className="max-h-[540px] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.01]"
+                  className="h-full w-full object-contain"
                 />
-                <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-[6px] border border-white/20 bg-[#0E0D17]/90 px-3 py-1 font-mono text-[11px] text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-                  <Maximize2 className="h-3.5 w-3.5 text-[#C9BFFF]" />
-                  <span>Full Screen</span>
-                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(activeMediaIndex)}
+                aria-label="Perbesar gambar"
+                className="absolute right-2.5 top-2.5 inline-flex h-7 items-center gap-1.5 rounded-[6px] border border-[rgba(237,237,237,0.16)] bg-[#19191B]/95 px-2.5 text-[11px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+              >
+                <Maximize2 className="h-3.5 w-3.5 text-[#A1A1A6]" strokeWidth={1.5} />
+                <span>Expand</span>
               </button>
             </div>
 
-            {/* Thumbnail Strip when multiple screenshots/GIFs exist */}
-            {mediaList.length > 1 ? (
-              <div className="mt-3 flex gap-2.5 overflow-x-auto pb-1">
-                {mediaList.map((src, idx) => {
+            {hasMultipleScreens ? (
+              <div
+                role="tablist"
+                aria-label="Daftar layar aplikasi"
+                className={cn(
+                  'flex flex-row gap-3 overflow-x-auto pb-1 lg:col-span-3 lg:overflow-visible lg:pb-0',
+                  mediaScreens.length > 3
+                    ? 'lg:grid lg:grid-cols-2 lg:gap-2.5'
+                    : 'lg:flex-col'
+                )}
+              >
+                {mediaScreens.map((screen, idx) => {
                   const isActive = idx === activeMediaIndex;
                   return (
                     <button
-                      key={`${src}-${idx}`}
+                      key={`${screen.src}-${idx}`}
                       type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Tampilkan gambar ${idx + 1}`}
                       onClick={() => setActiveMediaIndex(idx)}
                       className={cn(
-                        'relative h-16 w-28 shrink-0 overflow-hidden rounded-[6px] border bg-[#14121C] transition-all duration-150',
+                        'relative aspect-[16/9] w-32 shrink-0 overflow-hidden rounded-[8px] border bg-[#0F0F10] transition-[border-color,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF] lg:w-full',
                         isActive
-                          ? 'border-white opacity-100'
-                          : 'border-white/15 opacity-60 hover:border-white/35 hover:opacity-100'
+                          ? 'border-[#C9BFFF] opacity-100'
+                          : 'border-[rgba(237,237,237,0.08)] opacity-65 hover:border-[rgba(237,237,237,0.16)] hover:opacity-100'
                       )}
-                      aria-label={`Tampilkan preview ${idx + 1}`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={src}
+                        src={screen.src}
                         alt={`${project.title} preview ${idx + 1}`}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain"
                       />
                     </button>
                   );
@@ -227,107 +281,177 @@ export function WebDevDetail({
           </section>
         ) : null}
 
-        {/* 3. Architecture & Official Tech Stack */}
-        <section className="mt-10 border-t border-white/10 pt-8 sm:mt-12 sm:pt-10">
-          <h2 className="font-display text-[22px] tracking-[-0.01em] text-white sm:text-[24px]">
-            Arsitektur &amp; Tech Stack
-          </h2>
-
-          {/* Official Tech Stack Row */}
-          {stack.length > 0 ? (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {stack.map((tech) => (
-                <TechBadge
-                  key={tech}
-                  name={tech}
-                  size="md"
-                  className="rounded-[6px] border-white/15 bg-white/[0.06] px-3 py-1.5 text-white hover:border-white/30"
-                />
-              ))}
-            </div>
-          ) : null}
-
-          {/* Architecture & Editorial Prose */}
-          <div className="mt-7 space-y-6">
-            {architecture ? (
-              <div className="rounded-[10px] border border-white/12 bg-[#14121C] p-5 sm:p-6">
-                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C9BFFF]">
-                  Pola Arsitektur
-                </div>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#E5E0EF]">
-                  {architecture}
-                </p>
+        {/* 3. Asymmetric 70 / 30 Technical Dossier Body */}
+        <section className="grid grid-cols-1 items-start gap-6 border-t border-[rgba(237,237,237,0.08)] pt-6 lg:grid-cols-12 lg:gap-8">
+          {/* Left 70% (8 cols): Architecture Narrative & Technical Highlights */}
+          <div className="flex flex-col gap-6 lg:col-span-8">
+            <div className="flex flex-col gap-2">
+              <span className="font-mono text-[11px] leading-[14px] text-[#C9BFFF]">
+                Pola arsitektur
+              </span>
+              <h2 className="font-sans text-[19px] font-medium leading-[1.25] tracking-[-0.01em] text-[#EDEDED] sm:text-[21px]">
+                {architecture || 'Arsitektur & Ringkasan Sistem'}
+              </h2>
+              <div className="mt-1 space-y-3 text-[13.5px] leading-[1.65] text-[#A1A1A6]">
+                {project.summary && project.summary !== headerSubtitle ? (
+                  <p className="text-[#EDEDED]">{project.summary}</p>
+                ) : null}
+                {project.description && project.description !== project.summary ? (
+                  <p>{project.description}</p>
+                ) : null}
+                {!project.description && project.summary === headerSubtitle ? (
+                  <p>{project.summary}</p>
+                ) : null}
               </div>
-            ) : null}
-
-            <div className="space-y-4 text-[15px] leading-[1.8] text-[#E5E0EF]">
-              {project.summary ? <p>{project.summary}</p> : null}
-              {project.description && project.description !== project.summary ? (
-                <p className="text-[#C9C4D9]">{project.description}</p>
-              ) : null}
             </div>
 
             {highlights.length > 0 ? (
-              <div className="rounded-[10px] border border-white/12 bg-[#14121C] p-5 sm:p-6">
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#938EA2]">
-                  Highlight Teknis
-                </h3>
-                <ul className="mt-3.5 space-y-2.5">
-                  {highlights.map((item, idx) => (
-                    <li
-                      key={`${item}-${idx}`}
-                      className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[#C9C4D9]"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C9BFFF]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex flex-col gap-3">
+                <span className="font-mono text-[11px] leading-[14px] text-[#85858B]">
+                  Highlight teknis
+                </span>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {highlights.map((item, idx) => {
+                    const parsed = splitHighlight(item);
+                    return (
+                      <article
+                        key={`${item}-${idx}`}
+                        className="flex flex-col gap-1.5 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] p-4"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] leading-[14px] tabular-nums text-[#85858B]">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                        </div>
+                        {parsed.heading ? (
+                          <h3 className="text-[14px] leading-[20px] font-medium text-[#EDEDED]">
+                            {parsed.heading}
+                          </h3>
+                        ) : null}
+                        <p
+                          className={cn(
+                            'text-[13px] leading-[1.55]',
+                            parsed.heading ? 'text-[#A1A1A6]' : 'text-[#EDEDED]'
+                          )}
+                        >
+                          {parsed.body}
+                        </p>
+                      </article>
+                    );
+                  })}
+                </div>
               </div>
             ) : null}
           </div>
-        </section>
 
-        {/* 4. Credits */}
-        {project.credits && project.credits.length > 0 ? (
-          <section className="mt-10 border-t border-white/10 pt-8 sm:mt-12">
-            <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#C9BFFF]" />
-              <h2 className="font-display text-[19px] tracking-[-0.01em] text-white">
-                Credits
+          {/* Right 30% (4 cols): Sticky Technical Dossier Card */}
+          <aside className="flex flex-col gap-5 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] p-5 lg:sticky lg:top-20 lg:col-span-4">
+            <div className="flex items-center justify-between border-b border-[rgba(237,237,237,0.08)] pb-4">
+              <h2 className="font-sans text-[16px] font-medium leading-[1.3] text-[#EDEDED]">
+                Technical Dossier
               </h2>
+              <span className="font-mono text-[12px] leading-[16px] tabular-nums text-[#C9BFFF]">
+                Web &amp; App
+              </span>
             </div>
 
-            <ul className="mt-4 divide-y divide-white/10 rounded-[10px] border border-white/12 bg-[#14121C]">
-              {project.credits.map((credit, idx) => (
-                <li
-                  key={`${credit.name}-${idx}`}
-                  className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5"
-                >
-                  <div>
-                    <div className="text-[14px] font-medium text-white">
-                      {credit.name}
-                    </div>
-                    <div className="text-[12px] text-[#938EA2]">
-                      {credit.role}
-                    </div>
-                  </div>
-                  {credit.url ? (
-                    <a
-                      href={credit.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1 rounded-[8px] border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[11.5px] text-white transition-colors hover:border-white/30 hover:bg-white/[0.12]"
+            <dl className="flex flex-col gap-3 border-b border-[rgba(237,237,237,0.08)] pb-5">
+              <div className="flex items-center justify-between gap-4">
+                <dt className="font-mono text-[12px] leading-[16px] text-[#85858B]">
+                  Status
+                </dt>
+                <dd className="inline-flex items-center gap-2 font-mono text-[12px] leading-[16px] text-[#EDEDED]">
+                  <span
+                    className={cn(
+                      'h-1.5 w-1.5 rounded-full',
+                      STATUS_DOT[project.status]
+                    )}
+                  />
+                  <span>{STATUS_LABEL[project.status]}</span>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <dt className="font-mono text-[12px] leading-[16px] text-[#85858B]">
+                  Tanggal
+                </dt>
+                <dd className="font-mono text-[12px] leading-[16px] tabular-nums text-[#EDEDED]">
+                  {formatDateID(project.date)}
+                </dd>
+              </div>
+              {mediaScreens.length > 0 ? (
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="font-mono text-[12px] leading-[16px] text-[#85858B]">
+                    Preview
+                  </dt>
+                  <dd className="font-mono text-[12px] leading-[16px] tabular-nums text-[#EDEDED]">
+                    {mediaScreens.length} layar
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+
+            {stack.length > 0 ? (
+              <div className="flex flex-col gap-3 border-b border-[rgba(237,237,237,0.08)] pb-5">
+                <span className="font-mono text-[12px] leading-[16px] text-[#85858B]">
+                  Tech Stack
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {stack.map((tech) => (
+                    <TechBadge
+                      key={tech}
+                      name={tech}
+                      size="sm"
+                      className="rounded-[4px] border-[rgba(237,237,237,0.08)] bg-[#232325] px-2 py-1 text-[12px] leading-[16px] text-[#EDEDED] hover:border-[rgba(237,237,237,0.16)]"
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="flex flex-col gap-3">
+              <span className="font-mono text-[12px] leading-[16px] text-[#85858B]">
+                Kredit
+              </span>
+              {project.credits && project.credits.length > 0 ? (
+                <ul className="flex flex-col gap-3">
+                  {project.credits.map((credit, idx) => (
+                    <li
+                      key={`${credit.name}-${idx}`}
+                      className="flex items-center justify-between gap-3"
                     >
-                      <span>Profile</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+                      <div className="min-w-0">
+                        <div className="truncate text-[13px] leading-[20px] font-medium text-[#EDEDED]">
+                          {credit.name}
+                        </div>
+                        <div className="truncate text-[12px] leading-[16px] text-[#85858B]">
+                          {credit.role}
+                        </div>
+                      </div>
+                      {credit.url ? (
+                        <a
+                          href={credit.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#232325] px-3 font-mono text-[12px] leading-[16px] text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+                        >
+                          <span>Profil</span>
+                          <ArrowUpRight
+                            className="h-4 w-4 text-[#A1A1A6]"
+                            strokeWidth={1.5}
+                          />
+                        </a>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-[13px] leading-[20px] text-[#EDEDED]">
+                  {profile.name} — Architecture &amp; Implementation
+                </p>
+              )}
+            </div>
+          </aside>
+        </section>
       </main>
 
       <Footer profile={profile} settings={settings} />

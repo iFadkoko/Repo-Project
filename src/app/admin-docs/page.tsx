@@ -5,7 +5,7 @@ import { OfficeWorkspace } from '@/components/office/OfficeWorkspace';
 export const metadata: Metadata = {
   title: 'Dokumen PDF & CSV | My Repo',
   description:
-    'Viewer native dokumen PDF dan tabel data CSV interaktif bergaya Microsoft Fluent 2.',
+    'Viewer dokumen PDF dan tabel data CSV interaktif.',
 };
 
 export default async function AdminDocsPage() {

@@ -41,14 +41,14 @@ export function ProfileSettingsEditor({
       });
       const data = await res.json();
       if (!res.ok) {
-        onNotify(data.error || 'Gagal menyimpan profil.', 'error');
+        onNotify(data.error || 'Gagal menyimpan profil', 'error');
         return;
       }
       setProfileForm(data);
       onSaved(data, settingsForm);
-      onNotify('Profil berhasil disimpan ke storage.', 'success');
+      onNotify('Profil berhasil disimpan ke storage', 'success');
     } catch {
-      onNotify('Kesalahan jaringan saat menyimpan profil.', 'error');
+      onNotify('Kesalahan jaringan saat menyimpan profil', 'error');
     } finally {
       setSavingProfile(false);
     }
@@ -65,14 +65,14 @@ export function ProfileSettingsEditor({
       });
       const data = await res.json();
       if (!res.ok) {
-        onNotify(data.error || 'Gagal menyimpan pengaturan.', 'error');
+        onNotify(data.error || 'Gagal menyimpan pengaturan', 'error');
         return;
       }
       setSettingsForm(data);
       onSaved(profileForm, data);
-      onNotify('Pengaturan situs berhasil disimpan.', 'success');
+      onNotify('Pengaturan situs berhasil disimpan', 'success');
     } catch {
-      onNotify('Kesalahan jaringan saat menyimpan pengaturan.', 'error');
+      onNotify('Kesalahan jaringan saat menyimpan pengaturan', 'error');
     } finally {
       setSavingSettings(false);
     }
@@ -100,39 +100,37 @@ export function ProfileSettingsEditor({
   };
 
   const inputClass =
-    'w-full rounded-[6px] border border-[#30363D] bg-[#0D1117] px-3 py-2 text-xs text-[#F0F2F5] placeholder-[#6E7681] focus:border-[#2F81F7] focus:outline-none';
-  const labelClass = 'mb-1 block text-[11px] font-medium text-[#8B949E]';
+    'w-full rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-2 text-[13px] text-[#EDEDED] placeholder-[#85858B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus:border-[#C9BFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]';
+  const labelClass = 'mb-1.5 block text-[12px] font-medium text-[#A1A1A6]';
+  const primaryBtnClass =
+    'inline-flex items-center gap-2 rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[13px] font-medium text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF] disabled:opacity-50';
 
   return (
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
       {/* Profile Editor */}
       <form
         onSubmit={handleSaveProfile}
-        className="space-y-5 rounded-[8px] border border-[#21262D] bg-[#14171D] p-5 xl:col-span-7"
+        className="space-y-5 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-6 xl:col-span-7"
       >
-        <div className="flex items-center justify-between border-b border-[#21262D] pb-4">
-          <div className="flex items-center gap-2.5">
-            <UserCircle2 className="h-4 w-4 text-[#8B949E]" />
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EDEDED]/[0.08] pb-4">
+          <div className="flex items-center gap-3">
+            <UserCircle2 className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
             <div>
-              <h2 className="text-sm font-semibold text-[#F0F2F5]">Profil Portofolio</h2>
-              <p className="font-mono text-[11px] text-[#6E7681]">
+              <h2 className="text-[14px] font-medium text-[#EDEDED]">Profil portofolio</h2>
+              <p className="font-mono text-[12px] text-[#85858B]">
                 SQLite primary · auto-mirror ke data/profile.json
               </p>
             </div>
           </div>
-          <button
-            type="submit"
-            disabled={savingProfile}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
-          >
-            <Save className="h-3.5 w-3.5" />
-            {savingProfile ? 'Menyimpan...' : 'Simpan Profil'}
+          <button type="submit" disabled={savingProfile} className={primaryBtnClass}>
+            <Save className="h-4 w-4" strokeWidth={1.5} />
+            {savingProfile ? 'Menyimpan' : 'Simpan profil'}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className={labelClass}>Nama Lengkap</label>
+            <label className={labelClass}>Nama lengkap</label>
             <input
               type="text"
               value={profileForm.name}
@@ -142,7 +140,7 @@ export function ProfileSettingsEditor({
             />
           </div>
           <div>
-            <label className={labelClass}>Role / Jabatan</label>
+            <label className={labelClass}>Role / jabatan</label>
             <input
               type="text"
               value={profileForm.role}
@@ -160,7 +158,7 @@ export function ProfileSettingsEditor({
             />
           </div>
           <div className="sm:col-span-2">
-            <label className={labelClass}>Bio Singkat</label>
+            <label className={labelClass}>Bio singkat</label>
             <textarea
               rows={3}
               value={profileForm.bio}
@@ -223,36 +221,36 @@ export function ProfileSettingsEditor({
             />
           </div>
           <div className="sm:col-span-2">
-            <label className={labelClass}>Status Ketersediaan</label>
+            <label className={labelClass}>Status ketersediaan</label>
             <input
               type="text"
               value={profileForm.availability || ''}
               onChange={(e) => setProfileForm({ ...profileForm, availability: e.target.value })}
-              placeholder="Contoh: Terbuka untuk Freelance & Kolaborasi"
+              placeholder="Terbuka untuk freelance & kolaborasi"
               className={inputClass}
             />
           </div>
         </div>
 
         {/* Skills Groups */}
-        <div className="space-y-3 border-t border-[#21262D] pt-4">
+        <div className="space-y-3 border-t border-[#EDEDED]/[0.08] pt-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold text-[#F0F2F5]">Grup Keahlian (Skills)</h3>
+            <h3 className="text-[13px] font-medium text-[#EDEDED]">Grup keahlian (skills)</h3>
             <button
               type="button"
               onClick={addSkillGroup}
-              className="inline-flex items-center gap-1 rounded-[6px] border border-[#30363D] bg-[#161B22] px-2.5 py-1 text-xs font-medium text-[#F0F2F5] transition hover:border-[#8B949E]/40"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-3 py-1.5 text-[12px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
             >
-              <Plus className="h-3.5 w-3.5 text-[#8B949E]" />
-              Tambah Grup
+              <Plus className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+              Tambah grup
             </button>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {profileForm.skills.map((group, idx) => (
               <div
                 key={idx}
-                className="rounded-[6px] border border-[#21262D] bg-[#161B22]/60 p-3"
+                className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4"
               >
                 <div className="mb-2 flex items-center gap-2">
                   <input
@@ -265,10 +263,11 @@ export function ProfileSettingsEditor({
                   <button
                     type="button"
                     onClick={() => removeSkillGroup(idx)}
-                    className="rounded-[6px] border border-[#F85149]/30 bg-[#F85149]/10 p-2 text-[#F85149] transition hover:bg-[#F85149]/20"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 text-[#E5484D] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
                     title="Hapus grup"
+                    aria-label="Hapus grup"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                   </button>
                 </div>
                 <input
@@ -282,7 +281,7 @@ export function ProfileSettingsEditor({
                         .filter(Boolean),
                     })
                   }
-                  placeholder="Pisahkan dengan koma: SolidWorks, AutoCAD, GD&T"
+                  placeholder="SolidWorks, AutoCAD, GD&T"
                   className={inputClass}
                 />
               </div>
@@ -294,31 +293,27 @@ export function ProfileSettingsEditor({
       {/* Site Settings Editor */}
       <form
         onSubmit={handleSaveSettings}
-        className="space-y-5 rounded-[8px] border border-[#21262D] bg-[#14171D] p-5 xl:col-span-5"
+        className="space-y-5 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-6 xl:col-span-5"
       >
-        <div className="flex items-center justify-between border-b border-[#21262D] pb-4">
-          <div className="flex items-center gap-2.5">
-            <Settings2 className="h-4 w-4 text-[#8B949E]" />
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EDEDED]/[0.08] pb-4">
+          <div className="flex items-center gap-3">
+            <Settings2 className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
             <div>
-              <h2 className="text-sm font-semibold text-[#F0F2F5]">Pengaturan Situs</h2>
-              <p className="font-mono text-[11px] text-[#6E7681]">
+              <h2 className="text-[14px] font-medium text-[#EDEDED]">Pengaturan situs</h2>
+              <p className="font-mono text-[12px] text-[#85858B]">
                 SQLite primary · auto-mirror ke data/settings.json
               </p>
             </div>
           </div>
-          <button
-            type="submit"
-            disabled={savingSettings}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#2F81F7] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#388BFD] disabled:opacity-50"
-          >
-            <Save className="h-3.5 w-3.5" />
-            {savingSettings ? 'Menyimpan...' : 'Simpan Settings'}
+          <button type="submit" disabled={savingSettings} className={primaryBtnClass}>
+            <Save className="h-4 w-4" strokeWidth={1.5} />
+            {savingSettings ? 'Menyimpan' : 'Simpan settings'}
           </button>
         </div>
 
-        <div className="space-y-3.5">
+        <div className="space-y-4">
           <div>
-            <label className={labelClass}>Nama Situs (siteName)</label>
+            <label className={labelClass}>Nama situs (siteName)</label>
             <input
               type="text"
               value={settingsForm.siteName}
@@ -328,7 +323,7 @@ export function ProfileSettingsEditor({
             />
           </div>
           <div>
-            <label className={labelClass}>Subtitle Situs</label>
+            <label className={labelClass}>Subtitle situs</label>
             <input
               type="text"
               value={settingsForm.siteSubtitle}
@@ -337,9 +332,9 @@ export function ProfileSettingsEditor({
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className={labelClass}>Default CAD Theme</label>
+              <label className={labelClass}>Default CAD theme</label>
               <select
                 value={settingsForm.defaultCadTheme}
                 onChange={(e) =>
@@ -350,12 +345,12 @@ export function ProfileSettingsEditor({
                 }
                 className={inputClass}
               >
-                <option value="autocad">AutoCAD (Dark Blueprint)</option>
-                <option value="solidworks">SolidWorks (Light Engineering)</option>
+                <option value="autocad">AutoCAD (Dark blueprint)</option>
+                <option value="solidworks">SolidWorks (Light engineering)</option>
               </select>
             </div>
             <div>
-              <label className={labelClass}>Drawing Standard</label>
+              <label className={labelClass}>Drawing standard</label>
               <select
                 value={settingsForm.drawingStandard}
                 onChange={(e) =>
@@ -366,14 +361,14 @@ export function ProfileSettingsEditor({
                 }
                 className={inputClass}
               >
-                <option value="ISO">ISO (Metric / Third & First Angle)</option>
+                <option value="ISO">ISO (Metric / Third &amp; First Angle)</option>
                 <option value="ANSI">ANSI (Imperial / ASME Y14.5)</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label className={labelClass}>Label Storage Driver di Settings</label>
+            <label className={labelClass}>Label storage driver</label>
             <select
               value={settingsForm.storageDriver}
               onChange={(e) =>
@@ -385,16 +380,18 @@ export function ProfileSettingsEditor({
               className={inputClass}
             >
               <option value="sqlite">sqlite (Default — Local SQLite + Auto-Sync JSON)</option>
-              <option value="json">json (File JSON Langsung)</option>
+              <option value="json">json (File JSON langsung)</option>
               <option value="supabase">supabase (Optional Cloud Postgres)</option>
             </select>
-            <p className="mt-1.5 font-mono text-[10px] text-[#6E7681]">
-              Driver runtime dikendalikan oleh <code className="text-[#8B949E]">STORAGE_DRIVER</code> di <code className="text-[#8B949E]">.env.local</code>.
+            <p className="mt-1.5 font-mono text-[12px] text-[#85858B]">
+              Driver runtime dikendalikan oleh{' '}
+              <code className="text-[#A1A1A6]">STORAGE_DRIVER</code> di{' '}
+              <code className="text-[#A1A1A6]">.env.local</code>
             </p>
           </div>
 
           <div>
-            <label className={labelClass}>GitHub Repo URL</label>
+            <label className={labelClass}>GitHub repo URL</label>
             <input
               type="text"
               value={settingsForm.repoUrl}
@@ -405,7 +402,7 @@ export function ProfileSettingsEditor({
           </div>
 
           <div>
-            <label className={labelClass}>Netlify Site URL</label>
+            <label className={labelClass}>Netlify site URL</label>
             <input
               type="text"
               value={settingsForm.netlifySiteUrl}
@@ -416,7 +413,7 @@ export function ProfileSettingsEditor({
           </div>
 
           <div>
-            <label className={labelClass}>Footer Note</label>
+            <label className={labelClass}>Footer note</label>
             <textarea
               rows={3}
               value={settingsForm.footerNote}

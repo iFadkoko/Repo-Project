@@ -178,7 +178,7 @@ export function StlViewport({
     const width = host.clientWidth || 800;
     const height = host.clientHeight || 600;
 
-    // Scene — transparent over the Stitch violet-obsidian gradient stage
+    // Scene — transparent over the matte graphite stage
     const scene = new THREE.Scene();
 
     // Camera
@@ -197,13 +197,13 @@ export function StlViewport({
       });
     } catch {
       setLoading(false);
-      setError('WebGL is not available in this browser.');
+      setError('WebGL is not available in this browser');
       return;
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
-    renderer.setClearColor(0x0e0d17, 0);
+    renderer.setClearColor(0x141415, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -229,7 +229,7 @@ export function StlViewport({
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.42);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xf6f4ff, 0x1c1a24, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xf6f4ff, 0x19191b, 0.85);
     scene.add(hemiLight);
 
     const topLight = new THREE.DirectionalLight(0xffffff, 0.95);
@@ -292,14 +292,14 @@ export function StlViewport({
       });
       materialsRef.current = mats;
 
-      // Place ground grid cleanly underneath the model (violet-obsidian tones)
+      // Place ground grid cleanly underneath the model (matte graphite tones)
       const gridSize = Math.max(Math.ceil(radius * 4.2), 20);
       const gridDivisions = 24;
       gridHelper = new THREE.GridHelper(
         gridSize,
         gridDivisions,
-        0x484556,
-        0x201e29
+        0x323236,
+        0x1f1f22
       );
       const gridY = Number.isFinite(box.min.y)
         ? box.min.y - radius * 0.004
@@ -350,7 +350,7 @@ export function StlViewport({
         () => {
           if (cancelled) return;
           setLoading(false);
-          setError('Failed to load 3D model (.glb).');
+          setError('Failed to load 3D model (.glb)');
         }
       );
     } else {
@@ -366,7 +366,7 @@ export function StlViewport({
           geometry.rotateX(-Math.PI / 2);
           geometry.computeVertexNormals();
           const material = new THREE.MeshStandardMaterial({
-            color: 0xd9d4e8,
+            color: 0xd4d4d8,
             metalness: 0.35,
             roughness: 0.42,
             wireframe: renderModeRef.current === 'wireframe',
@@ -378,7 +378,7 @@ export function StlViewport({
         () => {
           if (cancelled) return;
           setLoading(false);
-          setError('Failed to load 3D model (.stl).');
+          setError('Failed to load 3D model (.stl)');
         }
       );
     }
@@ -445,8 +445,8 @@ export function StlViewport({
 
   const bodyLabel =
     typeof bodyCount === 'number'
-      ? `${bodyCount} ${bodyCount === 1 ? 'BODY' : 'BODIES'}`
-      : 'SOLID MESH';
+      ? `${bodyCount} ${bodyCount === 1 ? 'body' : 'bodies'}`
+      : 'Solid mesh';
 
   const softwareLabel = software.replace(/\s*3D$/i, '').trim() || 'SolidCraft';
 
@@ -454,18 +454,14 @@ export function StlViewport({
     <div
       ref={containerRef}
       className={cn(
-        'relative h-full w-full select-none overflow-hidden bg-[#0E0D17]',
+        'relative h-full w-full select-none overflow-hidden bg-[#141415]',
         className
       )}
     >
-      {/* Subtle Violet-Obsidian Atmospheric CAD Stage Backdrop */}
+      {/* Calm Single-Neutral Matte Graphite Stage Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#302174]/30 via-[#0E0D17]/95 to-[#6D4AFF]/15"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,191,255,0.06)_0%,transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,#18181A_0%,#141415_70%)]"
       />
 
       {/* WebGL Canvas Host */}
@@ -477,24 +473,27 @@ export function StlViewport({
 
       {/* Loading Overlay */}
       {loading && !error && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0E0D17]/75 backdrop-blur-sm">
-          <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#484556]/45 bg-[#201E29]/85 px-6 py-5 shadow-xl backdrop-blur-md">
-            <Loader2 className="h-5 w-5 animate-spin text-[#C9BFFF]" />
+        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#141415]/80">
+          <div className="flex flex-col items-center gap-3 rounded-[16px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 px-6 py-5">
+            <Loader2
+              className="h-4 w-4 animate-spin text-[#A1A1A6]"
+              strokeWidth={1.5}
+            />
             <div className="flex flex-col items-center gap-1">
-              <span className="text-[13px] font-medium text-[#E5E0EF]">
-                Loading 3D geometry...
+              <span className="text-[13px] font-medium leading-5 text-[#EDEDED]">
+                Loading 3D geometry
               </span>
-              <span className="font-mono text-[11px] text-[#938EA2]">
+              <span className="font-mono text-[12px] leading-4 tabular-nums text-[#85858B]">
                 {progress !== null
                   ? `${progress}%`
                   : `Fetching .${activeFormat}`}
               </span>
             </div>
             {progress !== null && (
-              <div className="h-1 w-36 overflow-hidden rounded-full bg-[#36333E]">
+              <div className="h-1 w-36 overflow-hidden rounded-[4px] bg-[#232325]">
                 <div
-                  className="h-full rounded-full bg-[#C9BFFF] transition-all duration-150"
-                  style={{ width: `${progress}%` }}
+                  className="h-full w-full origin-left rounded-[4px] bg-[#C9BFFF] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{ transform: `scaleX(${progress / 100})` }}
                 />
               </div>
             )}
@@ -504,17 +503,24 @@ export function StlViewport({
 
       {/* Error Overlay */}
       {error && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0E0D17]/85 p-6 text-center backdrop-blur-sm">
-          <div className="flex max-w-xs flex-col items-center gap-2.5 rounded-2xl border border-[#484556]/45 bg-[#201E29]/90 p-5 backdrop-blur-md">
-            <TriangleAlert className="h-6 w-6 text-[#FFB4AB]" />
-            <p className="text-[13px] font-medium text-[#E5E0EF]">{error}</p>
-            <p className="break-all font-mono text-[11px] text-[#938EA2]">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#141415]/85 p-6 text-center">
+          <div className="flex max-w-xs flex-col items-center gap-3 rounded-[16px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#232325]">
+              <TriangleAlert
+                className="h-4 w-4 text-[#E5484D]"
+                strokeWidth={1.5}
+              />
+            </div>
+            <p className="text-[14px] font-medium leading-5 text-[#EDEDED]">
+              {error}
+            </p>
+            <p className="break-all font-mono text-[12px] leading-4 text-[#85858B]">
               {stlUrl}
             </p>
             <button
               type="button"
               onClick={() => setRetryKey((k) => k + 1)}
-              className="mt-1 rounded-full bg-white px-4 py-1.5 text-[12px] font-medium text-[#0E0D17] transition-opacity hover:opacity-90"
+              className="mt-1 rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[12px] font-medium leading-4 text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
             >
               Retry
             </button>
@@ -526,11 +532,11 @@ export function StlViewport({
       {!hideBuiltInHud && (
         <>
           <div className="pointer-events-none absolute left-6 top-5 z-10 max-w-[calc(100%-120px)]">
-            <h1 className="truncate font-display text-[24px] leading-tight tracking-[-0.02em] text-[#E5E0EF] sm:text-[32px]">
+            <h1 className="truncate font-sans text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EDEDED] sm:text-[32px]">
               {title}
             </h1>
-            <p className="mt-0.5 truncate font-mono text-[12px] uppercase tracking-[0.04em] text-[#938EA2]">
-              {activeFormat} · {bodyLabel} · {softwareLabel} · DRAG TO ORBIT
+            <p className="mt-1 truncate font-mono text-[12px] leading-4 tracking-normal tabular-nums text-[#85858B]">
+              {activeFormat} · {bodyLabel} · {softwareLabel} · Drag to orbit
             </p>
           </div>
 
@@ -539,11 +545,11 @@ export function StlViewport({
             onClick={handleResetView}
             title="Reset to ISO view"
             aria-label="Reset camera to ISO view"
-            className="group absolute right-6 top-5 z-10 flex h-[54px] w-[54px] flex-col items-center justify-center rounded-2xl border border-[#484556]/45 bg-[#201E29]/75 backdrop-blur-md transition-colors hover:border-[#C9BFFF]/60 hover:bg-[#2B2933]"
+            className="group absolute right-6 top-5 z-10 flex h-12 w-12 flex-col items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
           >
             <svg
               viewBox="0 0 36 30"
-              className="h-6 w-7"
+              className="h-5 w-6"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
@@ -561,10 +567,10 @@ export function StlViewport({
                 x="18"
                 y="4"
                 textAnchor="middle"
-                fill="#C9BFFF"
+                fill="#A1A1A6"
                 fontSize="5.5"
                 fontFamily="monospace"
-                fontWeight="700"
+                fontWeight="500"
               >
                 Z
               </text>
@@ -573,7 +579,7 @@ export function StlViewport({
                 y1="17"
                 x2="28"
                 y2="23"
-                stroke="#F87171"
+                stroke="#E5484D"
                 strokeWidth="1.5"
                 strokeLinecap="round"
               />
@@ -581,10 +587,10 @@ export function StlViewport({
                 x="31"
                 y="26"
                 textAnchor="middle"
-                fill="#F87171"
+                fill="#A1A1A6"
                 fontSize="5.5"
                 fontFamily="monospace"
-                fontWeight="700"
+                fontWeight="500"
               >
                 X
               </text>
@@ -593,7 +599,7 @@ export function StlViewport({
                 y1="17"
                 x2="8"
                 y2="23"
-                stroke="#34D399"
+                stroke="#4CC38A"
                 strokeWidth="1.5"
                 strokeLinecap="round"
               />
@@ -601,125 +607,113 @@ export function StlViewport({
                 x="5"
                 y="26"
                 textAnchor="middle"
-                fill="#34D399"
+                fill="#A1A1A6"
                 fontSize="5.5"
                 fontFamily="monospace"
-                fontWeight="700"
+                fontWeight="500"
               >
                 Y
               </text>
-              <circle cx="18" cy="17" r="1.6" fill="#E5E0EF" />
+              <circle cx="18" cy="17" r="1.6" fill="#EDEDED" />
             </svg>
-            <span className="font-mono text-[9px] font-medium tracking-[0.12em] text-[#C9C4D9] group-hover:text-[#E5E0EF]">
+            <span className="font-mono text-[12px] font-medium leading-4 text-[#A1A1A6] group-hover:text-[#EDEDED]">
               ISO
             </span>
           </button>
 
-          <div className="pointer-events-none absolute bottom-5 left-6 z-10 hidden sm:block">
-            <div className="font-mono text-[11px] tracking-[0.04em] text-[#938EA2]">
-              {activeFormat} {isGlb ? 'COLOR PBR' : 'MESH'} · {bodyLabel}
+          <div className="pointer-events-none absolute bottom-6 left-6 z-10 hidden sm:block">
+            <div className="font-mono text-[12px] leading-4 tracking-normal tabular-nums text-[#85858B]">
+              {activeFormat} {isGlb ? 'color PBR' : 'mesh'} · {bodyLabel}
               {typeof triangleCount === 'number'
-                ? ` · ${triangleCount.toLocaleString('en-US')} TRIS`
+                ? ` · ${triangleCount.toLocaleString('en-US')} tris`
                 : ''}{' '}
-              · MM
+              · mm
             </div>
           </div>
         </>
       )}
 
-      {/* Built-in Floating Pill Toolbar (when used standalone) */}
+      {/* Built-in Floating Toolbar (when used standalone) */}
       {!hideBuiltInToolbar && (
-        <div className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2">
+        <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2">
           <div
             role="toolbar"
             aria-label="Viewport controls"
-            className="flex items-center gap-1 rounded-full border border-[#484556]/45 bg-[#201E29]/80 p-1 shadow-xl backdrop-blur-md"
+            className="flex items-center gap-1 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-1"
           >
             <button
               type="button"
               onClick={() => setRenderMode('shaded')}
+              aria-pressed={renderMode === 'shaded'}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors',
+                'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                 renderMode === 'shaded'
-                  ? 'bg-[#36333E] text-[#E5E0EF]'
-                  : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                  ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                  : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
               )}
               title="Shaded mode"
             >
-              <Box
-                className={cn(
-                  'h-3.5 w-3.5',
-                  renderMode === 'shaded' ? 'text-[#C9BFFF]' : 'text-current'
-                )}
-              />
+              <Box className="h-4 w-4 text-current" strokeWidth={1.5} />
               <span className="hidden sm:inline">Shaded</span>
             </button>
 
             <button
               type="button"
               onClick={() => setRenderMode('wireframe')}
+              aria-pressed={renderMode === 'wireframe'}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors',
+                'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                 renderMode === 'wireframe'
-                  ? 'bg-[#36333E] text-[#E5E0EF]'
-                  : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                  ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                  : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
               )}
               title="Wireframe mode"
             >
-              <Waypoints
-                className={cn(
-                  'h-3.5 w-3.5',
-                  renderMode === 'wireframe' ? 'text-[#C9BFFF]' : 'text-current'
-                )}
-              />
+              <Waypoints className="h-4 w-4 text-current" strokeWidth={1.5} />
               <span className="hidden sm:inline">Wireframe</span>
             </button>
 
             <span
-              className="mx-0.5 h-4 w-px bg-[#484556]/50"
+              className="mx-1 h-4 w-px bg-[rgba(237,237,237,0.08)]"
               aria-hidden="true"
             />
 
             <button
               type="button"
               onClick={toggleGrid}
+              aria-pressed={showGrid}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors',
+                'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                 showGrid
-                  ? 'bg-[#36333E]/70 text-[#E5E0EF]'
-                  : 'text-[#C9C4D9] hover:text-[#E5E0EF]'
+                  ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
+                  : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
               )}
               title="Toggle grid"
             >
-              <Grid3x3
-                className={cn(
-                  'h-3.5 w-3.5',
-                  showGrid ? 'text-[#C9BFFF]' : 'text-current'
-                )}
-              />
+              <Grid3x3 className="h-4 w-4 text-current" strokeWidth={1.5} />
               <span className="hidden sm:inline">Grid</span>
             </button>
 
             <button
               type="button"
               onClick={handleResetView}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium text-[#C9C4D9] transition-colors hover:text-[#E5E0EF]"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-transparent px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325]/60 hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
               title="Reset view"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-4 w-4 text-current" strokeWidth={1.5} />
               <span className="hidden md:inline">Reset</span>
             </button>
 
             <button
               type="button"
               onClick={handleToggleFullscreen}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium text-[#C9C4D9] transition-colors hover:text-[#E5E0EF]"
-              title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+              className="inline-flex items-center gap-2 rounded-[8px] border border-transparent px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325]/60 hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+              title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             >
               {isFullscreen ? (
-                <Minimize2 className="h-3.5 w-3.5 text-[#C9BFFF]" />
+                <Minimize2 className="h-4 w-4 text-current" strokeWidth={1.5} />
               ) : (
-                <Maximize2 className="h-3.5 w-3.5" />
+                <Maximize2 className="h-4 w-4 text-current" strokeWidth={1.5} />
               )}
               <span className="hidden md:inline">
                 {isFullscreen ? 'Exit' : 'Fullscreen'}

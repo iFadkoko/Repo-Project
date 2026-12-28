@@ -81,16 +81,16 @@ export const CATEGORY_SHORT_LABELS: Record<string, string> = {
 };
 
 export const CATEGORY_BADGE_CLASSES: Record<string, string> = {
-  cad: 'bg-[#2F81F7]/10 text-[#79C0FF] border-[#2F81F7]/30',
-  webdev: 'bg-[#238636]/15 text-[#3FB950] border-[#238636]/35',
-  'admin-docs': 'bg-[#8957E5]/15 text-[#D2A8FF] border-[#8957E5]/35',
+  cad: 'bg-[#232325] text-[#A1A1A6] border-[#EDEDED]/[0.08]',
+  webdev: 'bg-[#232325] text-[#A1A1A6] border-[#EDEDED]/[0.08]',
+  'admin-docs': 'bg-[#232325] text-[#A1A1A6] border-[#EDEDED]/[0.08]',
 };
 
 export const STATUS_BADGE_CLASSES: Record<string, string> = {
-  completed: 'bg-[#238636]/15 text-[#3FB950] border-[#238636]/35',
-  'in-progress': 'bg-[#D29922]/15 text-[#E3B341] border-[#D29922]/35',
-  archived: 'bg-[#21262D] text-[#8B949E] border-[#30363D]',
-  concept: 'bg-[#8957E5]/15 text-[#D2A8FF] border-[#8957E5]/35',
+  completed: 'bg-[#4CC38A]/10 text-[#4CC38A] border-[#4CC38A]/30',
+  'in-progress': 'bg-[#D29922]/10 text-[#D29922] border-[#D29922]/30',
+  archived: 'bg-[#232325] text-[#85858B] border-[#EDEDED]/[0.08]',
+  concept: 'bg-[#232325] text-[#A1A1A6] border-[#EDEDED]/[0.08]',
 };
 
 export function formatBytes(bytes: number): string {

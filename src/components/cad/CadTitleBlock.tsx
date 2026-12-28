@@ -22,7 +22,7 @@ export function ThirdAngleProjectionSymbol({
       className={cn('h-5 w-auto', className)}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Third Angle Projection Symbol"
+      aria-label="Third angle projection symbol"
     >
       <line
         x1="4"
@@ -67,97 +67,97 @@ export function CadTitleBlock({
       : null;
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-[#484556]/50 bg-[#0E0D17] font-mono text-[10px] text-[#E5E0EF]">
-      <div className="grid grid-cols-12 border-b border-[#484556]/35">
-        <div className="col-span-7 border-r border-[#484556]/35 p-3 sm:col-span-8">
-          <div className="text-[9px] uppercase tracking-[0.12em] text-[#938EA2]">
-            Title / Description
+    <div className="w-full overflow-hidden rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#0F0F10] font-mono text-[12px] leading-4 tracking-normal text-[#EDEDED]">
+      <div className="grid grid-cols-12 border-b border-[rgba(237,237,237,0.08)]">
+        <div className="col-span-7 border-r border-[rgba(237,237,237,0.08)] p-4 sm:col-span-8">
+          <div className="text-[12px] leading-4 text-[#85858B]">
+            Title / description
           </div>
-          <div className="mt-0.5 font-display text-[14px] leading-tight text-[#E5E0EF]">
+          <div className="mt-1 font-sans text-[14px] font-medium leading-5 text-[#EDEDED]">
             {project.title}
           </div>
-          <div className="mt-0.5 truncate font-sans text-[11px] text-[#C9C4D9]">
+          <div className="mt-1 truncate font-sans text-[13px] leading-5 text-[#A1A1A6]">
             {project.subtitle}
           </div>
         </div>
-        <div className="col-span-5 bg-[#1C1A24] p-3 sm:col-span-4">
-          <div className="text-[9px] uppercase tracking-[0.12em] text-[#938EA2]">
-            Drawing No.
+        <div className="col-span-5 bg-[#19191B] p-4 text-right sm:col-span-4">
+          <div className="text-[12px] leading-4 text-[#85858B]">
+            Drawing no.
           </div>
-          <div className="mt-0.5 break-all text-[12px] font-medium tracking-wide text-[#C9BFFF]">
+          <div className="mt-1 break-all font-mono text-[13px] font-medium leading-5 tabular-nums text-[#EDEDED]">
             {cadMeta.drawingNumber}
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 border-b border-[#484556]/35 sm:grid-cols-4">
-        <div className="border-b border-r border-[#484556]/35 p-3 sm:border-b-0">
-          <div className="text-[9px] uppercase tracking-[0.1em] text-[#938EA2]">
-            Material
-          </div>
-          <div className="mt-0.5 font-medium text-[#E5E0EF]">
+      <div className="grid grid-cols-2 border-b border-[rgba(237,237,237,0.08)] sm:grid-cols-4">
+        <div className="border-b border-r border-[rgba(237,237,237,0.08)] p-4 sm:border-b-0">
+          <div className="text-[12px] leading-4 text-[#85858B]">Material</div>
+          <div className="mt-1 font-medium text-[#EDEDED]">
             {cadMeta.material}
           </div>
         </div>
-        <div className="border-b border-[#484556]/35 p-3 sm:border-b-0 sm:border-r">
-          <div className="text-[9px] uppercase tracking-[0.1em] text-[#938EA2]">
-            Scale
-          </div>
-          <div className="mt-0.5 font-medium text-[#E5E0EF]">
+        <div className="border-b border-[rgba(237,237,237,0.08)] p-4 text-right sm:border-b-0 sm:border-r">
+          <div className="text-[12px] leading-4 text-[#85858B]">Scale</div>
+          <div className="mt-1 font-medium tabular-nums text-[#EDEDED]">
             {cadMeta.scale}
           </div>
         </div>
-        <div className="border-r border-[#484556]/35 p-3">
-          <div className="text-[9px] uppercase tracking-[0.1em] text-[#938EA2]">
-            General Tolerance
+        <div className="border-r border-[rgba(237,237,237,0.08)] p-4">
+          <div className="text-[12px] leading-4 text-[#85858B]">
+            General tolerance
           </div>
-          <div className="mt-0.5 font-medium text-[#E5E0EF]">
+          <div className="mt-1 font-medium tabular-nums text-[#EDEDED]">
             {cadMeta.tolerance}
           </div>
         </div>
-        <div className="p-3">
-          <div className="text-[9px] uppercase tracking-[0.1em] text-[#938EA2]">
-            Revision
-          </div>
-          <div className="mt-0.5 inline-flex rounded-full border border-[#C9BFFF]/30 bg-[#6D4AFF]/20 px-2 py-0.5 text-[10px] font-medium text-[#C9BFFF]">
-            REV {cadMeta.revision}
+        <div className="p-4 text-right">
+          <div className="text-[12px] leading-4 text-[#85858B]">Revision</div>
+          <div className="mt-1 inline-flex rounded-[4px] border border-[#C9BFFF]/40 bg-[#232325] px-2 py-1 text-[12px] font-medium leading-4 tabular-nums text-[#EDEDED]">
+            Rev {cadMeta.revision}
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4">
-        <div className="flex items-center gap-2 border-b border-r border-[#484556]/35 p-3 sm:border-b-0">
-          <ThirdAngleProjectionSymbol className="h-5 shrink-0 text-[#C9BFFF]" />
+        <div className="flex items-center gap-3 border-b border-r border-[rgba(237,237,237,0.08)] p-4 sm:border-b-0">
+          <ThirdAngleProjectionSymbol className="h-5 shrink-0 text-[#A1A1A6]" />
           <div className="min-w-0">
-            <div className="text-[9px] uppercase text-[#938EA2]">Projection</div>
-            <div className="truncate font-medium text-[#E5E0EF]">
+            <div className="text-[12px] leading-4 text-[#85858B]">
+              Projection
+            </div>
+            <div className="mt-1 truncate font-medium text-[#EDEDED]">
               {cadMeta.projection}
             </div>
           </div>
         </div>
-        <div className="border-b border-[#484556]/35 p-3 sm:border-b-0 sm:border-r">
-          <div className="text-[9px] uppercase text-[#938EA2]">Drawn By</div>
-          <div className="mt-0.5 truncate font-medium text-[#E5E0EF]">
+        <div className="border-b border-[rgba(237,237,237,0.08)] p-4 sm:border-b-0 sm:border-r">
+          <div className="text-[12px] leading-4 text-[#85858B]">Drawn by</div>
+          <div className="mt-1 truncate font-medium text-[#EDEDED]">
             {project.credits[0]?.name ?? authorName}
           </div>
-          <div className="text-[9px] text-[#938EA2]">
+          <div className="mt-1 text-[12px] leading-4 tabular-nums text-[#85858B]">
             {formatDateID(project.date)}
           </div>
         </div>
-        <div className="border-r border-[#484556]/35 p-3">
-          <div className="text-[9px] uppercase text-[#938EA2]">Checked By</div>
-          <div className="mt-0.5 truncate font-medium text-[#E5E0EF]">
-            {latestRev?.by ?? project.credits[1]?.name ?? 'QA ENG'}
+        <div className="border-r border-[rgba(237,237,237,0.08)] p-4">
+          <div className="text-[12px] leading-4 text-[#85858B]">
+            Checked by
           </div>
-          <div className="truncate text-[9px] text-[#938EA2]">
+          <div className="mt-1 truncate font-medium text-[#EDEDED]">
+            {latestRev?.by ?? project.credits[1]?.name ?? 'QA Eng'}
+          </div>
+          <div className="mt-1 truncate text-[12px] leading-4 text-[#85858B]">
             {cadMeta.software}
           </div>
         </div>
-        <div className="flex flex-col justify-between bg-[#1C1A24] p-3">
-          <div className="text-[9px] uppercase text-[#938EA2]">Sheet / Size</div>
-          <div className="mt-0.5 flex items-baseline justify-between font-medium text-[#E5E0EF]">
-            <span>1 OF 1</span>
-            <span>A3</span>
+        <div className="flex flex-col justify-between bg-[#19191B] p-4 text-right">
+          <div className="text-[12px] leading-4 text-[#85858B]">
+            Sheet / size
+          </div>
+          <div className="mt-1 flex items-baseline justify-end gap-3 font-medium tabular-nums text-[#EDEDED]">
+            <span>1 of 1</span>
+            <span className="text-[#A1A1A6]">A3</span>
           </div>
         </div>
       </div>

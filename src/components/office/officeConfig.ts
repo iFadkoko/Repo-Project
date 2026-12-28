@@ -38,25 +38,25 @@ export const DOC_THEMES: Record<DocumentType, DocumentTheme> = {
     fullName: 'Dokumen PDF',
     color: '#DC2626',
     colorDark: '#B91C1C',
-    colorLight: '#FEF2F2',
-    colorBorder: '#FECACA',
+    colorLight: 'rgba(220,38,38,0.08)',
+    colorBorder: 'rgba(220,38,38,0.22)',
     colorText: '#B91C1C',
     extension: '.pdf',
-    downloadLabel: 'Unduh .PDF',
+    downloadLabel: 'Unduh PDF',
   },
   csv: {
     id: 'csv',
     label: 'CSV',
     filterLabel: 'CSV',
     badgeLabel: 'CSV',
-    fullName: 'Tabel Data CSV',
+    fullName: 'Tabel data CSV',
     color: '#107C41',
     colorDark: '#0B5D30',
-    colorLight: '#E8F5EE',
-    colorBorder: '#A6D9BC',
+    colorLight: 'rgba(16,124,65,0.08)',
+    colorBorder: 'rgba(16,124,65,0.22)',
     colorText: '#0B5D30',
     extension: '.csv',
-    downloadLabel: 'Unduh .CSV',
+    downloadLabel: 'Unduh CSV',
   },
 };
 
@@ -92,7 +92,7 @@ export function getDocumentMonoSubtitle(project: ProjectItem): string {
 
   if (docType === 'csv') {
     if (typeof meta.rowCount === 'number' && meta.rowCount > 0) {
-      return `CSV · ${meta.rowCount} Baris`;
+      return `CSV · ${meta.rowCount} baris`;
     }
     if (meta.fileSize) {
       return `CSV · ${meta.fileSize}`;
@@ -100,11 +100,11 @@ export function getDocumentMonoSubtitle(project: ProjectItem): string {
     if (meta.docCode) {
       return `CSV · ${meta.docCode}`;
     }
-    return 'CSV · Tabel Data';
+    return 'CSV · Tabel data';
   }
 
   if (typeof meta.pageCount === 'number' && meta.pageCount > 0) {
-    return `PDF · ${meta.pageCount} Hal`;
+    return `PDF · ${meta.pageCount} hal`;
   }
   if (meta.fileSize) {
     return `PDF · ${meta.fileSize}`;

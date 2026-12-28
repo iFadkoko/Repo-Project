@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project || project.category !== 'admin-docs') {
-    return { title: 'Dokumen Tidak Ditemukan | My Repo' };
+    return { title: 'Dokumen tidak ditemukan | My Repo' };
   }
   const docLabel = getDocumentType(project).toUpperCase();
   return {
