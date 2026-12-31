@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorageAdapter } from '@/lib/storage';
+import { revalidatePortfolioPaths } from '@/lib/media-cleanup';
 import { slugify } from '@/lib/utils';
 import type {
   ProjectInput,
@@ -87,6 +88,12 @@ export async function POST(request: NextRequest) {
         )
       : [];
 
+    const defaultThumbnailByCategory: Record<WorkspaceCategory, string> = {
+      cad: '/samples/cad-planetary-gearbox.svg',
+      webdev: '/samples/web-portfolio-engine.svg',
+      'admin-docs': '/samples/office-word-sop.svg',
+    };
+
     const thumbnail = typeof body.thumbnail === 'string' ? body.thumbnail.trim() : '';
     const dateStr =
       typeof body.date === 'string' && body.date.trim()
@@ -105,7 +112,7 @@ export async function POST(request: NextRequest) {
       status,
       date: dateStr,
       tags,
-      thumbnail: thumbnail || images[0] || '/samples/cad-planetary-gearbox.svg',
+      thumbnail: thumbnail || images[0] || defaultThumbnailByCategory[body.category],
       images,
       credits,
       ...(typeof body.downloadUrl === 'string' && body.downloadUrl.trim()
@@ -127,6 +134,7 @@ export async function POST(request: NextRequest) {
     };
 
     const created = await getStorageAdapter().createProject(input);
+    revalidatePortfolioPaths(created.category, created.slug);
     return NextResponse.json(created, { status: 201 });
   } catch (err) {
     console.error('[POST /api/projects] Error:', err);

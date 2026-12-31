@@ -78,6 +78,11 @@ CREATE TABLE IF NOT EXISTS settings (
   payload TEXT NOT NULL DEFAULT '{}',
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
 `;
 
 function atomicWriteJson(filename: string, data: unknown): void {
@@ -202,23 +207,32 @@ function insertProjectRow(db: NodeDatabaseSync, item: ProjectItem): void {
 }
 
 function seedIfEmpty(db: NodeDatabaseSync): void {
-  const projCountRow = db
-    .prepare('SELECT COUNT(*) AS cnt FROM projects')
-    .get() as unknown as { cnt: number } | undefined;
-  if (!projCountRow || Number(projCountRow.cnt) === 0) {
-    const seedProjects = readJsonIfExists<ProjectItem[]>('projects.json');
-    if (Array.isArray(seedProjects) && seedProjects.length > 0) {
-      db.exec('BEGIN');
-      try {
-        for (const item of seedProjects) {
-          insertProjectRow(db, item);
+  const seededRow = db
+    .prepare("SELECT value FROM app_meta WHERE key = 'seeded_v1' LIMIT 1")
+    .get() as unknown as { value: string } | undefined;
+
+  if (!seededRow) {
+    const projCountRow = db
+      .prepare('SELECT COUNT(*) AS cnt FROM projects')
+      .get() as unknown as { cnt: number } | undefined;
+    if (!projCountRow || Number(projCountRow.cnt) === 0) {
+      const seedProjects = readJsonIfExists<ProjectItem[]>('projects.json');
+      if (Array.isArray(seedProjects) && seedProjects.length > 0) {
+        db.exec('BEGIN');
+        try {
+          for (const item of seedProjects) {
+            insertProjectRow(db, item);
+          }
+          db.exec('COMMIT');
+        } catch (err) {
+          db.exec('ROLLBACK');
+          throw err;
         }
-        db.exec('COMMIT');
-      } catch (err) {
-        db.exec('ROLLBACK');
-        throw err;
       }
     }
+    db.prepare(
+      "INSERT OR REPLACE INTO app_meta (key, value) VALUES ('seeded_v1', '1')"
+    ).run();
   }
 
   const profileRow = db
@@ -360,14 +374,43 @@ export const sqliteAdapter: StorageAdapter = {
     const existing = await this.getProjectById(id);
     if (!existing) return null;
 
+    const db = getDb();
+    let nextSlug = patch.slug ? slugify(patch.slug) || existing.slug : existing.slug;
+    if (nextSlug !== existing.slug) {
+      const baseSlug = nextSlug;
+      let suffix = 2;
+      while (
+        db
+          .prepare('SELECT id FROM projects WHERE slug = ? AND id != ? LIMIT 1')
+          .get(nextSlug, id) !== undefined
+      ) {
+        nextSlug = `${baseSlug}-${suffix}`;
+        suffix += 1;
+      }
+    }
+
     const merged: ProjectItem = {
       ...existing,
       ...patch,
       id: existing.id,
-      slug: patch.slug ? slugify(patch.slug) || existing.slug : existing.slug,
+      slug: nextSlug,
+      downloadUrl:
+        'downloadUrl' in patch
+          ? patch.downloadUrl || undefined
+          : existing.downloadUrl,
+      cadMeta: 'cadMeta' in patch ? patch.cadMeta : existing.cadMeta,
+      webMeta: 'webMeta' in patch ? patch.webMeta : existing.webMeta,
+      officeMeta: 'officeMeta' in patch ? patch.officeMeta : existing.officeMeta,
+      galleryMeta:
+        'galleryMeta' in patch ? patch.galleryMeta : existing.galleryMeta,
     };
 
-    const db = getDb();
+    if (!merged.downloadUrl) delete merged.downloadUrl;
+    if (!merged.cadMeta) delete merged.cadMeta;
+    if (!merged.webMeta) delete merged.webMeta;
+    if (!merged.officeMeta) delete merged.officeMeta;
+    if (!merged.galleryMeta) delete merged.galleryMeta;
+
     db.prepare(
       `UPDATE projects SET
         slug = ?, title = ?, subtitle = ?, category = ?, summary = ?, description = ?,
@@ -404,6 +447,12 @@ export const sqliteAdapter: StorageAdapter = {
     const deleted = Number(result.changes ?? 0) > 0;
     if (deleted) {
       mirrorProjectsToJson(db);
+      const stillThere = db
+        .prepare('SELECT 1 FROM projects WHERE id = ? LIMIT 1')
+        .get(id);
+      if (stillThere) {
+        throw new Error('Verifikasi penghapusan proyek gagal di SQLite.');
+      }
     }
     return deleted;
   },

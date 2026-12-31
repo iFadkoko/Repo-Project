@@ -132,15 +132,39 @@ export const jsonAdapter: StorageAdapter = {
     if (index === -1) return null;
 
     const current = items[index];
-    const nextSlug =
-      patch.slug && patch.slug !== current.slug ? slugify(patch.slug) || current.slug : current.slug;
+    let nextSlug =
+      patch.slug && patch.slug !== current.slug
+        ? slugify(patch.slug) || current.slug
+        : current.slug;
+    if (nextSlug !== current.slug) {
+      const baseSlug = nextSlug;
+      let suffix = 2;
+      while (items.some((p) => p.id !== id && p.slug === nextSlug)) {
+        nextSlug = `${baseSlug}-${suffix++}`;
+      }
+    }
 
     const updated: ProjectItem = {
       ...current,
       ...patch,
       id: current.id,
       slug: nextSlug,
+      downloadUrl:
+        'downloadUrl' in patch
+          ? patch.downloadUrl || undefined
+          : current.downloadUrl,
+      cadMeta: 'cadMeta' in patch ? patch.cadMeta : current.cadMeta,
+      webMeta: 'webMeta' in patch ? patch.webMeta : current.webMeta,
+      officeMeta: 'officeMeta' in patch ? patch.officeMeta : current.officeMeta,
+      galleryMeta:
+        'galleryMeta' in patch ? patch.galleryMeta : current.galleryMeta,
     };
+
+    if (!updated.downloadUrl) delete updated.downloadUrl;
+    if (!updated.cadMeta) delete updated.cadMeta;
+    if (!updated.webMeta) delete updated.webMeta;
+    if (!updated.officeMeta) delete updated.officeMeta;
+    if (!updated.galleryMeta) delete updated.galleryMeta;
 
     items[index] = updated;
     await atomicWriteJson(PROJECTS_FILE, sortProjects(items));

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <rect x="10" y="10" width="492" height="492" rx="102" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="4"/>
+  <!-- Outer isometric cube wireframe -->
+  <path
+    d="M256 108L386 183V329L256 404L126 329V183L256 108Z"
+    stroke="#EDEDED"
+    stroke-width="28"
+    stroke-linejoin="round"
+  />
+  <!-- Center axis ribs -->
+  <path
+    d="M256 256L386 183M256 256L126 183M256 256V404"
+    stroke="#EDEDED"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Single precision accent vertex node -->
+  <circle cx="256" cy="256" r="32" fill="#C9BFFF"/>
+</svg>

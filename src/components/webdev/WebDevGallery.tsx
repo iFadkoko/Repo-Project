@@ -56,15 +56,97 @@ function TechStackRow({
           key={tech}
           name={tech}
           size="sm"
-          className="max-w-[124px] rounded-[4px] border-[rgba(237,237,237,0.08)] bg-[#0F0F10] px-1.5 py-0.5 text-[11px] leading-[15px] text-[#EDEDED] hover:border-[rgba(237,237,237,0.16)]"
+          className="border-[rgba(255,255,255,0.10)] bg-[#000000] text-[#EDEDED]"
         />
       ))}
       {extra > 0 ? (
-        <span className="inline-flex items-center rounded-[4px] border border-[rgba(237,237,237,0.08)] bg-[#0F0F10] px-1.5 py-0.5 font-mono text-[11px] leading-[15px] tabular-nums text-[#A1A1A6]">
+        <span className="px-1 font-mono text-[12px] leading-[16px] tabular-nums text-[#85858B]">
           +{extra}
         </span>
       ) : null}
     </div>
+  );
+}
+
+function SecondaryProjectCard({
+  project,
+  indexLabel,
+  stackLimit = 3,
+  mediaAspect = 'aspect-[16/9]',
+}: {
+  project: ProjectItem;
+  indexLabel: string;
+  stackLimit?: number;
+  mediaAspect?: string;
+}) {
+  return (
+    <Link
+      href={`/webdev/${project.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] hover:bg-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+    >
+      <div className="p-2 pb-0">
+        <div
+          className={cn(
+            'w-full overflow-hidden rounded-[6px] border border-[rgba(255,255,255,0.10)] bg-[#000000]',
+            mediaAspect
+          )}
+        >
+          {project.thumbnail ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={project.thumbnail}
+              alt={project.title}
+              loading="lazy"
+              className="h-full w-full object-cover object-top"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-[#85858B]">
+              <Code2 className="h-4 w-4" strokeWidth={1.5} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] leading-[16px] tabular-nums">
+            <span className="text-[#85858B]">{indexLabel}</span>
+            <span className="text-[#85858B]">·</span>
+            <span className="inline-flex items-center gap-1.5 text-[#A1A1A6]">
+              <span
+                className={cn(
+                  'h-1.5 w-1.5 rounded-full',
+                  STATUS_DOT[project.status]
+                )}
+              />
+              <span>{STATUS_LABEL[project.status]}</span>
+            </span>
+            <span className="text-[#85858B]">·</span>
+            <time className="text-[#85858B]">
+              {formatDateID(project.date)}
+            </time>
+          </div>
+
+          <h3 className="mt-2 line-clamp-2 font-sans text-[15px] font-medium leading-[22px] text-[#EDEDED]">
+            {project.title}
+          </h3>
+          {project.subtitle ? (
+            <p className="mt-1 line-clamp-2 text-[13px] leading-[18px] text-[#A1A1A6]">
+              {project.subtitle}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t border-[rgba(255,255,255,0.10)] pt-3">
+          <TechStackRow stack={getProjectStack(project)} limit={stackLimit} />
+          <ArrowUpRight
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 text-[#85858B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#EDEDED]"
+            strokeWidth={1.5}
+          />
+        </div>
+      </div>
+    </Link>
   );
 }
 
@@ -88,7 +170,7 @@ export function WebDevGallery({
     }
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, 8)
+      .slice(0, 7)
       .map(([tag]) => tag);
   }, [projects]);
 
@@ -121,42 +203,30 @@ export function WebDevGallery({
     });
   }, [projects, searchQuery, selectedTag]);
 
-  const wideProject = filteredProjects[0];
-  const stackedProjects = filteredProjects.slice(1, 3);
+  const featuredProject = filteredProjects[0];
+  const mediumProjects = filteredProjects.slice(1, 3);
   const bottomProjects = filteredProjects.slice(3);
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#141415] text-[#EDEDED]">
-      {/* Tall Static Silk Background (scrolls naturally with the full page) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/silk-bg.webp"
-          alt=""
-          className="h-full w-full object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0F0F10]/30 via-[#0F0F10]/55 to-[#141415]/90" />
-      </div>
-
+    <div className="flex min-h-screen flex-col bg-[#000000] text-[#EDEDED]">
       <WorkspaceNav active="webdev" />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-6 pt-[72px] pb-10 sm:px-8 sm:pt-[76px] lg:px-10">
-        {/* Asymmetric Editorial Header */}
-        <section className="grid grid-cols-1 items-end gap-3 border-b border-[rgba(237,237,237,0.08)] pb-3.5 lg:grid-cols-12">
-          <div className="flex flex-col gap-0.5 lg:col-span-4">
-            <h1 className="font-sans text-[20px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EDEDED] sm:text-[22px]">
-              Web &amp; App Dev
-            </h1>
-            <p className="max-w-md text-[12px] leading-[18px] text-[#A1A1A6]">
-              Aplikasi pilihan, sistem full-stack, dan arsitektur perangkat lunak
-            </p>
-          </div>
+      <main className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-6 px-6 pb-12 pt-20 sm:px-8">
+        {/* Editorial Header */}
+        <section className="flex flex-col gap-4 border-b border-[rgba(255,255,255,0.10)] pb-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="font-sans text-[24px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EDEDED] sm:text-[28px]">
+                Web &amp; App Dev
+              </h1>
+              <p className="mt-1 max-w-xl text-[13px] leading-[20px] text-[#A1A1A6]">
+                Aplikasi web, desktop, mobile, dan IoT beserta catatan arsitekturnya
+              </p>
+            </div>
 
-          <div className="flex flex-col gap-2 lg:col-span-8 lg:items-end">
-            {/* Search Input */}
             <div className="relative w-full sm:w-56">
               <Search
-                className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#85858B]"
+                className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#85858B]"
                 strokeWidth={1.5}
               />
               <input
@@ -165,7 +235,7 @@ export function WebDevGallery({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari proyek"
                 aria-label="Cari proyek Web & App Dev"
-                className="h-8 w-full rounded-[6px] border border-[rgba(237,237,237,0.08)] bg-[#232325] pl-8 pr-7 text-[12px] leading-[18px] text-[#EDEDED] placeholder:text-[#85858B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] focus:border-[#C9BFFF] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+                className="h-8 w-full rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] pl-8 pr-8 text-[13px] leading-[20px] text-[#EDEDED] placeholder:text-[#85858B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] focus:border-[#C9BFFF] focus:outline-none"
               />
               {searchQuery ? (
                 <button
@@ -174,63 +244,63 @@ export function WebDevGallery({
                   aria-label="Hapus pencarian"
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-[4px] text-[#85858B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
                 >
-                  <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               ) : null}
             </div>
-
-            {/* Official-Icon Tech Stack Filter Bar */}
-            {availableTags.length > 0 ? (
-              <div
-                aria-label="Filter tech stack"
-                className="flex flex-wrap items-center gap-1.5 lg:justify-end"
-              >
-                <button
-                  type="button"
-                  onClick={() => setSelectedTag('all')}
-                  className={cn(
-                    'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] leading-[14px] tabular-nums transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]',
-                    selectedTag === 'all'
-                      ? 'border-[#EDEDED] bg-[#EDEDED] font-semibold text-[#141415] hover:bg-[#DCDCE0]'
-                      : 'border-[rgba(237,237,237,0.08)] bg-[#19191B] font-medium text-[#A1A1A6] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] hover:text-[#EDEDED]'
-                  )}
-                >
-                  Semua ({projects.length})
-                </button>
-                {availableTags.map((tag) => {
-                  const active = selectedTag === tag;
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => setSelectedTag(active ? 'all' : tag)}
-                      className={cn(
-                        'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] leading-[14px] font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]',
-                        active
-                          ? 'border-[#C9BFFF] bg-[#232325] text-[#EDEDED]'
-                          : 'border-[rgba(237,237,237,0.08)] bg-[#19191B] text-[#A1A1A6] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] hover:text-[#EDEDED]'
-                      )}
-                    >
-                      <TechIcon name={tag} size={13} />
-                      <span>{tag}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
           </div>
+
+          {availableTags.length > 0 ? (
+            <div
+              aria-label="Filter teknologi"
+              className="flex flex-wrap items-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedTag('all')}
+                className={cn(
+                  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium leading-[16px] tabular-nums transition-[background-color,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]',
+                  selectedTag === 'all'
+                    ? 'border-[#C9BFFF]/60 bg-[#161616] text-[#EDEDED] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] text-[#A1A1A6] hover:border-[rgba(255,255,255,0.20)] hover:bg-[#161616] hover:text-[#EDEDED]'
+                )}
+              >
+                <span>Semua</span>
+                <span className="font-mono text-[#85858B]">{projects.length}</span>
+              </button>
+              {availableTags.map((tag) => {
+                const active = selectedTag === tag;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => setSelectedTag(active ? 'all' : tag)}
+                    className={cn(
+                      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium leading-[16px] transition-[background-color,border-color,color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]',
+                      active
+                        ? 'border-[#C9BFFF]/60 bg-[#161616] text-[#EDEDED] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                        : 'border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] text-[#A1A1A6] hover:border-[rgba(255,255,255,0.20)] hover:bg-[#161616] hover:text-[#EDEDED]'
+                    )}
+                  >
+                    <TechIcon name={tag} size={14} />
+                    <span>{tag}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
         </section>
 
-        {/* Asymmetric Editorial Rhythm Grid */}
+        {/* Asymmetric Showcase Rhythm Grid */}
         {filteredProjects.length === 0 ? (
-          <div className="rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] px-6 py-12 text-center">
-            <div className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#232325] text-[#85858B]">
+          <div className="rounded-[14px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] px-6 py-12 text-center">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#161616] text-[#85858B]">
               <Code2 className="h-4 w-4" strokeWidth={1.5} />
             </div>
-            <p className="font-sans text-[16px] font-medium text-[#EDEDED]">
+            <p className="font-sans text-[15px] font-medium leading-[22px] text-[#EDEDED]">
               Tidak ada proyek yang cocok
             </p>
-            <p className="mt-1.5 text-[12px] leading-[18px] text-[#A1A1A6]">
+            <p className="mt-1 text-[13px] leading-[20px] text-[#A1A1A6]">
               Coba ubah kata kunci pencarian atau pilih filter teknologi lain.
             </p>
             <button
@@ -239,205 +309,115 @@ export function WebDevGallery({
                 setSearchQuery('');
                 setSelectedTag('all');
               }}
-              className="mt-4 inline-flex h-8 items-center rounded-[6px] bg-[#EDEDED] px-3.5 text-[12px] font-semibold text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
+              className="mt-5 inline-flex h-8 items-center rounded-[8px] bg-[#EDEDED] px-3.5 text-[13px] font-medium text-[#000000] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
             >
               Reset filter
             </button>
           </div>
         ) : (
-          <section aria-label="Galeri proyek" className="flex flex-col gap-3">
-            {/* Top Row: Wide Showcase Card (7 cols) + 2 Compact Stacked Cards (5 cols) */}
-            {wideProject ? (
-              <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-12">
-                {/* Wide Showcase Card */}
-                <Link
-                  href={`/webdev/${wideProject.slug}`}
-                  className={cn(
-                    'group flex h-full flex-col justify-between overflow-hidden rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]',
-                    stackedProjects.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
-                  )}
-                >
-                  <div>
-                    <div className="p-2 pb-0">
-                      <div className="relative h-[184px] w-full overflow-hidden rounded-[6px] border border-[rgba(237,237,237,0.08)] bg-[#0F0F10]">
-                        {wideProject.thumbnail ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={wideProject.thumbnail}
-                            alt={wideProject.title}
-                            className="h-full w-full object-cover object-top"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-[#85858B]">
-                            <Code2 className="h-4 w-4" strokeWidth={1.5} />
-                          </div>
-                        )}
+          <section aria-label="Galeri proyek" className="flex flex-col gap-4">
+            {/* Row 1: Featured Lead Project Split (6/6, 16:9) */}
+            {featuredProject ? (
+              <Link
+                href={`/webdev/${featuredProject.slug}`}
+                className="group grid grid-cols-1 overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] hover:bg-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF] lg:grid-cols-12"
+              >
+                <div className="p-2 lg:col-span-6">
+                  <div className="aspect-[16/9] w-full overflow-hidden rounded-[6px] border border-[rgba(255,255,255,0.10)] bg-[#000000]">
+                    {featuredProject.thumbnail ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={featuredProject.thumbnail}
+                        alt={featuredProject.title}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-[#85858B]">
+                        <Code2 className="h-4 w-4" strokeWidth={1.5} />
                       </div>
-                    </div>
+                    )}
+                  </div>
+                </div>
 
-                    <div className="px-3.5 pt-2.5 pb-2">
-                      <div className="mb-1 inline-flex items-center gap-1.5 font-mono text-[11px] leading-[14px] text-[#A1A1A6]">
+                <div className="flex flex-col justify-between gap-4 p-5 lg:col-span-6">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] leading-[16px] tabular-nums text-[#A1A1A6]">
+                      <span className="text-[#85858B]">01</span>
+                      <span className="text-[#85858B]">·</span>
+                      <span className="inline-flex items-center gap-1.5">
                         <span
                           className={cn(
                             'h-1.5 w-1.5 rounded-full',
-                            STATUS_DOT[wideProject.status]
+                            STATUS_DOT[featuredProject.status]
                           )}
                         />
-                        <span>{STATUS_LABEL[wideProject.status]}</span>
-                        <span className="text-[#85858B]">·</span>
-                        <time className="tabular-nums text-[#85858B]">
-                          {formatDateID(wideProject.date)}
-                        </time>
-                      </div>
-                      <h2 className="font-sans text-[15px] font-medium leading-[1.25] tracking-[-0.01em] text-[#EDEDED]">
-                        {wideProject.title}
-                      </h2>
-                      {wideProject.subtitle ? (
-                        <p className="mt-0.5 line-clamp-1 text-[12px] leading-[17px] text-[#A1A1A6]">
-                          {wideProject.subtitle}
-                        </p>
-                      ) : null}
+                        <span>{STATUS_LABEL[featuredProject.status]}</span>
+                      </span>
+                      <span className="text-[#85858B]">·</span>
+                      <time className="text-[#85858B]">
+                        {formatDateID(featuredProject.date)}
+                      </time>
+                    </div>
+
+                    <h2 className="mt-2 font-sans text-[20px] font-medium leading-[26px] tracking-[-0.015em] text-[#EDEDED]">
+                      {featuredProject.title}
+                    </h2>
+                    {featuredProject.subtitle ? (
+                      <p className="mt-1 text-[13px] leading-[20px] text-[#A1A1A6]">
+                        {featuredProject.subtitle}
+                      </p>
+                    ) : null}
+                    {featuredProject.summary ? (
+                      <p className="mt-2 line-clamp-2 text-[13px] leading-[20px] text-[#85858B]">
+                        {featuredProject.summary}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="flex flex-col gap-3 border-t border-[rgba(255,255,255,0.10)] pt-3">
+                    <TechStackRow
+                      stack={getProjectStack(featuredProject)}
+                      limit={4}
+                    />
+                    <div className="flex items-center justify-between text-[12px] font-medium leading-[16px] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#EDEDED]">
+                      <span>Lihat dossier proyek</span>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={1.5}
+                      />
                     </div>
                   </div>
+                </div>
+              </Link>
+            ) : null}
 
-                  <div className="flex items-end justify-between gap-2.5 px-3.5 pb-3 pt-1">
-                    <TechStackRow stack={getProjectStack(wideProject)} limit={5} />
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[#EDEDED] text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#DCDCE0]"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    </span>
-                  </div>
-                </Link>
-
-                {/* Stacked Compact Cards (Right 5 cols) */}
-                {stackedProjects.length > 0 ? (
-                  <div className="flex flex-col gap-3 lg:col-span-5">
-                    {stackedProjects.map((project) => (
-                      <Link
-                        key={project.id}
-                        href={`/webdev/${project.slug}`}
-                        className="group flex flex-1 flex-col justify-between gap-2.5 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] p-3 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
-                      >
-                        <div className="flex flex-col gap-2.5 sm:flex-row">
-                          <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[6px] border border-[rgba(237,237,237,0.08)] bg-[#0F0F10] sm:h-[64px] sm:w-[104px] sm:aspect-auto">
-                            {project.thumbnail ? (
-                              /* eslint-disable-next-line @next/next/no-img-element */
-                              <img
-                                src={project.thumbnail}
-                                alt={project.title}
-                                loading="lazy"
-                                className="h-full w-full object-cover object-top"
-                              />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center text-[#85858B]">
-                                <Code2 className="h-4 w-4" strokeWidth={1.5} />
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <div className="mb-0.5 inline-flex items-center gap-1.5 font-mono text-[11px] leading-[14px] text-[#A1A1A6]">
-                              <span
-                                className={cn(
-                                  'h-1.5 w-1.5 rounded-full',
-                                  STATUS_DOT[project.status]
-                                )}
-                              />
-                              <span>{STATUS_LABEL[project.status]}</span>
-                              <span className="text-[#85858B]">·</span>
-                              <time className="tabular-nums text-[#85858B]">
-                                {formatDateID(project.date)}
-                              </time>
-                            </div>
-                            <h3 className="line-clamp-1 font-sans text-[13.5px] font-medium leading-[1.25] text-[#EDEDED]">
-                              {project.title}
-                            </h3>
-                            {project.subtitle ? (
-                              <p className="mt-0.5 line-clamp-1 text-[11.5px] leading-[16px] text-[#A1A1A6]">
-                                {project.subtitle}
-                              </p>
-                            ) : null}
-                          </div>
-                        </div>
-
-                        <div className="flex items-end justify-between gap-2.5">
-                          <TechStackRow stack={getProjectStack(project)} limit={3} />
-                          <span
-                            aria-hidden="true"
-                            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[#EDEDED] text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#DCDCE0]"
-                          >
-                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                          </span>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
+            {/* Row 2: Two Medium Cards */}
+            {mediumProjects.length > 0 ? (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {mediumProjects.map((project, idx) => (
+                  <SecondaryProjectCard
+                    key={project.id}
+                    project={project}
+                    indexLabel={String(idx + 2).padStart(2, '0')}
+                    stackLimit={3}
+                    mediaAspect="aspect-[16/9]"
+                  />
+                ))}
               </div>
             ) : null}
 
-            {/* Bottom Row: 3-Column Editorial Cards */}
+            {/* Row 3: Three Editorial Cards */}
             {bottomProjects.length > 0 ? (
-              <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {bottomProjects.map((project) => (
-                  <Link
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {bottomProjects.map((project, idx) => (
+                  <SecondaryProjectCard
                     key={project.id}
-                    href={`/webdev/${project.slug}`}
-                    className="group flex h-full flex-col justify-between gap-2.5 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] p-3 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9BFFF]"
-                  >
-                    <div>
-                      <div className="mb-2.5 h-[116px] w-full overflow-hidden rounded-[6px] border border-[rgba(237,237,237,0.08)] bg-[#0F0F10]">
-                        {project.thumbnail ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={project.thumbnail}
-                            alt={project.title}
-                            loading="lazy"
-                            className="h-full w-full object-cover object-top"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-[#85858B]">
-                            <Code2 className="h-4 w-4" strokeWidth={1.5} />
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="mb-0.5 inline-flex items-center gap-1.5 font-mono text-[11px] leading-[14px] text-[#A1A1A6]">
-                        <span
-                          className={cn(
-                            'h-1.5 w-1.5 rounded-full',
-                            STATUS_DOT[project.status]
-                          )}
-                        />
-                        <span>{STATUS_LABEL[project.status]}</span>
-                        <span className="text-[#85858B]">·</span>
-                        <time className="tabular-nums text-[#85858B]">
-                          {formatDateID(project.date)}
-                        </time>
-                      </div>
-
-                      <h3 className="line-clamp-1 font-sans text-[13.5px] font-medium leading-[1.25] text-[#EDEDED]">
-                        {project.title}
-                      </h3>
-                      {project.subtitle ? (
-                        <p className="mt-0.5 line-clamp-1 text-[11.5px] leading-[16px] text-[#A1A1A6]">
-                          {project.subtitle}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div className="flex items-end justify-between gap-2.5 pt-0.5">
-                      <TechStackRow stack={getProjectStack(project)} limit={3} />
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-[#EDEDED] text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#DCDCE0]"
-                      >
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      </span>
-                    </div>
-                  </Link>
+                    project={project}
+                    indexLabel={String(idx + 4).padStart(2, '0')}
+                    stackLimit={2}
+                    mediaAspect="aspect-[16/10]"
+                  />
                 ))}
               </div>
             ) : null}

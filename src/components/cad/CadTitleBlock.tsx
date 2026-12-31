@@ -67,9 +67,9 @@ export function CadTitleBlock({
       : null;
 
   return (
-    <div className="w-full overflow-hidden rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#0F0F10] font-mono text-[12px] leading-4 tracking-normal text-[#EDEDED]">
-      <div className="grid grid-cols-12 border-b border-[rgba(237,237,237,0.08)]">
-        <div className="col-span-7 border-r border-[rgba(237,237,237,0.08)] p-4 sm:col-span-8">
+    <div className="w-full overflow-hidden rounded-[12px] border border-[rgba(255,255,255,0.10)] bg-[#000000] font-mono text-[12px] leading-4 tracking-normal text-[#EDEDED]">
+      <div className="grid grid-cols-12 border-b border-[rgba(255,255,255,0.10)]">
+        <div className="col-span-7 border-r border-[rgba(255,255,255,0.10)] p-4 sm:col-span-8">
           <div className="text-[12px] leading-4 text-[#85858B]">
             Title / description
           </div>
@@ -80,7 +80,7 @@ export function CadTitleBlock({
             {project.subtitle}
           </div>
         </div>
-        <div className="col-span-5 bg-[#19191B] p-4 text-right sm:col-span-4">
+        <div className="col-span-5 bg-[#0A0A0A] p-4 text-right sm:col-span-4">
           <div className="text-[12px] leading-4 text-[#85858B]">
             Drawing no.
           </div>
@@ -90,20 +90,20 @@ export function CadTitleBlock({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 border-b border-[rgba(237,237,237,0.08)] sm:grid-cols-4">
-        <div className="border-b border-r border-[rgba(237,237,237,0.08)] p-4 sm:border-b-0">
+      <div className="grid grid-cols-2 border-b border-[rgba(255,255,255,0.10)] sm:grid-cols-4">
+        <div className="border-b border-r border-[rgba(255,255,255,0.10)] p-4 sm:border-b-0">
           <div className="text-[12px] leading-4 text-[#85858B]">Material</div>
           <div className="mt-1 font-medium text-[#EDEDED]">
             {cadMeta.material}
           </div>
         </div>
-        <div className="border-b border-[rgba(237,237,237,0.08)] p-4 text-right sm:border-b-0 sm:border-r">
+        <div className="border-b border-[rgba(255,255,255,0.10)] p-4 text-right sm:border-b-0 sm:border-r">
           <div className="text-[12px] leading-4 text-[#85858B]">Scale</div>
           <div className="mt-1 font-medium tabular-nums text-[#EDEDED]">
             {cadMeta.scale}
           </div>
         </div>
-        <div className="border-r border-[rgba(237,237,237,0.08)] p-4">
+        <div className="border-r border-[rgba(255,255,255,0.10)] p-4">
           <div className="text-[12px] leading-4 text-[#85858B]">
             General tolerance
           </div>
@@ -113,14 +113,14 @@ export function CadTitleBlock({
         </div>
         <div className="p-4 text-right">
           <div className="text-[12px] leading-4 text-[#85858B]">Revision</div>
-          <div className="mt-1 inline-flex rounded-[4px] border border-[#C9BFFF]/40 bg-[#232325] px-2 py-1 text-[12px] font-medium leading-4 tabular-nums text-[#EDEDED]">
+          <div className="mt-1 inline-flex rounded-[4px] border border-[#C9BFFF]/40 bg-[#161616] px-2 py-1 text-[12px] font-medium leading-4 tabular-nums text-[#EDEDED]">
             Rev {cadMeta.revision}
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4">
-        <div className="flex items-center gap-3 border-b border-r border-[rgba(237,237,237,0.08)] p-4 sm:border-b-0">
+        <div className="flex items-center gap-3 border-b border-r border-[rgba(255,255,255,0.10)] p-4 sm:border-b-0">
           <ThirdAngleProjectionSymbol className="h-5 shrink-0 text-[#A1A1A6]" />
           <div className="min-w-0">
             <div className="text-[12px] leading-4 text-[#85858B]">
@@ -131,7 +131,7 @@ export function CadTitleBlock({
             </div>
           </div>
         </div>
-        <div className="border-b border-[rgba(237,237,237,0.08)] p-4 sm:border-b-0 sm:border-r">
+        <div className="border-b border-[rgba(255,255,255,0.10)] p-4 sm:border-b-0 sm:border-r">
           <div className="text-[12px] leading-4 text-[#85858B]">Drawn by</div>
           <div className="mt-1 truncate font-medium text-[#EDEDED]">
             {project.credits[0]?.name ?? authorName}
@@ -140,7 +140,7 @@ export function CadTitleBlock({
             {formatDateID(project.date)}
           </div>
         </div>
-        <div className="border-r border-[rgba(237,237,237,0.08)] p-4">
+        <div className="border-r border-[rgba(255,255,255,0.10)] p-4">
           <div className="text-[12px] leading-4 text-[#85858B]">
             Checked by
           </div>
@@ -151,7 +151,7 @@ export function CadTitleBlock({
             {cadMeta.software}
           </div>
         </div>
-        <div className="flex flex-col justify-between bg-[#19191B] p-4 text-right">
+        <div className="flex flex-col justify-between bg-[#0A0A0A] p-4 text-right">
           <div className="text-[12px] leading-4 text-[#85858B]">
             Sheet / size
           </div>

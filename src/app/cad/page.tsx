@@ -17,7 +17,7 @@ export default async function CadPage() {
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#141415] text-[#EDEDED]">
+    <div className="flex min-h-screen flex-col bg-[#000000] text-[#EDEDED]">
       <WorkspaceNav active="cad" />
       <main className="flex-1">
         <CadWorkspace

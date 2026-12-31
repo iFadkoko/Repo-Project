@@ -10,6 +10,8 @@ const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, 'data');
 const UPLOADS_DIR = path.join(ROOT, 'public', 'uploads');
 const SAMPLES_DIR = path.join(ROOT, 'public', 'samples');
+const MODELS_DIR = path.join(ROOT, 'public', 'models');
+const DOCS_DIR = path.join(ROOT, 'public', 'docs');
 
 interface DataFileStat {
   name: string;
@@ -68,17 +70,20 @@ export async function GET() {
   try {
     const adapter = getStorageAdapter();
     const storageDriver = resolveStorageDriver();
-    const [projects, dataFiles, uploadsInfo, samplesInfo, settings] = await Promise.all([
-      adapter.listProjects(),
-      Promise.all([
-        getDataFileStat('projects.json'),
-        getDataFileStat('profile.json'),
-        getDataFileStat('settings.json'),
-      ]),
-      countFilesRecursive(UPLOADS_DIR),
-      countFilesRecursive(SAMPLES_DIR),
-      adapter.getSettings(),
-    ]);
+    const [projects, dataFiles, uploadsInfo, samplesInfo, modelsInfo, docsInfo, settings] =
+      await Promise.all([
+        adapter.listProjects(),
+        Promise.all([
+          getDataFileStat('projects.json'),
+          getDataFileStat('profile.json'),
+          getDataFileStat('settings.json'),
+        ]),
+        countFilesRecursive(UPLOADS_DIR),
+        countFilesRecursive(SAMPLES_DIR),
+        countFilesRecursive(MODELS_DIR),
+        countFilesRecursive(DOCS_DIR),
+        adapter.getSettings(),
+      ]);
 
     const counts = projects.reduce<CategoryCounts & { featured: number }>(
       (acc, p) => {
@@ -110,6 +115,14 @@ export async function GET() {
       samples: {
         count: samplesInfo.count,
         totalBytes: samplesInfo.totalBytes,
+      },
+      models: {
+        count: modelsInfo.count,
+        totalBytes: modelsInfo.totalBytes,
+      },
+      docs: {
+        count: docsInfo.count,
+        totalBytes: docsInfo.totalBytes,
       },
       netlify: {
         buildCommand: 'npm run build:static',

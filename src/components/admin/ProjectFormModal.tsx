@@ -138,9 +138,12 @@ export function ProjectFormModal({
   const [saving, setSaving] = useState(false);
   const [showPicker, setShowPicker] = useState<'thumbnail' | 'model' | 'doc' | null>(null);
   const [uploadingQuick, setUploadingQuick] = useState(false);
+  const [uploadingGalleryImg, setUploadingGalleryImg] = useState(false);
   const [uploadingModel, setUploadingModel] = useState(false);
   const [uploadingDoc, setUploadingDoc] = useState(false);
+  const [newImageUrl, setNewImageUrl] = useState('');
   const quickFileRef = useRef<HTMLInputElement>(null);
+  const galleryFileRef = useRef<HTMLInputElement>(null);
   const modelFileRef = useRef<HTMLInputElement>(null);
   const docFileRef = useRef<HTMLInputElement>(null);
 
@@ -305,6 +308,42 @@ export function ProjectFormModal({
     }
   };
 
+  const handleGalleryUpload = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setUploadingGalleryImg(true);
+    try {
+      const uploadedUrls: string[] = [];
+      for (const file of Array.from(files)) {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('category', category);
+        const res = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) {
+          onNotify(data.error || `Gagal unggah ${file.name}`, 'error');
+        } else {
+          uploadedUrls.push(data.url);
+        }
+      }
+      if (uploadedUrls.length > 0) {
+        setImagesText((prev) => {
+          const existing = prev
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          return [...existing, ...uploadedUrls].join('\n');
+        });
+        onNotify(`${uploadedUrls.length} gambar ditambahkan ke galeri`, 'success');
+        await onAssetUploaded();
+      }
+    } catch {
+      onNotify('Kesalahan jaringan saat upload gambar galeri', 'error');
+    } finally {
+      setUploadingGalleryImg(false);
+      if (galleryFileRef.current) galleryFileRef.current.value = '';
+    }
+  };
+
   const handleModelUpload = async (file: File | undefined) => {
     if (!file) return;
     setUploadingModel(true);
@@ -390,13 +429,13 @@ export function ProjectFormModal({
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean),
-      thumbnail: thumbnail.trim() || '/samples/cad-planetary-gearbox.svg',
+      thumbnail: thumbnail.trim(),
       images: imagesText
         .split('\n')
         .map((s) => s.trim())
         .filter(Boolean),
       credits: credits.filter((c) => c.name.trim()),
-      downloadUrl: downloadUrl.trim() || undefined,
+      downloadUrl: downloadUrl.trim(),
     };
 
     if (category === 'cad') {
@@ -742,6 +781,17 @@ export function ProjectFormModal({
                       <Upload className="h-4 w-4" strokeWidth={1.5} />
                       {uploadingQuick ? 'Uploading' : 'Upload'}
                     </button>
+                    {thumbnail.trim() && (
+                      <button
+                        type="button"
+                        onClick={() => setThumbnail('')}
+                        title="Hapus thumbnail"
+                        aria-label="Hapus thumbnail"
+                        className="inline-flex items-center justify-center rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 px-3 py-2 text-[#E5484D] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/20"
+                      >
+                        <Trash2 className="h-4 w-4" strokeWidth={1.5} />
+                      </button>
+                    )}
                     <input
                       ref={quickFileRef}
                       type="file"
@@ -787,18 +837,111 @@ export function ProjectFormModal({
                   )}
                 </div>
 
-                {/* Additional Images / Screenshots / GIFs */}
-                <div>
-                  <label className={labelClass}>
-                    Screenshots / GIF tambahan (satu URL per baris)
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={imagesText}
-                    onChange={(e) => setImagesText(e.target.value)}
-                    placeholder="/uploads/webdev/preview-1.png&#10;/uploads/webdev/demo.gif"
-                    className={`${inputClass} font-mono`}
-                  />
+                {/* Additional Images / Screenshots / GIFs (Interactive CRUD) */}
+                <div className="space-y-3 rounded-[12px] border border-[#EDEDED]/[0.08] bg-[#141415] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <label className="text-[13px] font-medium text-[#EDEDED]">
+                        Screenshots / GIF tambahan
+                      </label>
+                      <p className="text-[12px] text-[#85858B]">
+                        Menghapus gambar lalu menyimpan akan otomatis menghapus file di public/ jika tidak dipakai proyek lain
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={uploadingGalleryImg}
+                      onClick={() => galleryFileRef.current?.click()}
+                      className={secondaryBtnClass}
+                    >
+                      <Upload className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                      {uploadingGalleryImg ? 'Uploading' : 'Upload gambar'}
+                    </button>
+                    <input
+                      ref={galleryFileRef}
+                      type="file"
+                      multiple
+                      accept=".png,.jpg,.jpeg,.webp,.svg,.gif"
+                      className="hidden"
+                      onChange={(e) => void handleGalleryUpload(e.target.files)}
+                    />
+                  </div>
+
+                  {(() => {
+                    const imageItems = imagesText
+                      .split('\n')
+                      .map((s) => s.trim())
+                      .filter(Boolean);
+                    return imageItems.length > 0 ? (
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {imageItems.map((imgUrl, idx) => (
+                          <div
+                            key={`${imgUrl}-${idx}`}
+                            className="flex items-center gap-3 rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#19191B] p-2"
+                          >
+                            <div className="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[#EDEDED]/[0.08] bg-[#0F0F10]">
+                              <img
+                                src={imgUrl}
+                                alt={`Preview ${idx + 1}`}
+                                className="h-full w-full object-contain"
+                              />
+                            </div>
+                            <span
+                              className="min-w-0 flex-1 truncate font-mono text-[12px] text-[#A1A1A6]"
+                              title={imgUrl}
+                            >
+                              {imgUrl}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Hapus gambar ${imgUrl}`}
+                              title="Hapus dari galeri proyek"
+                              onClick={() =>
+                                setImagesText(
+                                  imageItems.filter((_, i) => i !== idx).join('\n')
+                                )
+                              }
+                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 text-[#E5484D] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/20"
+                            >
+                              <Trash2 className="h-4 w-4" strokeWidth={1.5} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-[12px] text-[#85858B]">Belum ada gambar galeri tambahan</p>
+                    );
+                  })()}
+
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newImageUrl}
+                      onChange={(e) => setNewImageUrl(e.target.value)}
+                      placeholder="/uploads/webdev/preview-1.png"
+                      className={`${inputClass} flex-1 font-mono`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const clean = newImageUrl.trim();
+                        if (!clean) return;
+                        setImagesText((prev) => {
+                          const existing = prev
+                            .split('\n')
+                            .map((s) => s.trim())
+                            .filter(Boolean);
+                          if (existing.includes(clean)) return prev;
+                          return [...existing, clean].join('\n');
+                        });
+                        setNewImageUrl('');
+                      }}
+                      className={secondaryBtnClass}
+                    >
+                      <Plus className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
+                      Tambah URL
+                    </button>
+                  </div>
                 </div>
 
                 {/* Credits */}

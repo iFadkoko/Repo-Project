@@ -57,7 +57,9 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
         'z-40 h-16 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] no-print',
         isLight
           ? 'sticky top-0 border-b border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] text-[#171717]'
-          : 'fixed inset-x-0 top-0 border-b border-transparent bg-transparent text-[#EDEDED]'
+          : transparent
+            ? 'fixed inset-x-0 top-0 border-b border-transparent bg-transparent text-[#EDEDED]'
+            : 'fixed inset-x-0 top-0 border-b border-[rgba(255,255,255,0.10)] bg-black/90 text-[#EDEDED] backdrop-blur-md'
       )}
     >
       <div className="mx-auto grid h-full w-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-6 sm:px-8 md:grid-cols-[1fr_auto_1fr] lg:px-10">
@@ -70,9 +72,38 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
               'inline-flex items-center gap-2 whitespace-nowrap rounded-[8px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
               isLight
                 ? 'focus-visible:outline-[#171717]'
-                : 'focus-visible:outline-[#C9BFFF]'
+                : 'focus-visible:outline-[#211A2E]'
             )}
           >
+            <svg
+              viewBox="0 0 32 32"
+              className="h-5 w-5 shrink-0"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                width="32"
+                height="32"
+                rx="7"
+                fill={isLight ? '#171717' : '#0A0A0A'}
+                stroke={isLight ? 'rgba(23,23,23,0.12)' : 'rgba(255,255,255,0.16)'}
+                strokeWidth="1"
+              />
+              <path
+                d="M16 6.5L24.5 11.4V20.6L16 25.5L7.5 20.6V11.4L16 6.5Z"
+                stroke="#EDEDED"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M16 16L24.5 11.4M16 16L7.5 11.4M16 16V25.5"
+                stroke="#EDEDED"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="16" cy="16" r="2.2" fill="#C9BFFF" />
+            </svg>
             <span
               className={cn(
                 'text-[16px] font-semibold leading-none tracking-normal',
@@ -111,8 +142,8 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                 {isActive && (
                   <span
                     className={cn(
-                      'absolute inset-x-0 -bottom-0.5 h-[2px]',
-                      isLight ? 'bg-[#171717]' : 'bg-[#C9BFFF]'
+                      'absolute inset-x-0 -bottom-0.5 h-[1px]',
+                      isLight ? 'bg-[#171717]' : 'bg-[#FFFFFF]'
                     )}
                     aria-hidden="true"
                   />
@@ -132,8 +163,8 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                 isLight
                   ? 'border-[rgba(23,23,23,0.08)] bg-[#F4F4F5] text-[#171717] hover:border-[rgba(23,23,23,0.14)] hover:bg-[#EAEAEF] focus-visible:outline-[#171717]'
                   : current === 'admin'
-                    ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED] focus-visible:outline-[#C9BFFF]'
-                    : 'border-[rgba(237,237,237,0.12)] bg-[#19191B] text-[#EDEDED] hover:border-[rgba(237,237,237,0.2)] hover:bg-[#232325] focus-visible:outline-[#C9BFFF]'
+                    ? 'border-[#C9BFFF]/60 bg-[#161616] text-[#EDEDED] focus-visible:outline-[#C9BFFF]'
+                    : 'border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] text-[#EDEDED] hover:border-[rgba(255,255,255,0.20)] hover:bg-[#161616] focus-visible:outline-[#C9BFFF]'
               )}
               title="Local Admin CMS"
             >
@@ -155,7 +186,7 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
               'inline-flex h-10 w-10 items-center justify-center rounded-[8px] border transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden',
               isLight
                 ? 'border-[rgba(23,23,23,0.08)] bg-[#F4F4F5] text-[#171717] hover:bg-[#EAEAEF] focus-visible:outline-[#171717]'
-                : 'border-[rgba(237,237,237,0.12)] bg-[#19191B] text-[#EDEDED] hover:border-[rgba(237,237,237,0.2)] hover:bg-[#232325] focus-visible:outline-[#C9BFFF]'
+                : 'border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] text-[#EDEDED] hover:border-[rgba(255,255,255,0.20)] hover:bg-[#161616] focus-visible:outline-[#C9BFFF]'
             )}
             aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={mobileOpen}
@@ -215,7 +246,7 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
           <div className="px-6 pt-2 md:hidden">
             <nav
               aria-label="Mobile Navigation"
-              className="flex flex-col gap-1 rounded-[16px] border border-[rgba(237,237,237,0.12)] bg-[#19191B] p-2 shadow-panel"
+              className="flex flex-col gap-1 rounded-[16px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] p-2 shadow-panel"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = current === item.id;
@@ -228,8 +259,8 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                     className={cn(
                       'flex items-center justify-between rounded-[8px] px-3 py-2 text-[14px] font-medium leading-5 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
                       isActive
-                        ? 'bg-[#232325] text-[#EDEDED]'
-                        : 'text-[#A1A1A6] hover:bg-[#232325] hover:text-[#EDEDED]'
+                        ? 'bg-[#161616] text-[#EDEDED]'
+                        : 'text-[#A1A1A6] hover:bg-[#161616] hover:text-[#EDEDED]'
                     )}
                   >
                     <span>{item.label}</span>
@@ -246,7 +277,7 @@ export function WorkspaceNav({ active, transparent = false }: WorkspaceNavProps)
                 <Link
                   href="/admin"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-1 flex items-center gap-2 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#141415] px-3 py-2 font-mono text-[12px] font-medium leading-4 text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)]"
+                  className="mt-1 flex items-center gap-2 rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#000000] px-3 py-2 font-mono text-[12px] font-medium leading-4 text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)]"
                 >
                   <ShieldCheck className="h-4 w-4 text-[#A1A1A6]" strokeWidth={1.5} />
                   <span>Admin CMS</span>

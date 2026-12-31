@@ -321,15 +321,22 @@ interface TechIconProps {
   name: string;
   size?: number;
   className?: string;
+  monochrome?: boolean;
 }
 
-export function TechIcon({ name, size = 16, className }: TechIconProps) {
+export function TechIcon({
+  name,
+  size = 16,
+  className,
+  monochrome = false,
+}: TechIconProps) {
   const matched = resolveTechMatcher(name);
 
   if (matched) {
     const rawHex = `#${matched.icon.hex}`;
-    const fillColor =
-      matched.colorOverride ?? (isVeryDarkHex(rawHex) ? '#F0F2F5' : rawHex);
+    const fillColor = monochrome
+      ? 'currentColor'
+      : (matched.colorOverride ?? (isVeryDarkHex(rawHex) ? '#F0F2F5' : rawHex));
 
     return (
       <svg
@@ -362,14 +369,14 @@ export function TechIcon({ name, size = 16, className }: TechIconProps) {
         width="18"
         height="15"
         rx="2.5"
-        stroke="#8B949E"
+        stroke="currentColor"
         strokeWidth="1.5"
-        fill="#161B22"
+        fill="none"
       />
       <path
         d="M8.5 9.5L6.2 12L8.5 14.5M15.5 9.5L17.8 12L15.5 14.5M13 8.5L11 15.5"
-        stroke="#8B949E"
-        strokeWidth="1.4"
+        stroke="currentColor"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -381,21 +388,27 @@ interface TechBadgeProps {
   name: string;
   size?: 'sm' | 'md';
   className?: string;
+  monochrome?: boolean;
 }
 
-export function TechBadge({ name, size = 'md', className }: TechBadgeProps) {
+export function TechBadge({
+  name,
+  size = 'md',
+  className,
+  monochrome = false,
+}: TechBadgeProps) {
   const iconSize = size === 'sm' ? 14 : 16;
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-[6px] border border-[#21262D] bg-[#161B22] font-mono text-[#F0F2F5] transition-colors hover:border-[#30363D]',
-        size === 'sm' ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1.5 text-[12px]',
+        'inline-flex items-center gap-2 rounded-[6px] border border-[rgba(255,255,255,0.10)] bg-[#000000] font-mono text-[12px] leading-[16px] text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        size === 'sm' ? 'px-2 py-1' : 'px-3 py-1',
         className
       )}
     >
-      <TechIcon name={name} size={iconSize} />
-      <span className="truncate">{name}</span>
+      <TechIcon name={name} size={iconSize} monochrome={monochrome} />
+      <span>{name}</span>
     </span>
   );
 }

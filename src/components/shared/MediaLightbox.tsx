@@ -105,13 +105,13 @@ export function MediaLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
-      className="fixed inset-0 z-50 flex flex-col bg-[#0F0F10]/95"
+      className="fixed inset-0 z-50 flex flex-col bg-black/95"
     >
       {/* Top Toolbar */}
-      <div className="flex min-h-[56px] shrink-0 items-center justify-between gap-4 border-b border-[rgba(237,237,237,0.08)] bg-[#19191B] px-4 py-2 sm:px-6">
+      <div className="flex min-h-[56px] shrink-0 items-center justify-between gap-4 border-b border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] px-4 py-2 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           {current.categoryLabel ? (
-            <span className="shrink-0 rounded-[4px] border border-[rgba(237,237,237,0.08)] bg-[#232325] px-2 py-1 font-mono text-[12px] font-normal leading-4 text-[#A1A1A6]">
+            <span className="shrink-0 rounded-[4px] border border-[rgba(255,255,255,0.10)] bg-[#161616] px-2 py-1 font-mono text-[12px] font-normal leading-4 text-[#A1A1A6]">
               {current.categoryLabel}
             </span>
           ) : null}
@@ -136,7 +136,7 @@ export function MediaLightbox({
           <button
             type="button"
             onClick={() => setZoomed((z) => !z)}
-            className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-[rgba(237,237,237,0.12)] bg-[#232325] px-3 text-[12px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
+            className="inline-flex h-8 items-center gap-2 rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#161616] px-3 text-[12px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
             title={zoomed ? 'Zoom out (-)' : 'Zoom in (+)'}
           >
             {zoomed ? (
@@ -149,7 +149,7 @@ export function MediaLightbox({
           <button
             type="button"
             onClick={() => setFitCover((c) => !c)}
-            className="hidden h-8 w-8 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.12)] bg-[#232325] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.2)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF] sm:inline-flex"
+            className="hidden h-8 w-8 items-center justify-center rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#161616] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF] sm:inline-flex"
             title={fitCover ? 'Fit full image' : 'Fill stage'}
             aria-label={fitCover ? 'Fit full image' : 'Fill stage'}
           >
@@ -163,7 +163,7 @@ export function MediaLightbox({
             <a
               href={current.downloadUrl}
               download
-              className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-[#EDEDED] px-3 text-[12px] font-medium text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
+              className="inline-flex h-8 items-center gap-2 rounded-[8px] bg-[#EDEDED] px-3 text-[12px] font-medium text-[#000000] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
               title="Download asset"
               aria-label="Download asset"
             >
@@ -174,7 +174,7 @@ export function MediaLightbox({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.12)] bg-[#232325] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.2)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#161616] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
             aria-label="Close lightbox (Escape)"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
@@ -186,7 +186,7 @@ export function MediaLightbox({
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* Image Canvas */}
         <div
-          className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-auto bg-[#141415] p-4 sm:p-8"
+          className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-auto bg-[#000000] p-4 sm:p-8"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -196,7 +196,7 @@ export function MediaLightbox({
               type="button"
               onClick={handlePrev}
               aria-label="Previous image"
-              className="absolute left-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.12)] bg-[#19191B] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.2)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
+              className="absolute left-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -214,7 +214,7 @@ export function MediaLightbox({
               src={current.image}
               alt={current.title}
               className={cn(
-                'rounded-[8px] border border-[rgba(237,237,237,0.08)]',
+                'rounded-[8px] border border-[rgba(255,255,255,0.10)]',
                 fitCover
                   ? 'h-[68vh] w-full max-w-[1100px] object-cover'
                   : 'max-h-[72vh] max-w-full object-contain'
@@ -227,13 +227,13 @@ export function MediaLightbox({
               type="button"
               onClick={handleNext}
               aria-label="Next image"
-              className="absolute right-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.12)] bg-[#19191B] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.2)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
+              className="absolute right-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] hover:text-[#EDEDED] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
           ) : null}
 
-          <div className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B] px-3 py-1 font-mono text-[12px] leading-4 text-[#85858B] sm:flex">
+          <div className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] px-3 py-1 font-mono text-[12px] leading-4 text-[#85858B] sm:flex">
             <span>Click: Zoom</span>
             <span>·</span>
             <span>← / → Navigate</span>
@@ -243,7 +243,7 @@ export function MediaLightbox({
         </div>
 
         {/* Metadata Sidebar */}
-        <aside className="flex w-full shrink-0 flex-col gap-6 overflow-y-auto border-t border-[rgba(237,237,237,0.08)] bg-[#19191B] p-6 lg:w-[340px] lg:border-l lg:border-t-0">
+        <aside className="flex w-full shrink-0 flex-col gap-6 overflow-y-auto border-t border-[rgba(255,255,255,0.10)] bg-[#0A0A0A] p-6 lg:w-[340px] lg:border-l lg:border-t-0">
           {current.description ? (
             <div>
               <h3 className="font-mono text-[12px] font-medium leading-4 text-[#85858B]">
@@ -256,11 +256,11 @@ export function MediaLightbox({
           ) : null}
 
           {/* Technical Specs */}
-          <div className="rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#141415] p-4">
+          <div className="rounded-[12px] border border-[rgba(255,255,255,0.10)] bg-[#000000] p-4">
             <h3 className="font-mono text-[12px] font-medium leading-4 text-[#85858B]">
               Technical specs
             </h3>
-            <dl className="mt-2 divide-y divide-[rgba(237,237,237,0.08)] text-[13px] leading-5">
+            <dl className="mt-2 divide-y divide-[rgba(255,255,255,0.10)] text-[13px] leading-5">
               {current.software ? (
                 <div className="flex items-start justify-between gap-3 py-2">
                   <dt className="flex items-center gap-2 text-[#A1A1A6]">
@@ -321,20 +321,20 @@ export function MediaLightbox({
 
           {/* Modeling & Render Credits */}
           {(current.creditRole || (current.credits && current.credits.length > 0)) ? (
-            <div className="rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#141415] p-4">
+            <div className="rounded-[12px] border border-[rgba(255,255,255,0.10)] bg-[#000000] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 font-mono text-[12px] font-medium leading-4 text-[#85858B]">
                   <UserCheck className="h-4 w-4 shrink-0 text-[#A1A1A6]" strokeWidth={1.5} />
                   Modeling credits
                 </h3>
                 {current.creditRole ? (
-                  <span className="rounded-[4px] border border-[rgba(237,237,237,0.08)] bg-[#232325] px-2 py-1 font-mono text-[12px] leading-4 text-[#EDEDED]">
+                  <span className="rounded-[4px] border border-[rgba(255,255,255,0.10)] bg-[#161616] px-2 py-1 font-mono text-[12px] leading-4 text-[#EDEDED]">
                     {current.creditRole}
                   </span>
                 ) : null}
               </div>
               {current.credits && current.credits.length > 0 ? (
-                <ul className="mt-3 divide-y divide-[rgba(237,237,237,0.08)] rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]">
+                <ul className="mt-3 divide-y divide-[rgba(255,255,255,0.10)] rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A]">
                   {current.credits.map((credit, idx) => (
                     <li
                       key={`${credit.name}-${idx}`}
@@ -375,7 +375,7 @@ export function MediaLightbox({
                 {current.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-[4px] border border-[rgba(237,237,237,0.08)] bg-[#141415] px-2 py-1 font-mono text-[12px] leading-4 text-[#A1A1A6]"
+                    className="rounded-[4px] border border-[rgba(255,255,255,0.10)] bg-[#000000] px-2 py-1 font-mono text-[12px] leading-4 text-[#A1A1A6]"
                   >
                     {tag}
                   </span>
@@ -386,7 +386,7 @@ export function MediaLightbox({
 
           {/* Filmstrip */}
           {items.length > 1 && onNavigate ? (
-            <div className="mt-auto border-t border-[rgba(237,237,237,0.08)] pt-4">
+            <div className="mt-auto border-t border-[rgba(255,255,255,0.10)] pt-4">
               <div className="mb-2 font-mono text-[12px] leading-4 tabular-nums text-[#85858B]">
                 Filmstrip ({items.length})
               </div>
@@ -400,7 +400,7 @@ export function MediaLightbox({
                       'relative h-12 w-16 shrink-0 overflow-hidden rounded-[8px] border transition-[border-color,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9BFFF]',
                       idx === activeIndex
                         ? 'border-[#C9BFFF] opacity-100'
-                        : 'border-[rgba(237,237,237,0.08)] opacity-60 hover:border-[rgba(237,237,237,0.16)] hover:opacity-100'
+                        : 'border-[rgba(255,255,255,0.10)] opacity-60 hover:border-[rgba(255,255,255,0.20)] hover:opacity-100'
                     )}
                     title={item.title}
                   >

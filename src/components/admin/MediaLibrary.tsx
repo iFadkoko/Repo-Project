@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   Box,
   Check,
   Copy,
@@ -11,6 +12,7 @@ import {
   FolderOpen,
   Image as ImageIcon,
   RefreshCw,
+  Trash2,
   Upload,
 } from 'lucide-react';
 import {
@@ -25,6 +27,7 @@ import {
 interface MediaLibraryProps {
   assets: MediaAsset[];
   onRefresh: () => Promise<void>;
+  onDataChanged?: () => Promise<void>;
   onNotify: (message: string, type?: 'success' | 'error') => void;
   onSelectUrl?: (url: string) => void;
 }
@@ -48,6 +51,7 @@ const SOURCE_LABELS: Record<MediaAsset['source'], string> = {
 export function MediaLibrary({
   assets,
   onRefresh,
+  onDataChanged,
   onNotify,
   onSelectUrl,
 }: MediaLibraryProps) {
@@ -56,6 +60,10 @@ export function MediaLibrary({
   const [uploading, setUploading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<MediaAsset | null>(null);
+  const [deletingAsset, setDeletingAsset] = useState(false);
+  const [confirmPrune, setConfirmPrune] = useState(false);
+  const [pruning, setPruning] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleUploadFiles = useCallback(
@@ -114,6 +122,80 @@ export function MediaLibrary({
       onNotify('Gagal menyalin ke clipboard', 'error');
     }
   };
+
+  const handleConfirmDeleteAsset = async () => {
+    if (!deleteTarget) return;
+    setDeletingAsset(true);
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url: deleteTarget.url,
+          detachFromProjects: true,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        onNotify(data?.error || 'Gagal menghapus file', 'error');
+        return;
+      }
+      const detachedCount = Array.isArray(data?.detachedProjectIds)
+        ? data.detachedProjectIds.length
+        : 0;
+      onNotify(
+        detachedCount > 0
+          ? `File "${deleteTarget.name}" dihapus dari public/ dan dilepas dari ${detachedCount} proyek`
+          : `File "${deleteTarget.name}" dihapus permanen dari public/`,
+        'success'
+      );
+      setDeleteTarget(null);
+      if (detachedCount > 0 && onDataChanged) {
+        await onDataChanged();
+      } else {
+        await onRefresh();
+      }
+    } catch {
+      onNotify('Kesalahan jaringan saat menghapus file', 'error');
+    } finally {
+      setDeletingAsset(false);
+    }
+  };
+
+  const handleConfirmPruneOrphans = async () => {
+    setPruning(true);
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'prune-orphans' }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        onNotify(data?.error || 'Gagal membersihkan file yatim', 'error');
+        return;
+      }
+      const count = Number(data?.deletedCount ?? 0);
+      const freed = Number(data?.freedBytes ?? 0);
+      onNotify(
+        count > 0
+          ? `${count} file yatim dihapus (${formatBytes(freed)} ruang dibebaskan)`
+          : 'Tidak ada file yatim untuk dihapus',
+        'success'
+      );
+      setConfirmPrune(false);
+      await onRefresh();
+    } catch {
+      onNotify('Kesalahan jaringan saat membersihkan file yatim', 'error');
+    } finally {
+      setPruning(false);
+    }
+  };
+
+  const orphanAssets = assets.filter(
+    (a) => a.source !== 'samples' && (a.usedBy?.length ?? 0) === 0
+  );
+  const orphanBytes = orphanAssets.reduce((sum, a) => sum + a.size, 0);
 
   const sourceCounts = assets.reduce(
     (acc, a) => {
@@ -256,6 +338,16 @@ export function MediaLibrary({
                 </span>
               </button>
             ))}
+            {orphanAssets.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setConfirmPrune(true)}
+                className="inline-flex items-center gap-2 rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 px-3 py-1.5 text-[13px] font-medium text-[#E5484D] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+              >
+                <Trash2 className="h-4 w-4" strokeWidth={1.5} />
+                Bersihkan File Yatim ({orphanAssets.length})
+              </button>
+            )}
             <button
               type="button"
               onClick={() => void onRefresh()}
@@ -326,6 +418,19 @@ export function MediaLibrary({
                     <span className="absolute left-2 top-2 rounded-[4px] border border-[#EDEDED]/[0.08] bg-[#19191B] px-2 py-0.5 font-mono text-[12px] text-[#A1A1A6]">
                       {SOURCE_LABELS[asset.source]}
                     </span>
+                    {asset.source !== 'samples' && (
+                      <span
+                        className={`absolute right-2 top-2 rounded-[4px] border px-2 py-0.5 font-mono text-[12px] ${
+                          (asset.usedBy?.length ?? 0) > 0
+                            ? 'border-[#4CC38A]/30 bg-[#19191B] text-[#4CC38A]'
+                            : 'border-[#D29922]/30 bg-[#19191B] text-[#D29922]'
+                        }`}
+                      >
+                        {(asset.usedBy?.length ?? 0) > 0
+                          ? `Dipakai (${asset.usedBy?.length})`
+                          : 'Yatim'}
+                      </span>
+                    )}
                   </div>
 
                   <div className="space-y-3 p-4">
@@ -361,6 +466,17 @@ export function MediaLibrary({
                         )}
                         {isCopied ? 'Disalin' : 'Copy URL'}
                       </button>
+                      {asset.source !== 'samples' && (
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(asset)}
+                          aria-label={`Hapus ${asset.name}`}
+                          title="Hapus file dari public/"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[#E5484D]/30 bg-[#E5484D]/10 text-[#E5484D] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+                        >
+                          <Trash2 className="h-4 w-4" strokeWidth={1.5} />
+                        </button>
+                      )}
                       {onSelectUrl && (
                         <button
                           type="button"
@@ -378,6 +494,99 @@ export function MediaLibrary({
           </div>
         )}
       </div>
+
+      {/* Confirm Single File Delete Modal */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+          <div className="w-full max-w-md rounded-[16px] border border-[#EDEDED]/[0.16] bg-[#19191B] p-6">
+            <div className="mb-3 flex items-center gap-2 text-[#E5484D]">
+              <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+              <h3 className="text-[15px] font-medium text-[#EDEDED]">Hapus file permanen?</h3>
+            </div>
+            <p className="text-[13px] leading-relaxed text-[#A1A1A6]">
+              File <span className="font-mono text-[#EDEDED]">{deleteTarget.url}</span> (
+              {formatBytes(deleteTarget.size)}) akan dihapus permanen dari disk{' '}
+              <code className="font-mono text-[#EDEDED]">public/</code>.
+            </p>
+            {(deleteTarget.usedBy?.length ?? 0) > 0 && (
+              <div className="mt-3 rounded-[8px] border border-[#D29922]/30 bg-[#D29922]/10 p-3 text-[12px] text-[#EDEDED]">
+                <p className="font-medium text-[#D29922]">
+                  File ini sedang dipakai oleh {deleteTarget.usedBy?.length} proyek:
+                </p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[#A1A1A6]">
+                  {deleteTarget.usedBy?.map((ref) => (
+                    <li key={ref.id}>{ref.title}</li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[#A1A1A6]">
+                  Referensi URL akan otomatis dilepas dari proyek tersebut.
+                </p>
+              </div>
+            )}
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-4 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16]"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={deletingAsset}
+                onClick={() => void handleConfirmDeleteAsset()}
+                className="rounded-[8px] bg-[#E5484D] px-4 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/90 disabled:opacity-50"
+              >
+                {deletingAsset ? 'Menghapus' : 'Ya, Hapus File'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Prune Orphans Modal */}
+      {confirmPrune && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+          <div className="w-full max-w-md rounded-[16px] border border-[#EDEDED]/[0.16] bg-[#19191B] p-6">
+            <div className="mb-3 flex items-center gap-2 text-[#E5484D]">
+              <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+              <h3 className="text-[15px] font-medium text-[#EDEDED]">
+                Bersihkan {orphanAssets.length} file yatim?
+              </h3>
+            </div>
+            <p className="text-[13px] leading-relaxed text-[#A1A1A6]">
+              Semua file di <code className="font-mono text-[#EDEDED]">public/uploads</code>,{' '}
+              <code className="font-mono text-[#EDEDED]">public/docs</code>, dan{' '}
+              <code className="font-mono text-[#EDEDED]">public/models</code> yang tidak dipakai
+              proyek mana pun ({formatBytes(orphanBytes)}) akan dihapus permanen.
+            </p>
+            <ul className="mt-3 max-h-40 space-y-1 overflow-y-auto rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#141415] p-3 font-mono text-[12px] text-[#A1A1A6]">
+              {orphanAssets.map((a) => (
+                <li key={a.url} className="truncate">
+                  {a.url} ({formatBytes(a.size)})
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmPrune(false)}
+                className="rounded-[8px] border border-[#EDEDED]/[0.08] bg-[#232325] px-4 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#EDEDED]/[0.16]"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={pruning}
+                onClick={() => void handleConfirmPruneOrphans()}
+                className="rounded-[8px] bg-[#E5484D] px-4 py-2 text-[13px] font-medium text-[#EDEDED] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#E5484D]/90 disabled:opacity-50"
+              >
+                {pruning ? 'Membersihkan' : 'Ya, Bersihkan Semua'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorageAdapter } from '@/lib/storage';
+import { revalidatePortfolioPaths } from '@/lib/media-cleanup';
 import type { PortfolioProfile, PortfolioSkillGroup } from '@/types/portfolio';
 
 export const dynamic = 'force-dynamic';
@@ -61,6 +62,7 @@ export async function PUT(request: NextRequest) {
     }
 
     const updated = await getStorageAdapter().updateProfile(patch);
+    revalidatePortfolioPaths();
     return NextResponse.json(updated);
   } catch (err) {
     console.error('[PUT /api/profile] Error:', err);

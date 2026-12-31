@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorageAdapter } from '@/lib/storage';
+import {
+  deleteUnreferencedPublicFiles,
+  extractProjectAssetUrls,
+  revalidatePortfolioPaths,
+} from '@/lib/media-cleanup';
 import { slugify } from '@/lib/utils';
 import type { ProjectItem, ProjectStatus, WorkspaceCategory } from '@/types/portfolio';
 
@@ -31,6 +36,12 @@ export async function PUT(
 ) {
   try {
     const { id } = await params;
+    const adapter = getStorageAdapter();
+    const existing = await adapter.getProjectById(id);
+    if (!existing) {
+      return NextResponse.json({ error: 'Proyek tidak ditemukan.' }, { status: 404 });
+    }
+
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body || typeof body !== 'object') {
       return NextResponse.json({ error: 'Body JSON tidak valid.' }, { status: 400 });
@@ -85,7 +96,12 @@ export async function PUT(
     if (typeof body.featured === 'boolean') patch.featured = body.featured;
     if (typeof body.date === 'string') patch.date = body.date.trim();
     if (typeof body.thumbnail === 'string') patch.thumbnail = body.thumbnail.trim();
-    if (typeof body.downloadUrl === 'string') patch.downloadUrl = body.downloadUrl.trim() || undefined;
+    if ('downloadUrl' in body) {
+      patch.downloadUrl =
+        typeof body.downloadUrl === 'string' && body.downloadUrl.trim()
+          ? body.downloadUrl.trim()
+          : undefined;
+    }
     if (typeof body.order === 'number' && Number.isFinite(body.order)) patch.order = body.order;
 
     if (Array.isArray(body.tags)) {
@@ -134,11 +150,39 @@ export async function PUT(
           : undefined;
     }
 
-    const updated = await getStorageAdapter().updateProject(id, patch);
+    // Clear stale category-specific metadata when switching category
+    if (patch.category && patch.category !== existing.category) {
+      if (patch.category !== 'cad' && !('cadMeta' in body)) patch.cadMeta = undefined;
+      if (patch.category !== 'webdev' && !('webMeta' in body)) patch.webMeta = undefined;
+      if (patch.category !== 'admin-docs' && !('officeMeta' in body)) patch.officeMeta = undefined;
+    }
+
+    const updated = await adapter.updateProject(id, patch);
     if (!updated) {
       return NextResponse.json({ error: 'Proyek tidak ditemukan.' }, { status: 404 });
     }
-    return NextResponse.json(updated);
+
+    const existingUrls = extractProjectAssetUrls(existing);
+    const updatedUrlSet = new Set(extractProjectAssetUrls(updated));
+    const removedUrls = existingUrls.filter((u) => !updatedUrlSet.has(u));
+
+    let deletedFilesCount = 0;
+    if (removedUrls.length > 0) {
+      const allProjects = await adapter.listProjects();
+      const cleanup = await deleteUnreferencedPublicFiles(removedUrls, allProjects);
+      deletedFilesCount = cleanup.deleted.length;
+    }
+
+    revalidatePortfolioPaths(existing.category, existing.slug);
+    if (updated.category !== existing.category || updated.slug !== existing.slug) {
+      revalidatePortfolioPaths(updated.category, updated.slug);
+    }
+
+    return NextResponse.json(updated, {
+      headers: {
+        'X-Deleted-Files': String(deletedFilesCount),
+      },
+    });
   } catch (err) {
     console.error('[PUT /api/projects/[id]] Error:', err);
     return NextResponse.json({ error: 'Gagal memperbarui proyek.' }, { status: 500 });
@@ -151,11 +195,35 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    const deleted = await getStorageAdapter().deleteProject(id);
-    if (!deleted) {
+    const adapter = getStorageAdapter();
+    const existing = await adapter.getProjectById(id);
+    if (!existing) {
       return NextResponse.json({ error: 'Proyek tidak ditemukan.' }, { status: 404 });
     }
-    return NextResponse.json({ deleted: true, id });
+
+    const candidateUrls = extractProjectAssetUrls(existing);
+    const deleted = await adapter.deleteProject(id);
+    const stillExists = await adapter.getProjectById(id);
+
+    if (!deleted || stillExists) {
+      return NextResponse.json(
+        { error: 'Gagal memverifikasi penghapusan proyek dari penyimpanan.' },
+        { status: 500 }
+      );
+    }
+
+    const remainingProjects = await adapter.listProjects();
+    const cleanup = await deleteUnreferencedPublicFiles(candidateUrls, remainingProjects);
+
+    revalidatePortfolioPaths(existing.category, existing.slug);
+
+    return NextResponse.json({
+      deleted: true,
+      id,
+      deletedFiles: cleanup.deleted,
+      skippedSharedFiles: cleanup.skippedShared,
+      failedFiles: cleanup.failed,
+    });
   } catch (err) {
     console.error('[DELETE /api/projects/[id]] Error:', err);
     return NextResponse.json({ error: 'Gagal menghapus proyek.' }, { status: 500 });

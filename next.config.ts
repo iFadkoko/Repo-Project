@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_STATIC_EXPORT: isStatic ? 'true' : 'false',
   },
+  turbopack: {
+    resolveAlias: {
+      canvas: './src/lib/empty-module.ts',
+    },
+  },
   webpack: (config) => {
     config.resolve.alias = {
       ...config.resolve.alias,

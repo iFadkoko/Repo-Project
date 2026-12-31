@@ -1,6 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
+import { getStorageAdapter } from '@/lib/storage';
+import {
+  deleteSinglePublicFile,
+  detachAssetUrlFromProjects,
+  findOrphanedPublicAssets,
+  findProjectsReferencingUrl,
+  isDeletablePublicUrl,
+  normalizeAssetUrl,
+  revalidatePortfolioPaths,
+} from '@/lib/media-cleanup';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,6 +86,7 @@ interface MediaAsset {
   size: number;
   modifiedAt: string;
   source: AssetSource;
+  usedBy?: { id: string; title: string; category: string }[];
 }
 
 async function scanDirectory(
@@ -124,16 +135,31 @@ async function scanDirectory(
 
 export async function GET() {
   try {
-    const [models, docs, uploads, samples] = await Promise.all([
+    const [models, docs, uploads, samples, projects] = await Promise.all([
       scanDirectory(MODELS_ROOT, 'models'),
       scanDirectory(DOCS_ROOT, 'docs'),
       scanDirectory(UPLOADS_ROOT, 'uploads'),
       scanDirectory(SAMPLES_ROOT, 'samples'),
+      getStorageAdapter().listProjects(),
     ]);
 
-    const assets = [...models, ...docs, ...uploads, ...samples].sort((a, b) =>
-      b.modifiedAt.localeCompare(a.modifiedAt)
-    );
+    let orphanedCount = 0;
+    const assets = [...models, ...docs, ...uploads, ...samples]
+      .map((asset) => {
+        const refs = findProjectsReferencingUrl(asset.url, projects).map((p) => ({
+          id: p.id,
+          title: p.title,
+          category: p.category,
+        }));
+        if (asset.source !== 'samples' && refs.length === 0) {
+          orphanedCount += 1;
+        }
+        return {
+          ...asset,
+          usedBy: refs,
+        };
+      })
+      .sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
 
     return NextResponse.json({
       assets,
@@ -143,6 +169,7 @@ export async function GET() {
         docs: docs.length,
         uploads: uploads.length,
         samples: samples.length,
+        orphanedCount,
       },
     });
   } catch (err) {
@@ -241,5 +268,119 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     console.error('[POST /api/upload] Error:', err);
     return NextResponse.json({ error: 'Gagal mengunggah file.' }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const adapter = getStorageAdapter();
+    let body: Record<string, unknown> | null = null;
+    try {
+      const text = await request.text();
+      if (text.trim()) {
+        body = JSON.parse(text) as Record<string, unknown>;
+      }
+    } catch {
+      return NextResponse.json({ error: 'Body JSON tidak valid.' }, { status: 400 });
+    }
+
+    const action = typeof body?.action === 'string' ? body.action.trim() : '';
+
+    // Mode A: prune all unreferenced orphaned files in public/{uploads,docs,models}
+    if (action === 'prune-orphans') {
+      const projects = await adapter.listProjects();
+      const orphans = await findOrphanedPublicAssets(projects);
+      const deletedFiles: string[] = [];
+      const failedFiles: string[] = [];
+      let freedBytes = 0;
+
+      for (const orphan of orphans) {
+        const res = await deleteSinglePublicFile(orphan.url);
+        if (res === 'deleted') {
+          deletedFiles.push(orphan.url);
+          freedBytes += orphan.size;
+        } else {
+          failedFiles.push(orphan.url);
+        }
+      }
+
+      if (deletedFiles.length > 0) {
+        revalidatePortfolioPaths();
+      }
+
+      return NextResponse.json({
+        deletedCount: deletedFiles.length,
+        deletedFiles,
+        freedBytes,
+        failedFiles,
+      });
+    }
+
+    // Mode B: delete a single file by URL (body or query string)
+    const rawUrl =
+      typeof body?.url === 'string'
+        ? body.url
+        : request.nextUrl.searchParams.get('url') ?? '';
+    const detachFromProjects =
+      body?.detachFromProjects === true ||
+      request.nextUrl.searchParams.get('detach') === 'true';
+
+    const url = normalizeAssetUrl(rawUrl);
+    if (!url) {
+      return NextResponse.json({ error: 'Parameter "url" wajib diisi.' }, { status: 400 });
+    }
+
+    if (url.startsWith('/samples/')) {
+      return NextResponse.json(
+        { error: 'File sample bawaan tidak dapat dihapus.' },
+        { status: 400 }
+      );
+    }
+
+    if (!isDeletablePublicUrl(url)) {
+      return NextResponse.json(
+        { error: 'Hanya file di /uploads, /docs, atau /models yang dapat dihapus.' },
+        { status: 400 }
+      );
+    }
+
+    const projects = await adapter.listProjects();
+    const refs = findProjectsReferencingUrl(url, projects);
+
+    if (refs.length > 0 && !detachFromProjects) {
+      return NextResponse.json(
+        {
+          error: 'File sedang digunakan oleh proyek aktif.',
+          inUseBy: refs.map((p) => ({
+            id: p.id,
+            title: p.title,
+            category: p.category,
+          })),
+        },
+        { status: 409 }
+      );
+    }
+
+    const detachedProjectIds =
+      refs.length > 0 ? await detachAssetUrlFromProjects(url, adapter) : [];
+
+    const deleteStatus = await deleteSinglePublicFile(url);
+    if (deleteStatus === 'failed') {
+      return NextResponse.json(
+        { error: 'Gagal menghapus file dari disk server.' },
+        { status: 500 }
+      );
+    }
+
+    revalidatePortfolioPaths();
+
+    return NextResponse.json({
+      deleted: true,
+      url,
+      detachedProjectIds,
+    });
+  } catch (err) {
+    console.error('[DELETE /api/upload] Error:', err);
+    return NextResponse.json({ error: 'Gagal menghapus file.' }, { status: 500 });
   }
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorageAdapter } from '@/lib/storage';
+import { revalidatePortfolioPaths } from '@/lib/media-cleanup';
 import type { CadThemeMode, SiteSettings } from '@/types/portfolio';
 
 export const dynamic = 'force-dynamic';
@@ -73,6 +74,7 @@ export async function PUT(request: NextRequest) {
     }
 
     const updated = await getStorageAdapter().updateSettings(patch);
+    revalidatePortfolioPaths();
     return NextResponse.json(updated);
   } catch (err) {
     console.error('[PUT /api/settings] Error:', err);

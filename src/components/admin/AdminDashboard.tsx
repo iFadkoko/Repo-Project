@@ -138,11 +138,11 @@ export function AdminDashboard() {
     setLoading(true);
     try {
       const [projRes, profRes, setRes, mediaRes, expRes] = await Promise.all([
-        fetch('/api/projects'),
-        fetch('/api/profile'),
-        fetch('/api/settings'),
-        fetch('/api/upload'),
-        fetch('/api/export-info'),
+        fetch('/api/projects', { cache: 'no-store' }),
+        fetch('/api/profile', { cache: 'no-store' }),
+        fetch('/api/settings', { cache: 'no-store' }),
+        fetch('/api/upload', { cache: 'no-store' }),
+        fetch('/api/export-info', { cache: 'no-store' }),
       ]);
 
       if (projRes.ok) {
@@ -170,7 +170,7 @@ export function AdminDashboard() {
   }, [notify]);
 
   const refreshMedia = useCallback(async () => {
-    const res = await fetch('/api/upload');
+    const res = await fetch('/api/upload', { cache: 'no-store' });
     if (res.ok) {
       const d = await res.json();
       setAssets(Array.isArray(d.assets) ? d.assets : []);
@@ -178,7 +178,7 @@ export function AdminDashboard() {
   }, []);
 
   const refreshExportInfo = useCallback(async () => {
-    const res = await fetch('/api/export-info');
+    const res = await fetch('/api/export-info', { cache: 'no-store' });
     if (res.ok) {
       setExportInfo(await res.json());
     }
@@ -273,14 +273,21 @@ export function AdminDashboard() {
     try {
       const res = await fetch(`/api/projects/${deleteTarget.id}`, {
         method: 'DELETE',
+        cache: 'no-store',
       });
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        notify('Gagal menghapus proyek', 'error');
+        notify(data?.error || 'Gagal menghapus proyek', 'error');
         return;
       }
       setProjects((prev) => prev.filter((p) => p.id !== deleteTarget.id));
-      void refreshExportInfo();
-      notify(`Proyek "${deleteTarget.title}" dihapus`, 'success');
+      await Promise.all([refreshMedia(), refreshExportInfo()]);
+      const deletedCount = Array.isArray(data?.deletedFiles) ? data.deletedFiles.length : 0;
+      const msg =
+        deletedCount > 0
+          ? `Proyek "${deleteTarget.title}" dihapus (${deletedCount} file di public/ ikut dihapus)`
+          : `Proyek "${deleteTarget.title}" dihapus`;
+      notify(msg, 'success');
       setDeleteTarget(null);
     } catch {
       notify('Kesalahan jaringan saat menghapus', 'error');
@@ -818,6 +825,7 @@ export function AdminDashboard() {
                   await refreshMedia();
                   await refreshExportInfo();
                 }}
+                onDataChanged={loadAll}
                 onNotify={notify}
               />
             )}
@@ -866,6 +874,7 @@ export function AdminDashboard() {
               : prev.map((p) => (p.id === saved.id ? saved : p));
             return [...next].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
           });
+          void refreshMedia();
           void refreshExportInfo();
         }}
         onNotify={notify}

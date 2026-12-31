@@ -438,7 +438,7 @@
     "summary": "Aplikasi produktivitas lintas platform (Windows Desktop & Android) berbasis Flutter dengan sistem desain Pure Obsidian & Luminous, kalender event berwarna, manajemen tugas interaktif, Focus Timer, 4 floating Companion HUD, serta sinkronisasi offline-first ke Supabase.",
     "description": "WhiteList hadir untuk menyatukan tiga alur produktivitas harian—penjadwalan event kalender, pengelolaan tugas berprioritas, dan pencatatan sesi fokus (Pomodoro)—ke dalam satu ruang kerja bebas distraksi yang tetap berjalan instan meskipun tanpa koneksi internet.\n\nAntarmuka aplikasi beradaptasi secara responsif pada breakpoint 600px untuk melayani dua pengalaman native sekaligus. Di Windows Desktop, pengguna mendapatkan sidebar tonal Pure Obsidian tanpa garis batas 1px (No-Line Rule), grid kalender proporsional berindikator warna event, grafik ring progres harian berdasarkan prioritas, serta empat widget Floating Companion (Focus, Tasks, Schedule, dan Quick Capture via Ctrl+Shift+K) yang dapat digeser atau di-snap ke sudut ruang kerja. Di perangkat Mobile (< 600px), tata letak beralih ke navigasi bawah ergonomis, kartu agenda berwarna solid kontras tinggi, serta mode Swipeable Card Stack untuk menyelesaikan atau menunda tugas dengan satu sapuan jari.\n\nDari sisi rekayasa, seluruh aset tipografi Space Grotesk dan Inter dibundel secara lokal agar tampilan tetap tajam dan konsisten 100% saat offline. Lapisan data menerapkan pola offline-first melalui SharedPreferences yang dipadukan dengan SyncService dua arah ke database relasional Supabase (PostgreSQL), lengkap dengan halaman konfigurasi kredensial mandiri langsung dari dalam aplikasi.",
     "featured": true,
-    "status": "completed",
+    "status": "in-progress",
     "date": "2026-12-25",
     "tags": [
       "Flutter",
@@ -470,7 +470,6 @@
         "PostgreSQL",
         "GitHub"
       ],
-      "liveUrl": "",
       "repoUrl": "https://github.com/iFadkoko/WhiteListAPP",
       "architecture": "UI & Responsive Shell Layer (Flutter Material 3 + Pure Obsidian & Luminous No-Line Design System + Bundled Space Grotesk & Inter Fonts + Breakpoint >= 600px Desktop Sidebar / < 600px Mobile Bottom Nav + CompanionOverlayHost dengan 4 Draggable/Snappable HUD: Focus, Tasks, Schedule, Quick Capture) -> Reactive State Layer (Provider / ChangeNotifier: CalendarProvider, EventProvider, TaskProvider, FocusProvider, SettingsProvider) -> Offline-First Service & Sync Layer (EventService, TaskService, FocusService mengutamakan LocalStorageService via SharedPreferences dan disinkronkan dua arah oleh SyncService) -> Cloud Persistence Layer (SupabaseService / PostgreSQL relasional: tabel events, tasks dengan FK event_id ON DELETE CASCADE, dan focus_sessions berindeks tanggal & started_at).",
       "metrics": [],
@@ -859,7 +858,7 @@
     "summary": "Aplikasi desktop Windows x64 (.NET 8 WPF + Python) untuk pelacakan tangan 21-titik berakselerasi GPU (RTMPose-Hand ONNX DirectML & MediaPipe WebGPU) dengan overlay vektor native WPF dan Dual-Hand Dual-Cursor Virtual Mouse.",
     "description": "HandVision Studio v2.1 hadir untuk mengatasi keterbatasan UI dan overlay pelacakan tangan konvensional dengan menggabungkan antarmuka desktop native Windows (.NET 8 WPF) bernuansa dark obsidian (#0A0D12) dan mesin Computer Vision Python yang dibundel mandiri. Seluruh landmark 21-titik kini dirender sebagai overlay vektor tajam langsung di atas frame bersih WPF dengan tiga preset visual (Studio Cyan, Minimal Mono, dan Biometric), dilengkapi panel Color Lab 5-tahap real-time, pilihan resolusi webcam MJPG (320×240 hingga 1920×1080 FHD), serta Engine Console Drawer collapsible dengan pengelompokan noise log XNNPACK.\n\nPada sisi pemrosesan AI, modul ai_backends.py menghadirkan arsitektur Dual GPU Engine yang dapat diganti langsung saat runtime tanpa restart: RTMPose-Hand (ONNX DirectML) yang memadukan detektor multi-tangan MediaPipe dengan refiner 21-keypoint RTMPose-m 256×256, MediaPipe (WebGPU D3D12), serta fallback MediaPipe (CPU XNNPACK). Geometri jari diperbarui menggunakan perhitungan jarak radial orientation-invariant sehingga gestur tangan menghadap atas maupun bawah (Scroll Up / Scroll Down) tetap akurat, lalu dialirkan bersama frame JPEG melalui socket TCP lokal (127.0.0.1:9876, TCP_NODELAY) dengan framing biner [JPEG_SIZE:4][JSON_SIZE:4].\n\nFitur unggulan v2.1 adalah Virtual Mouse dua tangan dengan dua kursor animasi independen (Hand 1 Cyan #38BDF8 dan Hand 2 Indigo #818CF8) pada overlay full-screen click-through DPI-aware (WS_EX_TRANSPARENT | WS_EX_NOACTIVATE) yang mendukung tiga gaya reticle (Neon Reticle, Orbital Cross, Minimal Ring). Dikendalikan melalui One-Euro Filter dan Win32 SendInput, sistem mengenali lima gestur per tangan (Index Point untuk gerak, Thumb+Index untuk klik kiri & hold-to-drag default 0,75 detik dengan anti-jump damping dan opsi Sticky Drag, Thumb+Middle untuk klik kanan, serta Palm Point Up/Down untuk scroll), lengkap dengan Companion Window right-docked 360×760 (bisa diciutkan ke Mini-HUD 280×56) dan global Esc kill-switch.",
     "featured": true,
-    "status": "completed",
+    "status": "in-progress",
     "date": "2026-12-24",
     "tags": [
       "C# .NET 8",
@@ -894,16 +893,16 @@
         "TCP Socket",
         "GitHub"
       ],
+      "repoUrl": "https://github.com/iFadkoko/HandVision",
+      "architecture": "WPF Studio & Virtual Mouse Layer (MainWindow, native vector OverlayRenderer, VirtualMouseWindow 360×760 / Mini-HUD 280×56, VirtualCursorOverlayWindow click-through DPI-aware dual cursor, VirtualMouseEngine + OneEuroFilter + Win32 SendInput) <-> Local TCP IPC (127.0.0.1:9876, TCP_NODELAY; binary stream [JPEG_SIZE:4][JSON_SIZE:4][JPEG][JSON] & 20 newline-delimited commands termasuk SET_RESOLUTION & SET_AI_ENGINE) <-> Python Vision & Dual GPU Engine (hand_tracker.py + ai_backends.py: OpenCV DirectShow MJPG 320p–1080p -> 5-Stage Color Correction -> RTMPOSE_GPU DirectML / MEDIAPIPE_GPU WebGPU / MEDIAPIPE_CPU -> orientation-invariant 21-point geometry & pinch metrics) -> Standalone Release (build_release.ps1 bundling .NET 8 self-contained win-x64 + Embedded Python 3.12 + hand_landmarker.task).",
+      "metrics": [],
       "highlights": [
         "Dual GPU AI Engine yang dapat diganti live di RTX 2060 SUPER: RTMPose-Hand (ONNX DirectML 256×256 refiner + multi-hand ROI), MediaPipe (WebGPU D3D12), dan fallback MediaPipe (CPU XNNPACK).",
         "Dual-Hand, Dual-Cursor Virtual Mouse dengan dua kursor animasi independen (Cyan #38BDF8 & Indigo #818CF8, 3 gaya reticle) pada overlay click-through DPI-aware, One-Euro Filter, dan Win32 SendInput.",
         "Lima gestur per tangan dengan orientasi radial: Index Point (move + anti-jump damping), Thumb+Index (klik kiri & hold-to-drag configurable 0,20–1,50s, default 0,75s + Sticky Drag), Thumb+Middle (klik kanan), dan Palm Up/Down (scroll).",
         "Companion Window right-docked 360×760 & Mini-HUD 280×56 dengan Always-on-Top pin, pratinjau ROI safe-zone live, indikator 5 gestur, progress bar hold-drag, serta global Esc kill-switch.",
         "Studio UI v2.1 dark obsidian (#0A0D12) dengan overlay vektor native WPF (Studio Cyan / Minimal Mono / Biometric), Color Lab 5-tahap, resolusi webcam MJPG 320×240–1920×1080 FHD, dan paket standalone build_release.ps1."
-      ],
-      "metrics": [],
-      "architecture": "WPF Studio & Virtual Mouse Layer (MainWindow, native vector OverlayRenderer, VirtualMouseWindow 360×760 / Mini-HUD 280×56, VirtualCursorOverlayWindow click-through DPI-aware dual cursor, VirtualMouseEngine + OneEuroFilter + Win32 SendInput) <-> Local TCP IPC (127.0.0.1:9876, TCP_NODELAY; binary stream [JPEG_SIZE:4][JSON_SIZE:4][JPEG][JSON] & 20 newline-delimited commands termasuk SET_RESOLUTION & SET_AI_ENGINE) <-> Python Vision & Dual GPU Engine (hand_tracker.py + ai_backends.py: OpenCV DirectShow MJPG 320p–1080p -> 5-Stage Color Correction -> RTMPOSE_GPU DirectML / MEDIAPIPE_GPU WebGPU / MEDIAPIPE_CPU -> orientation-invariant 21-point geometry & pinch metrics) -> Standalone Release (build_release.ps1 bundling .NET 8 self-contained win-x64 + Embedded Python 3.12 + hand_landmarker.task).",
-      "repoUrl": "https://github.com/iFadkoko/HandVision"
+      ]
     }
   },
   {
@@ -915,7 +914,7 @@
     "summary": "Portofolio web interaktif berbentuk buku hardcover 3D bergaya majalah sastra Prancis yang memproyeksikan 6 bab portofolio langsung di atas halaman buku Three.js/Blender STL dengan ekspor statis 100% client-side.",
     "description": "Editorial Book Portfolio — Volume I hadir untuk menjawab kejenuhan tata letak portofolio web konvensional dengan menghadirkan pengalaman membaca layaknya buku cetak taktil. Seluruh konten portofolio—mulai dari Prelude, About Me, Craft & Skills, Selected Works, Experience, hingga Reach Out—tidak hanya ditempatkan di samping kanvas, melainkan diproyeksikan langsung ke area halaman kiri dan kanan buku 3D yang terbuka.\n\nModel buku dimodelkan secara modular di Blender menjadi lima bagian binary .stl (sampul kiri, sampul kanan, punggung berusuk, blok halaman bertingkat, dan lembar halaman yang membalik) dengan total 57.440 segitiga serta poros engsel presisi di sumbu Z (X=0, Y=0). Saat dibuka atau berpindah bab, lembar book-flip-page.stl beranimasi melintasi punggung buku secara sinkron dengan transisi Framer Motion, navigasi keyboard, swipe sentuh, sinkronisasi URL hash, serta mode Inspect 3D 360 derajat.\n\nSecara teknis, aplikasi dibangun dengan Next.js 16 (output: 'export'), React 19, TypeScript, Tailwind CSS, dan React Three Fiber tanpa beban komputasi server sama sekali. Untuk menjaga kelancaran di perangkat spesifikasi rendah, pipeline WebGL menerapkan pengindeksan vertex (mergeVertices), UV box-projection otomatis untuk tekstur kertas .webp, baked shadow map tanpa FBO blur per-frame, serta switcher kualitas Auto / High / Eco dengan jeda rendering otomatis saat tab berada di latar belakang.",
     "featured": true,
-    "status": "completed",
+    "status": "in-progress",
     "date": "2026-12-23",
     "tags": [
       "Next.js",

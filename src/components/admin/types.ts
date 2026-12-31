@@ -18,6 +18,7 @@ export interface MediaAsset {
   size: number;
   modifiedAt: string;
   source: 'uploads' | 'samples' | 'models' | 'docs';
+  usedBy?: { id: string; title: string; category: string }[];
 }
 
 export interface ExtendedCadMeta extends CadMeta {

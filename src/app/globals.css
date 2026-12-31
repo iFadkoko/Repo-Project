@@ -4,44 +4,32 @@
 
 @layer base {
   :root {
-    /* Matte Graphite Dark Neutral Ramp */
-    --bg-deepest: #0f0f10;
-    --bg-canvas: #141415;
-    --bg-surface: #19191b;
-    --bg-raised: #232325;
-    --bg-inset: #19191b;
-    --border-hairline: rgba(237, 237, 237, 0.08);
-    --border-strong: rgba(237, 237, 237, 0.16);
-    --text-primary: #ededed;
-    --text-secondary: #a1a1a6;
-    --text-muted: #85858b;
-    --accent: #c9bfff;
+    /* Absolute Black Surface Tokens */
+    --stitch-bg: #000000;
+    --stitch-surface: #0a0a0a;
+    --stitch-surface-low: #0a0a0a;
+    --stitch-surface-container: #161616;
+    --stitch-surface-high: #161616;
+    --stitch-surface-highest: #1f1f1f;
+    --stitch-outline: #938ea2;
+    --stitch-outline-variant: #484556;
+    --stitch-primary: #c9bfff;
+    --stitch-primary-container: #6d4aff;
+    --stitch-secondary: #ada0f9;
+    --stitch-secondary-container: #302174;
+    --stitch-on-surface: #e5e0ef;
+    --stitch-on-surface-variant: #c9c4d9;
 
-    /* Light Neutral Ramp (Dokumen / Light Nav) */
-    --light-canvas: #fafafa;
-    --light-surface: #ffffff;
-    --light-raised: #f4f4f5;
-    --light-hairline: rgba(23, 23, 23, 0.08);
-    --light-hairline-strong: rgba(23, 23, 23, 0.14);
-    --light-text-primary: #171717;
-    --light-text-secondary: #525252;
-    --light-text-muted: #737373;
-
-    /* Legacy Aliases mapped to Matte Graphite */
-    --stitch-bg: var(--bg-canvas);
-    --stitch-surface: var(--bg-surface);
-    --stitch-surface-low: var(--bg-surface);
-    --stitch-surface-container: var(--bg-raised);
-    --stitch-surface-high: var(--bg-raised);
-    --stitch-surface-highest: #2c2c2f;
-    --stitch-outline: var(--text-muted);
-    --stitch-outline-variant: var(--border-strong);
-    --stitch-primary: var(--accent);
-    --stitch-primary-container: var(--bg-raised);
-    --stitch-secondary: var(--text-secondary);
-    --stitch-secondary-container: var(--bg-raised);
-    --stitch-on-surface: var(--text-primary);
-    --stitch-on-surface-variant: var(--text-secondary);
+    /* Semantic Aliases */
+    --bg-canvas: var(--stitch-bg);
+    --bg-surface: var(--stitch-surface);
+    --bg-inset: var(--stitch-surface-low);
+    --border-hairline: rgba(72, 69, 86, 0.45);
+    --border-strong: var(--stitch-outline-variant);
+    --text-primary: var(--stitch-on-surface);
+    --text-secondary: var(--stitch-on-surface-variant);
+    --text-muted: var(--stitch-outline);
+    --accent: var(--stitch-primary);
   }
 
   html {
@@ -51,8 +39,8 @@
   html,
   body {
     font-family: var(--font-sans), 'Instrument Sans', system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: var(--stitch-bg);
+    color: var(--stitch-on-surface);
     overflow-x: hidden;
   }
 
@@ -65,48 +53,55 @@
 
 @layer components {
   .stitch-glass {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
+    background-color: rgba(32, 30, 41, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(72, 69, 86, 0.42);
   }
 
   .stitch-glass-strong {
-    background-color: var(--bg-deepest);
-    border: 1px solid var(--border-strong);
+    background-color: rgba(14, 13, 23, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .stitch-surface {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
+    background-color: var(--stitch-surface);
+    border: 1px solid rgba(72, 69, 86, 0.38);
   }
 
   .stitch-stage-bg {
-    background-color: #141415;
+    background: linear-gradient(180deg,
+        rgba(48, 33, 116, 0.35) 0%,
+        rgba(14, 13, 23, 0.92) 55%,
+        rgba(109, 74, 255, 0.22) 100%);
   }
 }
 
 /* Restrained Engineering Viewport Grids */
 .cad-grid-bg {
-  background-color: #141415;
+  background-color: #0e0d17;
   background-image:
-    linear-gradient(to right, rgba(237, 237, 237, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 237, 237, 0.04) 1px, transparent 1px),
-    linear-gradient(to right, rgba(237, 237, 237, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 237, 237, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 191, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 191, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(201, 191, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 191, 255, 0.022) 1px, transparent 1px);
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
 }
 
 .cad-grid-subtle {
   background-image:
-    linear-gradient(to right, rgba(237, 237, 237, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 237, 237, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 191, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 191, 255, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .blueprint-grid {
-  background-color: #141415;
+  background-color: #0e0d17;
   background-image:
-    linear-gradient(to right, rgba(237, 237, 237, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 237, 237, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(109, 74, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 74, 255, 0.09) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -115,9 +110,9 @@
 }
 
 .visio-dot-bg {
-  background-color: #fafafa;
-  background-image: radial-gradient(rgba(23, 23, 23, 0.12) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-color: #f8f9fa;
+  background-image: radial-gradient(rgba(31, 35, 40, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 /* Restrained Hairline Scrollbar */
@@ -127,35 +122,35 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #141415;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232325;
+  background: #1c1c1e;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3e;
+  background: #333336;
 }
 
 .scrollbar-light::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: #f6f8fa;
 }
 
 .scrollbar-light::-webkit-scrollbar-thumb {
-  background: rgba(23, 23, 23, 0.16);
+  background: #d0d7de;
 }
 
 .scrollbar-light::-webkit-scrollbar-thumb:hover {
-  background: rgba(23, 23, 23, 0.3);
+  background: #8c959f;
 }
 
 /* Print friendliness for documentation & blueprints */
 @media print {
   body {
     background: #ffffff !important;
-    color: #171717 !important;
+    color: #1f2328 !important;
   }
 
   nav,

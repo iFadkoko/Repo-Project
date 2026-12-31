@@ -203,7 +203,7 @@ export function StlViewport({
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
-    renderer.setClearColor(0x141415, 0);
+    renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -229,7 +229,7 @@ export function StlViewport({
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.42);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xf6f4ff, 0x19191b, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xf6f4ff, 0x080808, 0.85);
     scene.add(hemiLight);
 
     const topLight = new THREE.DirectionalLight(0xffffff, 0.95);
@@ -292,14 +292,14 @@ export function StlViewport({
       });
       materialsRef.current = mats;
 
-      // Place ground grid cleanly underneath the model (matte graphite tones)
+      // Place ground grid cleanly underneath the model (tuned for absolute black)
       const gridSize = Math.max(Math.ceil(radius * 4.2), 20);
       const gridDivisions = 24;
       gridHelper = new THREE.GridHelper(
         gridSize,
         gridDivisions,
-        0x323236,
-        0x1f1f22
+        0x28282c,
+        0x161618
       );
       const gridY = Number.isFinite(box.min.y)
         ? box.min.y - radius * 0.004
@@ -454,16 +454,10 @@ export function StlViewport({
     <div
       ref={containerRef}
       className={cn(
-        'relative h-full w-full select-none overflow-hidden bg-[#141415]',
+        'relative h-full w-full select-none overflow-hidden bg-[#000000]',
         className
       )}
     >
-      {/* Calm Single-Neutral Matte Graphite Stage Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,#18181A_0%,#141415_70%)]"
-      />
-
       {/* WebGL Canvas Host */}
       <div
         ref={canvasHostRef}
@@ -473,8 +467,8 @@ export function StlViewport({
 
       {/* Loading Overlay */}
       {loading && !error && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#141415]/80">
-          <div className="flex flex-col items-center gap-3 rounded-[16px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 px-6 py-5">
+        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/85">
+          <div className="flex flex-col items-center gap-3 rounded-[16px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A]/95 px-6 py-5">
             <Loader2
               className="h-4 w-4 animate-spin text-[#A1A1A6]"
               strokeWidth={1.5}
@@ -490,7 +484,7 @@ export function StlViewport({
               </span>
             </div>
             {progress !== null && (
-              <div className="h-1 w-36 overflow-hidden rounded-[4px] bg-[#232325]">
+              <div className="h-1 w-36 overflow-hidden rounded-[4px] bg-[#161616]">
                 <div
                   className="h-full w-full origin-left rounded-[4px] bg-[#C9BFFF] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{ transform: `scaleX(${progress / 100})` }}
@@ -503,9 +497,9 @@ export function StlViewport({
 
       {/* Error Overlay */}
       {error && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#141415]/85 p-6 text-center">
-          <div className="flex max-w-xs flex-col items-center gap-3 rounded-[16px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#232325]">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/85 p-6 text-center">
+          <div className="flex max-w-xs flex-col items-center gap-3 rounded-[16px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A]/95 p-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#161616]">
               <TriangleAlert
                 className="h-4 w-4 text-[#E5484D]"
                 strokeWidth={1.5}
@@ -520,7 +514,7 @@ export function StlViewport({
             <button
               type="button"
               onClick={() => setRetryKey((k) => k + 1)}
-              className="mt-1 rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[12px] font-medium leading-4 text-[#141415] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+              className="mt-1 rounded-[8px] bg-[#EDEDED] px-4 py-2 text-[12px] font-medium leading-4 text-[#000000] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#DCDCE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
             >
               Retry
             </button>
@@ -545,7 +539,7 @@ export function StlViewport({
             onClick={handleResetView}
             title="Reset to ISO view"
             aria-label="Reset camera to ISO view"
-            className="group absolute right-6 top-5 z-10 flex h-12 w-12 flex-col items-center justify-center rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(237,237,237,0.16)] hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+            className="group absolute right-6 top-5 z-10 flex h-12 w-12 flex-col items-center justify-center rounded-[8px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A]/95 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(255,255,255,0.20)] hover:bg-[#161616] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
           >
             <svg
               viewBox="0 0 36 30"
@@ -639,7 +633,7 @@ export function StlViewport({
           <div
             role="toolbar"
             aria-label="Viewport controls"
-            className="flex items-center gap-1 rounded-[12px] border border-[rgba(237,237,237,0.08)] bg-[#19191B]/95 p-1"
+            className="flex items-center gap-1 rounded-[12px] border border-[rgba(255,255,255,0.10)] bg-[#0A0A0A]/95 p-1"
           >
             <button
               type="button"
@@ -648,8 +642,8 @@ export function StlViewport({
               className={cn(
                 'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                 renderMode === 'shaded'
-                  ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
-                  : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
+                  ? 'border-[#C9BFFF]/60 bg-[#161616] text-[#EDEDED]'
+                  : 'border-transparent text-[#A1A1A6] hover:bg-[#161616]/60 hover:text-[#EDEDED]'
               )}
               title="Shaded mode"
             >
@@ -664,8 +658,8 @@ export function StlViewport({
               className={cn(
                 'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                 renderMode === 'wireframe'
-                  ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
-                  : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
+                  ? 'border-[#C9BFFF]/60 bg-[#161616] text-[#EDEDED]'
+                  : 'border-transparent text-[#A1A1A6] hover:bg-[#161616]/60 hover:text-[#EDEDED]'
               )}
               title="Wireframe mode"
             >
@@ -674,7 +668,7 @@ export function StlViewport({
             </button>
 
             <span
-              className="mx-1 h-4 w-px bg-[rgba(237,237,237,0.08)]"
+              className="mx-1 h-4 w-px bg-[rgba(255,255,255,0.10)]"
               aria-hidden="true"
             />
 
@@ -685,8 +679,8 @@ export function StlViewport({
               className={cn(
                 'inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-[12px] font-medium leading-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]',
                 showGrid
-                  ? 'border-[#C9BFFF]/60 bg-[#232325] text-[#EDEDED]'
-                  : 'border-transparent text-[#A1A1A6] hover:bg-[#232325]/60 hover:text-[#EDEDED]'
+                  ? 'border-[#C9BFFF]/60 bg-[#161616] text-[#EDEDED]'
+                  : 'border-transparent text-[#A1A1A6] hover:bg-[#161616]/60 hover:text-[#EDEDED]'
               )}
               title="Toggle grid"
             >
@@ -697,7 +691,7 @@ export function StlViewport({
             <button
               type="button"
               onClick={handleResetView}
-              className="inline-flex items-center gap-2 rounded-[8px] border border-transparent px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325]/60 hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-transparent px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#161616]/60 hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
               title="Reset view"
             >
               <RotateCcw className="h-4 w-4 text-current" strokeWidth={1.5} />
@@ -707,7 +701,7 @@ export function StlViewport({
             <button
               type="button"
               onClick={handleToggleFullscreen}
-              className="inline-flex items-center gap-2 rounded-[8px] border border-transparent px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#232325]/60 hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
+              className="inline-flex items-center gap-2 rounded-[8px] border border-transparent px-3 py-2 text-[12px] font-medium leading-4 text-[#A1A1A6] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#161616]/60 hover:text-[#EDEDED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9BFFF]"
               title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             >
               {isFullscreen ? (

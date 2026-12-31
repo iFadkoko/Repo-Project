@@ -29,7 +29,7 @@ export function Footer({ profile, settings, variant = 'dark' }: FooterProps) {
         'border-t no-print',
         isLight
           ? 'border-[rgba(23,23,23,0.08)] bg-[#FFFFFF] text-[#737373]'
-          : 'border-[rgba(237,237,237,0.08)] bg-[#141415] text-[#85858B]'
+          : 'border-[rgba(255,255,255,0.10)] bg-[#000000] text-[#85858B]'
       )}
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-6 py-6 font-mono text-[12px] leading-4 tabular-nums sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
